@@ -7,6 +7,7 @@ Stand: 14. Dezember 2026. „Requirement Factory“ ist die vom Nutzer gewählte
 - [Feature-Issue-Template](.gitlab/issue_templates/Feature.md): Einstieg und fortgeschriebener fachlicher Entwurf.
 - [Vorgangsdefinition](feature-vorgang.md): Dialog, Umfangsprüfung, Bestätigung, Labels und spätere Übergabe.
 - [Fachprojekt starten](factory-start.md): automatische Einrichtung mit „Initialisiere die Factory“, Projektanbindung und erster Analystenauftrag.
+- [Factory aktualisieren](factory-start.md#bestehende-anbindung-aktualisieren): eigener Auftrag für Versionswechsel und Vorlagenmigration.
 
 DevOps erhält später ausschließlich freigegebene Ergebnisse. Eine DevOps-Auftragssteuerung oder Webhook-Lösung ist kein Bestandteil dieses Arbeitsmodells.
 

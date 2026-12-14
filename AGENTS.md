@@ -47,6 +47,7 @@ Nutze für die GitLab-Erprobung requirement-factory.md, feature-vorgang.md und .
 | Auftrag | Einstieg |
 | --- | --- |
 | Factory-Anbindung in einem Fachprojekt automatisch einrichten | .agents/skills/initialize-factory/SKILL.md |
+| Bestehende Factory-Anbindung ausdrücklich aktualisieren | .agents/skills/update-factory/SKILL.md |
 | Neuen Arbeitsbereich planen oder in Epic, Feature und PBI zerlegen | .agents/skills/plan-work/SKILL.md |
 | Bestehende PBI-Entwürfe klären und überarbeiten | .agents/skills/groom-backlog/SKILL.md |
 | Umsetzungsreife ohne Änderungen prüfen | .agents/skills/check-readiness/SKILL.md |

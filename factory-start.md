@@ -27,6 +27,18 @@ flowchart LR
 
 Visualisierungsprüfung: Die Übersicht trennt den technischen Einrichtungsauftrag von der danach ausdrücklich gestarteten Featureanalyse. Bei blockierten Projektregeln bleibt die Aktivierung als konkrete Restaufgabe sichtbar.
 
+## Bestehende Anbindung aktualisieren
+
+Für einen gewünschten Versionswechsel lautet der eigene Auftrag:
+
+> Aktualisiere die Factory.
+
+Der [Skill update-factory](.agents/skills/update-factory/SKILL.md) liest die bestehende Projektbindung und ermittelt den aktuellen veröffentlichten Factory-Default-Branch, sofern kein bestimmter Zielcommit genannt ist. Er vergleicht den alten und neuen Methodenstand sowie die tatsächlich verwendete Projektvorlage, übernimmt eindeutige Änderungen und erhält lokale Ergänzungen. Eine bisher verwendete `Feature-Factory.md` wird an ihrem Ort aktualisiert. Der tatsächliche Vorlagenpfad und der neue vollständige Factory-Commit werden in `factory.md` festgehalten; Personen, Fachfundstellen und Arbeitsoptionen bleiben erhalten.
+
+Die Änderung wird über einen begrenzten Update-MR aktiviert und anschließend auf dem Projekt-Default-Branch geprüft. Ein bereits aktueller Stand erzeugt keinen weiteren Commit oder MR. Bei überlappenden Anpassungen bleibt der Konflikt konkret zu klären; es werden keine Teiländerungen oder Konfliktmarker in die Projektdateien geschrieben. Vorhandene Feature-Issues und Produktmodelle bleiben unverändert. Die geänderte Methodenversion gilt für künftige Analystenläufe; bestehende fachliche Bestätigungen werden dadurch nicht neu erteilt oder entzogen.
+
+„Initialisiere“ ergänzt eine Einrichtung innerhalb ihrer Bindung. „Aktualisiere“ beauftragt ausdrücklich den Versionswechsel. Beide Skills werden auf dem Arbeitsplatz zusammen bereitgestellt, weil sie den lokalen Dateihelfer gemeinsam nutzen. Ein automatisches Update allein durch eine neue Factory-Veröffentlichung findet nicht statt.
+
 ## Was die Session im Fachprojekt einrichtet
 
 | Schritt | Konkretes Ergebnis |

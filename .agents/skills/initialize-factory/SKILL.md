@@ -7,6 +7,8 @@ description: Richtet die Requirement Factory im aktuellen Fachprojekt ein. Bei �
 
 Der ausdrückliche Initialisierungsauftrag autorisiert die nachfolgende Einrichtung im eindeutig bestimmten aktuellen Fachprojekt: Dateien ergänzen, vier fehlende Projektlabels anlegen, einen begrenzten Einrichtungsbranch committen und pushen sowie dessen MR erstellen und regelkonform mergen. Eine separate Bestätigung jedes dieser Schritte ist nicht nötig. Projektregeln und technische Berechtigungen bleiben wirksam. Keine Projektanlage, Mitglieder-/Rechteänderung, Zugangserzeugung, Feature-Issues, weiteren Worker oder Umsetzung daraus ableiten.
 
+Für einen ausdrücklich gewünschten Versionswechsel verwende den zusammen bereitgestellten [Skill update-factory](../update-factory/SKILL.md). Eine vorhandene Versionsbindung wird durch erneute Initialisierung nicht geändert.
+
 ## Ziel und Factory-Version bestimmen
 
 1. Lies lokale Arbeitsregeln, Git-Status, Remotes und eine vorhandene `factory.md`. Ermittle das aktuelle GitLab-Projekt und den Default-Branch über den authentifizierten Zugang. Stimmen Checkout und Ziel nicht überein oder bleiben mehrere Ziele plausibel, frage gezielt nach dem Ziel. Kein fremdes Projekt aus früheren Sitzungen als Standard nehmen.

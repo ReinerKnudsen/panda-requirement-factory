@@ -21,6 +21,10 @@ Zusätzlich zu den übernommenen Webinar-Vorlagen ist [initialize-factory](.agen
 
 Für die Erkennung in neuen Fachprojekt-Sessions wird der Skill einmalig auf dem Arbeitsplatz bereitgestellt. Er referenziert die Factory-Version und übernimmt kein fachliches Projektgedächtnis. Die [Startanleitung](factory-start.md) beschreibt Vorbedingungen und Ergebnisstatus.
 
+## Eigener Aktualisierungsskill
+
+[update-factory](.agents/skills/update-factory/SKILL.md) ergänzt die Erstinitialisierung um den ausdrücklichen Auftrag „Aktualisiere die Factory“. Er bindet das Fachprojekt an den gewählten neuen Methodencommit, führt bestehende Feature-Vorlagen per Dreiwegevergleich mit lokalen Anpassungen zusammen und aktiviert den begrenzten Update-MR gemäß Projektregeln. Vorhandene Issues, fachliche Bestände und Labelmetadaten bleiben erhalten. Ein bereits aktueller Stand erzeugt keine erneute Änderung. Beide Factory-Skills werden gemeinsam bereitgestellt und nutzen den lokalen Dateihelfer im Initialisierungsskill. Die bestehenden Planungs-, Grooming- und Reviewrollen bleiben davon getrennt.
+
 ## Zusammenspiel der übernommenen Definitionen
 
 Die Verbindungen zeigen Arbeitsübergaben. Der reguläre Junior-Review beginnt, wenn der RE ein Feature als vollständig definiert benannt hat, und wird von einer Prüfung gegen die Definition of Ready unterschieden. Der Junior liefert eine einfache Erkenntnisliste. Erst deren gemeinsame Besprechung führt zu beauftragten Änderungen; ein zusätzlicher Bewertungsbogen ist nicht erforderlich.
