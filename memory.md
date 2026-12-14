@@ -84,7 +84,7 @@ Diese Arbeitsentscheidungen gelten für die Methode.
 | Q-006 | Welche Sicht ist mit dem Objektmodell gemeint? | Mensch; durch DEC-004 geklärt und in der Modellierungsanleitung eingearbeitet. | Geschlossen |
 | Q-007 | Soll ein schlanker Katalog von Geschäftsvorfällen und Use Cases ergänzend geführt werden? | Mensch und Playbook-Session; konkreter Vorschlag mit Ziel, Auslöser, Rollen, Schritten, Übergaben, Ergebnis und Modell-/PBI-Verweisen. Aufnahme auf Nutzerwunsch zur Entscheidung gestellt; Antwort steht aus. | Offen; gestellt |
 | Q-008 | Wer entscheidet verbindlich bei widersprüchlichen Anforderungen fachlich zuständiger Stakeholder? | Mensch; durch DEC-007 als Rolle geklärt und in Playbook und Arbeitsregeln eingearbeitet. Die konkrete Person wird je Vorhaben benannt. | Geschlossen hinsichtlich der Rolle |
-| Q-009 | Ist Linear für den beabsichtigten Einsatz und die betroffenen Daten intern zulässig, und wer darf diese Freigabe erteilen? | Nutzer bevorzugt Linear; der Verdacht betrifft laut seiner Antwort Vorgaben zu Daten oder Hosting. Konkrete Datenklassen, zulässige Regionen und Verarbeitungsbedingungen sowie zuständige Freigabestelle sind noch unbekannt. Beeinflusst die Toolwahl, nicht die unabhängige Methodenarbeit im Repository. | Offen |
+| Q-009 | Ist Linear für den beabsichtigten Einsatz intern zulässig? | Nutzer präzisiert am 14. Dezember 2026: Linear ist nicht zugelassen; Azure DevOps ist nutzbar. Die konkrete Auftragssteuerung bleibt Q-020. | Hinsichtlich des aktuellen Einsatzes geschlossen |
 | Q-010 | Was war bei der ursprünglichen Wahl des Repositorys als führender Ablage ausschlaggebend? | Nutzer; neutrale Nachfrage für den rückwirkenden Record DEC-001. Die Entscheidung bleibt angenommen, ihre ursprüngliche Begründung ist bisher nicht dokumentiert. | Offen; gestellt |
 | Q-011 | Welcher Detailgrad soll für Akzeptanzkriterien gelten? | Nutzer bestätigte fachlich prüfbare Ergebnisse mit Beispielen und relevanten Grenzen, nach Möglichkeit GWT und keine technischen Vorgaben. In DEC-010 und Qualitätsprofil eingearbeitet. | Geschlossen |
 | Q-012 | Was war mit „PBI sollten entschieden sein“ gemeint? | Nutzer korrigierte zu „beschrieben“. Der Auftrag definiert keine zusätzliche PBI-Entscheidungsstufe; Beschreibung und Zuschnitt werden im Qualitätsprofil geführt. | Geschlossen |
@@ -95,8 +95,19 @@ Diese Arbeitsentscheidungen gelten für die Methode.
 | Q-017 | Wie knapp soll die gemeinsame Bewertung der einzelnen Junior-Befunde dokumentiert werden? | Nutzerfestlegung: Der Junior listet seine Erkenntnisse einfach auf. Die gemeinsame Sichtung bleibt im Dialog; kein zusätzlicher Statuskatalog oder Bewertungsbogen vereinbart. | Geschlossen |
 | Q-018 | Welche Änderungen rechtfertigen einen weiteren Junior-Review? | Nutzer bestätigt: wesentliche Änderungen an Ergebnis, Regelzusammenhang oder Zuschnitt; keine feste Rundenzahl und jeder weitere Lauf neu ohne Vorwissen. | Geschlossen |
 | Q-019 | Woran beurteilen wir den Nutzen weiterer Junior-Anwendungen gegenüber dem Sichtungsaufwand? | Nutzer bestätigt: begründet hilfreiche Klärungen und Verbesserungen im Verhältnis zum Sichtungsaufwand; Anzahl der Meldungen allein genügt nicht. | Geschlossen |
+| Q-020 | Wie sollen spezialisierte Worker innerhalb der Requirement Factory zusammenarbeiten? | Festgelegt: interner GitLab-Dialog, zunächst ein Issue pro Feature und dessen fachliche Umfangsklärung; Integrator mit direkten formalen Rückwegen und Fachklärung über Analyst/RE. DevOps-Auftragssteuerung entfernt. Feature-Template und Vorgangsdefinition zur Erprobung ausgearbeitet. Spätere PBI-Tasks, Automatisierung, Korrekturrundenbefugnis und Veröffentlichung bleiben auszugestalten. | Grundrichtung festgelegt; weitere Ausgestaltung offen |
+
+## Gemeinsame Nutzung und Schutz des RE-Dialogs
+
+Aktuelle Festlegung vom 14. Dezember 2026: Die gemeinsame RE-Arbeit beginnt in GitLab mit genau einem Issue pro Feature. Zuerst werden der exakte fachliche Umfang und Inhalt beschrieben. Die Issue-Beschreibung hält den aktuellen Entwurf; Kommentare und Threads tragen den Dialog. Entwickler und Kunden erhalten keinen Zugriff auf die internen Entwurfsdiskussionen. Die effektiven Projekt- und geerbten Rechte müssen vor der Nutzung geprüft werden; Labels und vertrauliche Issues ersetzen keine RE-Gruppengrenze.
+
+Die DevOps-Auftragssteuerung einschließlich der zuvor untersuchten Webhooks ist auf Nutzerauftrag aus dem Arbeitsmodell entfernt. DevOps bleibt lediglich ein späteres Ziel für freigegebene Ergebnisse und liefert weiterhin die Begriffe des Playbooks. Der [Feature-Vorgang](feature-vorgang.md) und das [GitLab-Issue-Template](.gitlab/issue_templates/Feature.md) konkretisieren die Erprobung; Labels und Workerautomatik sind nicht eingerichtet. Die Übernahme vorhandener Produktanforderungen in Issues wird nicht stillschweigend ausgeführt.
+
+Die Bestätigung eines konkreten Featureumfangs und die spätere ausdrückliche Designer-Beauftragung sind getrennt. Labels und Checkliste sind Vorschläge zur Anwendung im Erprobungsvorgang, keine neue allgemeine Ready-Definition. PBIs könnten später über GitLab-Tasks abgebildet werden; diese Werkzeugzuordnung ist noch offen und verändert die Begriffe PBI und Implementierungs-Task nicht. Die konkrete Veröffentlichung nach DevOps und ein automatisierter Workerbetrieb bleiben außerhalb des ersten Schritts.
 
 ## Quellen und Widersprüche
+
+Am 14. Dezember 2026 nennt der Nutzer den Assistenten „Requirement Factory“ und beauftragt eine Aufteilung der Arbeit. [requirement-factory.md](requirement-factory.md) beschreibt Analyst, Requirements Designer und Integrator. Bestätigt sind der Name Integrator und die getrennten Befundwege: formale oder aus bestätigten Regeln lösbare Befunde direkt zum Designer, fachlicher Entscheidungsbedarf zum Analysten, gegebenenfalls mit RE. Die Designer-Beauftragung erfolgt ausdrücklich durch den RE. Der kontextreiche Integrator ersetzt den Junior ohne Vorwissen nicht. Q-020 führt die verbleibende Ausgestaltung; die offenen Grundlagen zum fachlichen Gesamtbild bleiben bestehen.
 
 - Die [Workshop-Mitschrift](agentic_engineering_workshop_factual_transcript_en.md) ist eine verdichtete sachliche Zusammenfassung, kein wortgetreues Transkript. Sie unterscheidet gezeigte Ansätze und experimentelle Zielbilder.
 - Das lokale OpenSpec-Gerüst verwendet `spec-driven`. Bei der Bestandsaufnahme gab es keine Changes und keine ausgearbeiteten Specs.
@@ -104,6 +115,8 @@ Diese Arbeitsentscheidungen gelten für die Methode.
 - Zwischen den bestätigten Methodenvorgaben ist bisher kein Widerspruch bekannt. Produktfachliche Klärung und Entscheidungen erfolgen im jeweiligen Produktarbeitsbereich; hier werden ausschließlich verallgemeinerbare methodische Erkenntnisse und Vorgehenshinweise geführt.
 
 ## Methodenfeedback aus der Erprobung
+
+[FB-021](feedback/methodik/FB-021-bewertung.md) präzisiert als Vorschlag die vorhandene Abdeckungsprüfung: Gemeinsame Fähigkeiten ersetzen nicht die Beschreibung benötigter Ausprägungen je Geschäftsvorfall. Führende gemeinsame Regeln und konkrete Ausprägungen sollen nachvollziehbar zugeordnet sein; fehlende Angaben bleiben offen. Daraus folgen weder technische Komponenten noch automatisch getrennte PBIs. Die zusätzliche Prüffrage ist noch nicht als allgemeine Pflicht übernommen; eine Erprobung im Integrator-Auftrag ist vorgeschlagen.
 
 Das [Methodenfeedback-Verzeichnis](feedback/methodik/README.md) enthält verallgemeinerbare Erkenntnisse und Hinweise zu Quellenübernahme und -sicherung, Begriffen und Rollen, Systemgrenzen, Fachverhalten und Architektur, Pilotvoraussetzungen sowie Fähigkeit, Nutzungspflicht und Lieferumfang. Eine weitere Prüfung betrifft Auslöser von Übergängen und die Trennung von Konfigurationswerten und Ergebniszuständen.
 
@@ -153,7 +166,9 @@ Validierung: Alle drei Skills bestehen den offiziellen Skill-Creator-Validator. 
 
 ## Offene Toolpräferenz Linear
 
-Der Nutzer würde Linear gerne nutzen, vermutet jedoch einen Konflikt mit Vorgaben zu Daten oder Hosting. Diese Kategorie ist durch seine Antwort geklärt; die konkrete Richtlinie ist noch unbekannt. Dies ist eine Präferenz mit ungeklärter Einschränkung, kein bestätigtes Verbot und keine Freigabe. DEC-001 zur zunächst führenden Repository-Ablage bleibt bestehen. Die lokalen Skills halten die Methode von der Tracker-Wahl unabhängig.
+Aktueller Stand vom 14. Dezember 2026: Der Nutzer bezeichnet Linear als nicht zugelassen und Azure DevOps als nutzbar. Linear wird daher für die geplante Auftragssteuerung nicht vorgeschlagen.
+
+Historischer Klärungsstand vom 9. Dezember 2026: Der Nutzer würde Linear gerne nutzen, vermutete jedoch einen Konflikt mit Vorgaben zu Daten oder Hosting. Diese Kategorie ist durch seine Antwort geklärt; die konkrete Richtlinie ist noch unbekannt. Zu diesem damaligen Zeitpunkt war dies eine Präferenz mit ungeklärter Einschränkung; die spätere Nutzeraussage oben präzisiert den aktuellen Einsatzrahmen. DEC-001 zur zunächst führenden Repository-Ablage bleibt bestehen. Die lokalen Skills halten die Methode von der Tracker-Wahl unabhängig.
 
 Für eine interne Prüfung stellt der Anbieter [Sicherheitsinformationen](https://linear.app/security) und ein [Data Processing Agreement](https://linear.app/dpa) bereit. Diese Unterlagen belegen keine organisationsinterne Zulässigkeit. Die zuständige Freigabestelle und der erlaubte Datenumfang sind über Q-009 zu klären; aus der Product-Owner-Rolle allein wird diese Befugnis nicht abgeleitet.
 

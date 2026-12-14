@@ -44,6 +44,9 @@ Stand: 11. Dezember 2026. Der Methodenentwurf wird anhand verallgemeinerbarer An
 | [PBI Qualitätsprofil](pbi-qualitaet.md) | Bestätigte AK-Maßstäbe und Arbeitsentwurf für PBI-Zuschnitt und Beschreibung |
 | [PBI Abhängigkeiten](pbi-abhaengigkeiten.md) | Führende Beziehungsangaben, Graph, Erfüllungsbedingungen und phasenbezogene Blocker |
 | [Lokale Agents und Skills](agents-and-skills.md) | Auswahl und Anpassung der Webinar-Vorlagen, Herkunft und zurückgestellte Werkzeuge |
+| [Requirement Factory](requirement-factory.md) | Analyst, Requirements Designer und Integrator; gemeinsamer RE-Dialog über GitLab |
+| [Feature-Vorgang](feature-vorgang.md) | Erprobungsablauf von der Featureidee zum bestätigten fachlichen Umfang, mit Labels und Übergabegrenze |
+| [Feature-Issue-Template](.gitlab/issue_templates/Feature.md) | Direkt in GitLab nutzbare Vorlage für ein Feature-Issue |
 | [Junior-Engineer-Review](junior-review.md) | Start, sobald der RE das Feature als vollständig definiert benennt; PBIs und AK mit Feature-Kontext, ohne weitere Fachinformationen oder Memory; einfache Erkenntnisliste und gemeinsame Besprechung |
 | [Arbeitsregeln für Agents](AGENTS.md) | Dauerhafte Vorgaben für die Zusammenarbeit und Einstieg in die lokalen Skills |
 | [Workshop-Mitschrift](agentic_engineering_workshop_factual_transcript_en.md) | Inhaltliche Grundlage und Einordnung der Workshop-Experimente |
