@@ -12,7 +12,7 @@ Die [Kurzfassung auf drei Seiten](kurzfassung.md) bündelt Ziel, Zusammenarbeit,
 
 ## Arbeitsstand
 
-Stand: 11. Dezember 2026. Der Methodenentwurf wird anhand verallgemeinerbarer Anwendungserkenntnisse weiterentwickelt. Die vom Nutzer bestätigten Festlegungen und die noch offenen Fragen stehen in [memory.md](memory.md).
+Stand: 14. Dezember 2026. Der Methodenentwurf wird anhand verallgemeinerbarer Anwendungserkenntnisse weiterentwickelt. Die vom Nutzer bestätigten Festlegungen und die noch offenen Fragen stehen in [memory.md](memory.md).
 
 - Das Repository ist zunächst der führende Ablageort. Azure DevOps liefert die Begriffe Epic, Feature, PBI und Task.
 - Wir arbeiten schichtweise vom Groben zum Detail. Jede Vertiefung wird im fachlichen Gesamtbild verortet. Ein konkretes Ebenenmodell mit Orientierungspunkten ist zur Abstimmung vorgeschlagen.
@@ -46,6 +46,7 @@ Stand: 11. Dezember 2026. Der Methodenentwurf wird anhand verallgemeinerbarer An
 | [Lokale Agents und Skills](agents-and-skills.md) | Auswahl und Anpassung der Webinar-Vorlagen, Herkunft und zurückgestellte Werkzeuge |
 | [Requirement Factory](requirement-factory.md) | Analyst, Requirements Designer und Integrator; gemeinsamer RE-Dialog über GitLab |
 | [Feature-Vorgang](feature-vorgang.md) | Erprobungsablauf von der Featureidee zum bestätigten fachlichen Umfang, mit Labels und Übergabegrenze |
+| [Fachprojekt starten](factory-start.md) | „Initialisiere die Factory“: automatische Projektanbindung, danach erster Analystenauftrag und Dialogprüfung |
 | [Feature-Issue-Template](.gitlab/issue_templates/Feature.md) | Direkt in GitLab nutzbare Vorlage für ein Feature-Issue |
 | [Junior-Engineer-Review](junior-review.md) | Start, sobald der RE das Feature als vollständig definiert benennt; PBIs und AK mit Feature-Kontext, ohne weitere Fachinformationen oder Memory; einfache Erkenntnisliste und gemeinsame Besprechung |
 | [Arbeitsregeln für Agents](AGENTS.md) | Dauerhafte Vorgaben für die Zusammenarbeit und Einstieg in die lokalen Skills |

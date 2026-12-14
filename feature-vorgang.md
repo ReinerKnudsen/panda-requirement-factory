@@ -95,9 +95,8 @@ Nur freigegebene Ergebnisse werden später nach DevOps veröffentlicht. Interne 
 
 ## Installation und erste Erprobung
 
-1. Template unter `.gitlab/issue_templates/Feature.md` und diese Vorgangsdefinition per Merge Request prüfen und in den Hauptbranch übernehmen. GitLab liest Beschreibungsvorlagen vom Default-Branch. Siehe [GitLab-Beschreibungsvorlagen](https://docs.gitlab.com/user/project/description_templates/).
-2. Im konkreten Arbeitsprojekt die beiden Dateien ebenfalls übernehmen, falls die Feature-Issues dort geführt werden. Relative Methodenverweise bei abweichender Ablage anpassen. Produkt-Issues gehören nicht automatisch in dieses Methodenprojekt.
-3. Projektzugriffe prüfen, die vier Labels anlegen und optional ein Board konfigurieren. Der Datei-Merge allein richtet Labels, Zugriffsschutz oder Worker nicht ein.
-4. Ein Feature-Issue mit der Vorlage öffnen, beide RE-Zugänge und Benachrichtigungen prüfen und den Analysten zur Umfangsklärung beauftragen. Erfolg ist ein verständlicher, abgegrenzter Featureumfang; keine Zahl von Kommentaren oder automatisch erzeugten PBIs.
+1. In der Fachprojekt-Session „Initialisiere die Factory“ beauftragen. Der verfügbare [Initialisierungsskill](.agents/skills/initialize-factory/SKILL.md) übernimmt Vorlage, `factory.md`, AGENTS-Einstieg und die vier Labels sowie den Einrichtungs-MR. Wiederholte Aufrufe ergänzen nur Fehlendes. Details und Zugriffsgrenzen stehen in der [Projektstartanleitung](factory-start.md).
+2. Die Session prüft die tatsächliche Aktivierung auf dem Default-Branch; GitLab liest Beschreibungsvorlagen von dort. Siehe [GitLab-Beschreibungsvorlagen](https://docs.gitlab.com/user/project/description_templates/). Pflichtfreigaben, fehlende Rechte oder unklare RE-Sichtbarkeit werden konkret gemeldet und nicht umgangen.
+3. Danach ein Feature-Issue mit der Vorlage öffnen, beide RE-Zugänge und Benachrichtigungen prüfen und den Analysten zur Umfangsklärung beauftragen. Erfolg ist ein verständlicher, abgegrenzter Featureumfang; keine Zahl von Kommentaren oder automatisch erzeugten PBIs.
 
 Die Rollen- und Ablageentscheidung ist ein Kandidat für einen Decision Record. Ein neuer Record wird erst nach Zustimmung angelegt. Das vorliegende Verfahren dokumentiert den beauftragten Arbeitsentwurf.
