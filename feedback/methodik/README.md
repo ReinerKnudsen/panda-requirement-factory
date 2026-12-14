@@ -39,4 +39,6 @@ Die folgenden Bewertungen enthalten vorgeschlagene Präzisierungen. Eine verbind
 | [FB-018](FB-018-bewertung.md) | Unterstützte Operation, erforderlicher Objektzustand und fachlicher Durchsetzungszeitpunkt in der Befundsichtung |
 | [FB-019](FB-019-bewertung.md) | Folgen neuer Varianten für Fallregeln, Defaults und Ergebniszustände; Ableitung und offenes Verhalten trennen |
 
+| [FB-021](FB-021-bewertung.md) | Gemeinsame Fähigkeiten und benötigte Ausprägungen je Geschäftsvorfall zuordnen |
+
 Visualisierungsprüfung: Die Tabelle reicht als Themenübersicht. Die vorhandenen allgemeinen Beziehungsdiagramme bleiben in den verlinkten Bewertungen als bearbeitbarer Mermaid-Quelltext erhalten.
