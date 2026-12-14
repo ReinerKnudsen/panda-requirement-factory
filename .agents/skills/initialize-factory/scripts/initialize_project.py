@@ -112,18 +112,29 @@ def plan(project: Path, factory: Path, revision: str, url: str, context: dict) -
             preserved.append('factory.md')
     else:
         changes['factory.md'] = config
-    template_name = '.gitlab/issue_templates/Feature.md'
+    configured_template = table_value(config_path.read_text(), 'Feature-Vorlage') if config_path.exists() else None
+    template_name = configured_template or '.gitlab/issue_templates/Feature.md'
+    allowed_templates = ('.gitlab/issue_templates/Feature.md', '.gitlab/issue_templates/Feature-Factory.md')
+    if template_name not in allowed_templates:
+        raise ValueError('Nicht unterstützter aktiver Vorlagenpfad; bestehenden Pfad zuerst abgleichen.')
     target = safe_target(project, template_name)
-    if target.exists() and target.read_text().rstrip() != template.rstrip():
-        template_name = '.gitlab/issue_templates/Feature-Factory.md'
-        target = safe_target(project, template_name)
-    if target.exists():
-        if target.read_text().rstrip() != template.rstrip():
-            conflicts.append(f'{template_name}: bestehende abweichende Vorlage bleibt erhalten')
-        else:
+    if configured_template:
+        # An explicitly bound template may legitimately contain project customizations.
+        if target.exists():
             preserved.append(template_name)
+        else:
+            changes[template_name] = template
     else:
-        changes[template_name] = template
+        if target.exists() and target.read_text().rstrip() != template.rstrip():
+            template_name = '.gitlab/issue_templates/Feature-Factory.md'
+            target = safe_target(project, template_name)
+        if target.exists():
+            if target.read_text().rstrip() != template.rstrip():
+                conflicts.append(f'{template_name}: bestehende abweichende Vorlage bleibt erhalten')
+            else:
+                preserved.append(template_name)
+        else:
+            changes[template_name] = template
     agents = safe_target(project, 'AGENTS.md')
     existing = agents.read_text() if agents.exists() else ''
     if BEGIN in existing or END in existing:

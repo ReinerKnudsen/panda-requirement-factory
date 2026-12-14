@@ -47,6 +47,7 @@ Stand: 14. Dezember 2026. Der Methodenentwurf wird anhand verallgemeinerbarer An
 | [Requirement Factory](requirement-factory.md) | Analyst, Requirements Designer und Integrator; gemeinsamer RE-Dialog über GitLab |
 | [Feature-Vorgang](feature-vorgang.md) | Erprobungsablauf von der Featureidee zum bestätigten fachlichen Umfang, mit Labels und Übergabegrenze |
 | [Fachprojekt starten](factory-start.md) | „Initialisiere die Factory“: automatische Projektanbindung, danach erster Analystenauftrag und Dialogprüfung |
+| [Factory aktualisieren](factory-start.md#bestehende-anbindung-aktualisieren) | Expliziter Versionswechsel mit Erhaltung lokaler Anpassungen und Update-MR |
 | [Feature-Issue-Template](.gitlab/issue_templates/Feature.md) | Direkt in GitLab nutzbare Vorlage für ein Feature-Issue |
 | [Junior-Engineer-Review](junior-review.md) | Start, sobald der RE das Feature als vollständig definiert benennt; PBIs und AK mit Feature-Kontext, ohne weitere Fachinformationen oder Memory; einfache Erkenntnisliste und gemeinsame Besprechung |
 | [Arbeitsregeln für Agents](AGENTS.md) | Dauerhafte Vorgaben für die Zusammenarbeit und Einstieg in die lokalen Skills |

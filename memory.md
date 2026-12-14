@@ -109,6 +109,12 @@ Der Nutzer beauftragt am 14. Dezember 2026 ausdrücklich, die Einrichtung durch 
 
 Der Skill wird einmalig auf dem Arbeitsplatz verfügbar gemacht, damit der Sprachauftrag auch ohne Projektvorwissen routbar ist. Diese Bereitstellung speichert nur den allgemeinen Methodenort und eine Version, kein Produktwissen. Die Initialisierung selbst wird in dieser Methodensession nicht gegen ein Fachprojekt ausgeführt. Erste Featureanalyse und automatische Reaktion auf neue Kommentare bleiben getrennte Aufträge.
 
+## Eigener Aktualisierungsauftrag
+
+Der Nutzer bestätigt am 14. Dezember 2026 den getrennten Ablauf „Aktualisiere die Factory“. Der Skill [update-factory](.agents/skills/update-factory/SKILL.md) konkretisiert den ausdrücklichen Versionswechsel einer bestehenden Fachprojekt-Anbindung. Der bisher gebundene und der ausgewählte Zielcommit werden verglichen. Lokale Vorlagenanpassungen werden erhalten beziehungsweise bei nicht überlappenden Änderungen zusammengeführt. Echte Konflikte, uneindeutige Vorlagennamen und nicht erklärte Rücksprünge werden vor dem Schreiben sichtbar gemacht. `factory.md` hält Zielcommit und aktive Vorlage fest, vorhandene fachliche Fundstellen und Zuständigkeiten bleiben erhalten.
+
+Der Auftrag umfasst den begrenzten Update-MR und dessen Aktivierung im bestehenden Berechtigungsrahmen. Bereits vorhandene Issues werden nicht umgeschrieben. Ein erneuter Aufruf im aktuellen Stand erzeugt keine weitere Dateiänderung. Erstinitialisierung bleibt ergänzend und führt keinen stillschweigenden Versionswechsel durch. Ein tatsächlicher Update-Lauf gegen ein Fachprojekt ist in dieser Methodensession nicht beauftragt; lokale Tests verwenden ausschließlich temporäre synthetische Repositories.
+
 ## Kurzer Einstieg statt Analyseformular
 
 Nutzerkorrektur zur Feature-Vorlage: Die bisherige Vorlage war für den Einstieg zu umfangreich. Der Eingang wird auf Idee und Nutzen in wenigen Sätzen verkürzt. Die strukturierte Analyse, Umfangsabgrenzung und Modellpflege sind Aufgabe des Analysten im kreativen Dialog. Auch unklare Ziele dürfen gemeinsam entwickelt werden. Die spätere Prüfstruktur bleibt im Vorgang; sie wird nicht als vorab auszufüllender Fragebogen oder als leere Abschnittssammlung ins neue Issue übertragen. Bereits angelegte Issues oder im Fachprojekt installierte Vorlagen werden durch eine Änderung im Methodenrepository nicht automatisch überschrieben.
