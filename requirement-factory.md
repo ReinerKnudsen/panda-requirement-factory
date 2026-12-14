@@ -1,0 +1,59 @@
+# Requirement Factory
+
+Stand: 14. Dezember 2026. „Requirement Factory“ ist die vom Nutzer gewählte Bezeichnung für den Assistenten. Die interne Zusammenarbeit erfolgt über GitLab-Issues. **Wir beginnen mit genau einem Issue pro Feature und definieren zuerst dessen fachlichen Umfang und Inhalt.** Die konkrete Automatisierung und spätere PBI-Abbildung sind noch nicht eingerichtet.
+
+## Einstieg
+
+- [Feature-Issue-Template](.gitlab/issue_templates/Feature.md): Einstieg und fortgeschriebener fachlicher Entwurf.
+- [Vorgangsdefinition](feature-vorgang.md): Dialog, Umfangsprüfung, Bestätigung, Labels und spätere Übergabe.
+
+DevOps erhält später ausschließlich freigegebene Ergebnisse. Eine DevOps-Auftragssteuerung oder Webhook-Lösung ist kein Bestandteil dieses Arbeitsmodells.
+
+## Rollen und Zusammenarbeit
+
+| Rolle | Verantwortung | Rückgabe und Grenze |
+| --- | --- | --- |
+| Analyst | Mit REs Ziele und fachliche Zusammenhänge entwickeln, Lücken und Widersprüche erkennen, Lösungswege hinterfragen und Alternativen anbieten; Modelle und Entwurf fortschreiben. | Aktueller Featureentwurf mit sichtbaren Annahmen und offenen Fragen. Fachliche Konflikte und Prioritäten gehen an den benannten PO. |
+| Requirements Designer | Nach ausdrücklicher Beauftragung fachlich geschnittene PBIs, prüfbare AK, möglichst Testfälle und konkrete Abhängigkeiten entwickeln. | Änderungsentwurf mit Bezug zu geklärten Grundlagen. Neue Verpflichtungen bleiben Vorschläge; ungeklärte Fachlichkeit geht an den Analysten zurück. |
+| Integrator | Entwurf gegen vorhandene Anforderungen, Ziele, Fachmodelle, Regeln und Entscheidungen prüfen. | Formale und eindeutig aus bestätigten Regeln lösbare Befunde direkt an den Designer; fachliche Lücken oder Konflikte an den Analysten, gegebenenfalls mit RE. Keine automatische fachliche Freigabe. |
+
+Die führende Gesprächssession übernimmt im empfohlenen Zuschnitt Analystenrolle und Koordination. Ein zusätzlicher Koordinator ist für die Erprobung nicht nötig. Aktive kreative Mitarbeit, Ebenentreue und sichtbare Annahmen gelten für alle Rollen. Spezialisierung entbindet niemanden vom Mitdenken.
+
+Ein gemischter Befund wird bei Bedarf geteilt, damit unabhängige Korrekturen weiterlaufen können. Entscheidend ist der fachliche Entscheidungsbedarf: Auch eine kurze Änderung von „kann“ zu „muss“ kann eine neue Pflicht erzeugen und gehört dann in die Fachklärung.
+
+```mermaid
+flowchart TD
+  H["Mehrere REs / zuständiger PO"] <--> A["Analyst: Featureumfang im Issue entwickeln"]
+  A <--> M["Gemeinsame Fachmodelle und Regeln"]
+  A --> U["RE bestätigt den konkreten Umfang"]
+  U -.->|Später ausdrücklich beauftragen| D["Requirements Designer"]
+  D --> I["Integrator"]
+  I -->|Formale / bereits eindeutig geregelte Korrekturen| D
+  I -->|Fachliche Klärung| A
+```
+
+Visualisierungsprüfung: Die Übersicht trennt den aktuellen Umfangsdialog von der späteren Ausarbeitung und zeigt gezielte Rückwege.
+
+## Führender Stand und Übergaben
+
+Im Feature-Issue hält die Beschreibung den aktuellen Entwurf; Kommentare und Threads halten den Dialog. Übergreifende Modelle und Regeln werden an ihren führenden Fundstellen im Repository verlinkt. Die konkrete Zuordnung weiterer PBI-Artefakte wird erst bei deren Einführung festgelegt. Eine Umstellung bestehender Produktablagen wird nicht stillschweigend vorgenommen.
+
+Eine spätere Workerübergabe benennt Ziel, Umfang, Betrachtungsebene, beauftragte Rolle, den konkreten Eingabestand und relevante Fundstellen. Dazu gehören bestätigte Grundlagen, sichtbare AN-IDs, Questions und das erwartete Ergebnis. Ein knapper Index ersetzt keine benötigten Inhalte. Fehlende Grundlagen begrenzen die Aussagekraft einer Prüfung.
+
+Der Integrator prüft auch übergreifende Grundlagen: Ein Vergleich nur mit alten PBIs könnte eine in beiden Ständen fehlende Anforderung übersehen. Vor Übernahme von Änderungen wird der aktuelle Stand abgeglichen; zwischenzeitliche Festlegungen werden nicht überschrieben. Gemeinsame Modelle werden koordiniert fortgeschrieben. Parallelisierung unabhängiger Features bleibt eine spätere Erprobung, kein Startauftrag.
+
+## Getrennter Erstlesetest
+
+Der [Junior Engineer](junior-review.md) ergänzt die kontextreiche Integratorprüfung. Er erhält ausschließlich ein Feature und dessen PBIs einschließlich AK, keine Modelle, weiteren Fachinformationen, Gesprächshistorie, früheren Befunde oder Memory. Jeder Lauf beginnt neu, ohne Werkzeugaufrufe und eigene Ablage. Seine einfache Erkenntnisliste wird gemeinsam gesichtet. Die frühe Umfangsbestätigung allein löst diesen Review nicht aus.
+
+## Gemeinsamer Arbeitsraum
+
+Der interne RE-Dialog bleibt Entwicklern und Kunden unzugänglich. Vor Verwendung eines bestehenden GitLab-Projekts werden effektive und geerbte Zugriffe einschließlich Repository und Worker-Ausgaben geprüft. Labels steuern Arbeit, keine Berechtigungen. Auch vertrauliche Issues sind für entsprechende Entwicklerrollen lesbar; siehe [GitLab: vertrauliche Issues](https://docs.gitlab.com/user/project/issues/confidential_issues/). Ein neues Projekt wird für dieses Vorgehen nicht vorausgesetzt.
+
+Issue-Abonnements und gezielte Erwähnungen ermöglichen die Benachrichtigung der REs. Ein Label oder Kommentar startet ohne technische Anbindung keinen Worker. Für den ersten Versuch erfolgt ein ausdrücklicher manueller Start mit Issue-Verweis; laufende Rückschreibzugriffe benötigen den passenden Auftrag. Es wurde weder ein Bot eingerichtet noch ein Worker gestartet. Zustellung, Startweg und Zugriffe werden bei der Erprobung beobachtet.
+
+## Aktueller Umfang und offene Ausgestaltung
+
+Festgelegt sind der Start mit einem Feature-Issue, der gemeinsame GitLab-Dialog, die Umfangsklärung vor PBI-Detailarbeit, Integrator und Befundwege sowie die ausdrückliche Designer-Beauftragung durch den RE. Die Vorgangsdefinition konkretisiert dies zur Erprobung.
+
+Offen bleiben insbesondere die spätere Abbildung von PBIs als GitLab-Tasks, die Auslösebefugnis für weitere Korrekturrunden, ein automatisierter Workerbetrieb und die konkrete Veröffentlichung nach DevOps. Das fachliche [Gesamtbild](fachliches-gesamtbild.md) und seine noch offenen Ausgestaltungsfragen werden durch zusätzliche Rollen nicht ersetzt.

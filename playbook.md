@@ -262,6 +262,10 @@ Die lokalen Skills unterscheiden Planung neuer Arbeit, Überarbeitung bestehende
 
 Der Junior prüft besonders offensichtliche Auslassungen und fehlende Handlungsabschlüsse, klare Unterscheidungen von Fähigkeit und Pflicht sowie verständliche Konsequenzen bei nicht erfüllten Bedingungen. Eine bereits klare Vorbedingung erfordert keine redundante Negativregel oder erfundene Fehlermeldung; mögliche Gegenoperationen werden nicht automatisch zu neuen Anforderungen. Ein weiterer Review ist bei wesentlichen Änderungen an Ergebnis, Regelzusammenhang oder PBI-Zuschnitt gerechtfertigt und beginnt immer neu. Sein Nutzen wird an hilfreichen Klärungen und Verbesserungen im Verhältnis zum Sichtungsaufwand beurteilt, nicht allein an der Anzahl der Meldungen. Ein Epic als Kontext für die Prüfung seiner Features ist als spätere Erweiterung vorgesehen. [Übergabe, Startbedingungen und Vorlage](junior-review.md) konkretisieren diesen Einsatz. Die tatsächliche Laufumgebung muss die verlangten Einschränkungen unterstützen; die Definition selbst startet und belegt keinen Review. Die Kandidatenliste bleibt offen für weitere, durch die Erprobung begründete Skills.
 
+## Erprobungsvariante: Feature-Dialog in GitLab
+
+Die [Requirement Factory](requirement-factory.md) beginnt mit einem GitLab-Issue pro Feature. Der [Feature-Vorgang](feature-vorgang.md) und die [Issue-Vorlage](.gitlab/issue_templates/Feature.md) konkretisieren die gemeinsame fachliche Umfangsklärung vor der PBI-Ausarbeitung. Umfangsbestätigung, Designer-Beauftragung und Umsetzungsreife bleiben getrennt. Die konkreten Labels und Bedienkonventionen sind zur Erprobung ausgearbeitet; sie ersetzen keine noch offene allgemeine Methodenfestlegung.
+
 ## Optionale Anbindung an OpenSpec
 
 OpenSpec unterstützt die Planung von Änderungen mit Proposal, Spezifikationen, Design und Tasks; siehe [OpenSpec](https://github.com/Fission-AI/OpenSpec). Im aktuellen Arbeitsverzeichnis ist OpenSpec initialisiert, aber es gibt noch keine Changes oder ausgearbeiteten Specs.
