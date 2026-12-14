@@ -6,8 +6,34 @@ Stand: 14. Dezember 2026. „Requirement Factory“ ist die vom Nutzer gewählte
 
 - [Feature-Issue-Template](.gitlab/issue_templates/Feature.md): Einstieg und fortgeschriebener fachlicher Entwurf.
 - [Vorgangsdefinition](feature-vorgang.md): Dialog, Umfangsprüfung, Bestätigung, Labels und spätere Übergabe.
+- [Fachprojekt starten](factory-start.md): automatische Einrichtung mit „Initialisiere die Factory“, Projektanbindung und erster Analystenauftrag.
 
 DevOps erhält später ausschließlich freigegebene Ergebnisse. Eine DevOps-Auftragssteuerung oder Webhook-Lösung ist kein Bestandteil dieses Arbeitsmodells.
+
+## Factory, Fachprojekt und Ausführung auseinanderhalten
+
+**Aktueller Stand:** Dieses Repository enthält die allgemeine Methode, Rollenbeschreibungen, Skills, Vorlage und Vorgangsdefinition. Es ist noch kein eigenständiger laufender Factory-Dienst. Ein Issue beauftragt ohne technischen Startweg keinen Worker. Die Einrichtung der Projektanbindung wird dagegen durch den verfügbaren `initialize-factory`-Skill mit einem ausdrücklichen Auftrag automatisiert. Bestätigt ist die Trennung von Factory-Definition, Fachprojekt und projektgebundener Ausführung. Die konkrete technische Laufumgebung bleibt offen.
+
+**Bestätigter Zuschnitt:** Die Factory definiert projektunabhängig, wie gearbeitet wird. Das Fachprojekt führt, woran gearbeitet wird: Feature-Issues, Fachwissen, Modelle, Fragen, Annahmen und Produktentscheidungen. Ein konkreter Analystenlauf verbindet die benannte Methodenversion mit dem ausdrücklich beauftragten Projektkontext. Die Rolle ist wiederverwendbar, ihr fachlicher Arbeitskontext bleibt projektgebunden.
+
+| Ebene | Inhalt |
+| --- | --- |
+| Factory-Definition | Allgemeine Rollen, Vorgehensregeln, Vorlagen und Skills, zentral versioniert. |
+| Fachprojekt | Eigene Issues, führende Fachunterlagen, Zuständigkeiten und erlaubte Arbeitsaufträge; Verweis auf die verwendete Factory-Version. |
+| Laufumgebung | Startet einen konkreten Worker mit Rolle, Projekt, Auftrag, Eingabestand und begrenzten Zugriffsrechten. Zunächst ausdrücklich manuell, später gegebenenfalls automatisiert. |
+
+Das Fachprojekt benötigt nur die verwendete Vorlage und einen kleinen Einstieg mit Methodenversion, führenden Fundstellen und Zuständigkeiten. Es muss weder sämtliche Rollendefinitionen duplizieren noch die technische Verteilung der Worker selbst implementieren. Labels und Übergaberegeln bleiben für die REs sichtbar. Der konkrete Analyst arbeitet im Issue und greift im erlaubten Umfang auf Projektgrundlagen zu; das Projekt kommuniziert nicht mit einem gemeinsamen fachlichen Gedächtnis aller Projekte.
+
+```mermaid
+flowchart LR
+  F["Factory: Methode und Rollendefinition"] -->|Versionierter Arbeitsrahmen| R["Projektgebundener Analystenlauf"]
+  P["Fachprojekt: Feature-Issue und Fachmodelle"] -->|Auftrag und erlaubter Kontext| R
+  R -->|Dialog und Entwurf| P
+```
+
+Visualisierungsprüfung: Die Darstellung trennt die Herkunft der Arbeitsregeln von der Herkunft des Fachwissens. Sie legt keinen zentralen Server fest.
+
+Ein eigenständiger gemeinsamer Factory-Dienst wäre eine mögliche spätere Laufumgebung, keine Voraussetzung dieses Zuschnitts. Bei mehreren Projekten bleiben Aufträge, Zugriffe und fachliche Arbeitsstände getrennt. Das Methodenrepository übernimmt nur verallgemeinerbare Methodenrückmeldungen. Für den Junior gilt weiterhin die strengere Regel: ausschließlich das erlaubte Feature-/PBI-/AK-Paket, kein weiteres Projektwissen oder Memory.
 
 ## Rollen und Zusammenarbeit
 
