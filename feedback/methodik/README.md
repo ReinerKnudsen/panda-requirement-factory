@@ -44,5 +44,6 @@ Die folgenden Bewertungen enthalten vorgeschlagene Präzisierungen. Eine verbind
 | [FB-025](FB-025-bewertung.md) | Fragenablage nach fachlicher Ebene eingrenzen und redaktionellen Abschluss von Beantwortung trennen |
 | [FB-026](FB-026-bewertung.md) | Detailfragen nach Umfangsentscheidungen auf Relevanz und tatsächliche Abhängigkeit prüfen |
 | [FB-027](FB-027-bewertung.md) | Spezifische Umfangspunkte beim Übergang in passende PBI-Kontexte erhalten |
+| [FB-029](FB-022-023-bewertung.md#ergänzung-aus-fb-029-verantwortlichkeit-ergebnisbedarf-und-definitionstiefe) | Teilbestätigung von Verantwortlichkeit und Ergebnisbedarf gegenüber offener Definitionstiefe unterscheiden; Ergänzung zur bestehenden Bewertung |
 
 Visualisierungsprüfung: Die Tabelle reicht als Themenübersicht. Die vorhandenen allgemeinen Beziehungsdiagramme bleiben in den verlinkten Bewertungen als bearbeitbarer Mermaid-Quelltext erhalten.

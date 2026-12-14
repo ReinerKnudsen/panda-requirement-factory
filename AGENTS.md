@@ -44,6 +44,8 @@ Nutze für die GitLab-Erprobung requirement-factory.md, feature-vorgang.md und .
 
 ## Laufübersicht bei paralleler Arbeit
 
+Pflege die vier Bereiche der [Projektübersicht](worker-uebersicht.md#fachliche-projektübersicht) nach verarbeiteten Antwortrunden, vor Rückfragepausen und bei Übergaben: vereinbarter Fokus, tatsächliche Ausarbeitungen, nächste Entscheidungen und neue Entdeckungen. Nutze kurze Zusammenfassungen mit führenden Quellen und stabilen Referenzen; übertrage diese Pflege nicht an den RE. Teilbestätigungen erhalten den offenen Restbedarf. Neue Entdeckungen sichern, passend einordnen und ohne ausdrücklichen Auftrag weder den Fokus wechseln noch weitere Worker starten. Schreibe Änderungen versionsgeprüft über den Helfer fort; die Übersicht ist eine Lesesicht, kein zweites führendes Backlog. Produktinhalte bleiben im Fachprojekt. Der Junior erhält keine zusätzliche Pflegeaufgabe.
+
 Nutze bei eingerichteter paralleler Arbeit [worker-uebersicht.md](worker-uebersicht.md): Jeder ausdrücklich beauftragte Workerauftrag erhält einen referenzierbaren Eingabestand und eine Lauf-ID. Die ausführende Session meldet tatsächlichen Beginn, Aktivität, Warten mit konkretem Rückfrageort, ausdrückliche Fortsetzung und Abschluss mit Ergebnisverweis. `scripts/factory_activity.py` führt das gemeinsame lokale Journal aller Worktrees; die Ansicht startet keine Worker. Behaupte ohne Meldung keine Aktivität und ohne Ergebnisprüfung keine fachliche Freigabe. Alte Sessions und fremde Rechner werden nicht automatisch erfasst. Der Junior bleibt werkzeuglos; die beauftragende Session übernimmt seine Laufmeldungen. Produktlaufdaten bleiben ausschließlich im Fachprojekt. Siehe die Anleitung für Einrichtung und Statusgrenzen.
 
 ## Lokale Skills und Agentenrolle

@@ -17,6 +17,7 @@ import uuid
 
 STATES = ('queued', 'running', 'waiting', 'completed', 'failed', 'cancelled')
 TERMINAL = {'completed', 'failed', 'cancelled'}
+OVERVIEW_KINDS = {'focus', 'decision', 'discovery'}
 TRANSITIONS = {
     'queued': {'running', 'cancelled'},
     'running': {'waiting', *TERMINAL},
@@ -57,6 +58,17 @@ def database(path):
                 run_id TEXT NOT NULL REFERENCES runs(id),
                 at TEXT NOT NULL, status TEXT NOT NULL, detail TEXT NOT NULL,
                 result TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS overview_items (
+                id TEXT PRIMARY KEY, kind TEXT NOT NULL, title TEXT NOT NULL,
+                summary TEXT NOT NULL, source TEXT NOT NULL, recommendation TEXT NOT NULL,
+                status TEXT NOT NULL, outcome TEXT NOT NULL,
+                updated_at TEXT NOT NULL, version INTEGER NOT NULL);
+            CREATE UNIQUE INDEX IF NOT EXISTS one_open_focus
+                ON overview_items(kind) WHERE kind='focus' AND status='open';
+            CREATE TABLE IF NOT EXISTS overview_events (
+                sequence INTEGER PRIMARY KEY AUTOINCREMENT,
+                item_id TEXT NOT NULL REFERENCES overview_items(id),
+                at TEXT NOT NULL, payload TEXT NOT NULL);
         ''')
         con.execute('BEGIN IMMEDIATE')
         yield con
@@ -118,6 +130,63 @@ def heartbeat(path, run_id):
         con.execute('UPDATE runs SET heartbeat_at=? WHERE id=?', (now(), run_id))
 
 
+def put_overview(path, item):
+    """Version-checked assistant-maintained reading view, not a second backlog."""
+    required = {'id', 'kind', 'title', 'summary', 'source', 'expected_version'}
+    if not isinstance(item, dict) or not required <= item.keys():
+        raise ValueError('Übersichtseintrag benötigt ID, Art, Titel, Kurzstand, Quelle und expected_version.')
+    if set(item) - required - {'recommendation'}:
+        raise ValueError('Unbekannte Felder im Übersichtseintrag.')
+    for key in required - {'expected_version'}:
+        if not isinstance(item[key], str) or not item[key].strip() or len(item[key]) > 4000:
+            raise ValueError(f'Ungültiges Übersichtsfeld: {key}.')
+    recommendation = item.get('recommendation', '')
+    if not isinstance(recommendation, str) or len(recommendation) > 4000:
+        raise ValueError('Ungültiger Vorschlag.')
+    if item['kind'] not in OVERVIEW_KINDS:
+        raise ValueError('Art muss focus, decision oder discovery sein.')
+    if type(item['expected_version']) is not int or item['expected_version'] < 0:
+        raise ValueError('expected_version muss eine nichtnegative Ganzzahl sein.')
+    with database(path) as con:
+        old = con.execute('SELECT * FROM overview_items WHERE id=?', (item['id'],)).fetchone()
+        if (old['version'] if old else 0) != item['expected_version']:
+            raise ValueError('Übersicht zwischenzeitlich geändert; aktuellen Stand lesen.')
+        if old and (old['kind'] != item['kind'] or old['status'] != 'open'):
+            raise ValueError('Art und abgeschlossene Einträge erhalten; für neue Sachverhalte neue ID verwenden.')
+        if item['kind'] == 'focus' and con.execute(
+                "SELECT 1 FROM overview_items WHERE kind='focus' AND status='open' AND id<>?",
+                (item['id'],)).fetchone():
+            raise ValueError('Es gibt bereits einen aktuellen Fokus; diesen fortschreiben oder begründet abschließen.')
+        at = now()
+        row = dict(id=item['id'], kind=item['kind'], title=item['title'], summary=item['summary'],
+                   source=item['source'], recommendation=recommendation, status='open', outcome='',
+                   updated_at=at, version=item['expected_version'] + 1)
+        con.execute('''INSERT INTO overview_items VALUES (:id,:kind,:title,:summary,:source,
+                       :recommendation,:status,:outcome,:updated_at,:version)
+                       ON CONFLICT(id) DO UPDATE SET title=excluded.title,summary=excluded.summary,
+                       source=excluded.source,recommendation=excluded.recommendation,
+                       updated_at=excluded.updated_at,version=excluded.version''', row)
+        con.execute('INSERT INTO overview_events(item_id,at,payload) VALUES (?,?,?)',
+                    (row['id'], at, json.dumps(row, ensure_ascii=False)))
+        return row
+
+
+def close_overview(path, item_id, expected_version, outcome):
+    if not outcome.strip():
+        raise ValueError('Erledigung oder Zurückstellung benötigt einen Ergebnis-/Weiterführungsverweis.')
+    with database(path) as con:
+        old = con.execute('SELECT * FROM overview_items WHERE id=?', (item_id,)).fetchone()
+        if not old or old['version'] != expected_version or old['status'] != 'open':
+            raise ValueError('Übersichtseintrag unbekannt, geändert oder bereits abgeschlossen.')
+        row = dict(old)
+        row.update(status='closed', outcome=outcome, updated_at=now(), version=expected_version + 1)
+        con.execute('''UPDATE overview_items SET status=:status,outcome=:outcome,
+                       updated_at=:updated_at,version=:version WHERE id=:id''', row)
+        con.execute('INSERT INTO overview_events(item_id,at,payload) VALUES (?,?,?)',
+                    (row['id'], row['updated_at'], json.dumps(row, ensure_ascii=False)))
+        return row
+
+
 def snapshot(path, stale_seconds=120):
     # Read-only connection: serving the board never changes worker states.
     con = sqlite3.connect(Path(path).as_uri() + '?mode=ro', uri=True, timeout=15)
@@ -126,6 +195,8 @@ def snapshot(path, stale_seconds=120):
         con.execute('BEGIN')
         runs = [dict(r) for r in con.execute('SELECT * FROM runs ORDER BY created_at DESC')]
         events = [dict(e) for e in con.execute('SELECT * FROM events ORDER BY sequence')]
+        has_overview = con.execute("SELECT 1 FROM sqlite_master WHERE name='overview_items'").fetchone()
+        items = [dict(r) for r in con.execute('SELECT * FROM overview_items ORDER BY updated_at DESC')] if has_overview else []
     finally:
         con.close()
     at = datetime.now(timezone.utc)
@@ -134,7 +205,7 @@ def snapshot(path, stale_seconds=120):
             not row['heartbeat_at'] or
             (at - datetime.fromisoformat(row['heartbeat_at'])).total_seconds() > stale_seconds)
     return {'as_of': at.isoformat(), 'stale_seconds': stale_seconds,
-            'runs': runs, 'events': events}
+            'runs': runs, 'events': events, 'overview': items}
 
 
 def server(path, port=8765):
@@ -244,6 +315,12 @@ def main(argv=None):
     pulse = sub.add_parser('heartbeat')
     pulse.add_argument('run_id')
     sub.add_parser('list')
+    overview = sub.add_parser('overview-put', help='Lesesicht aus führenden Unterlagen pflegen')
+    overview.add_argument('--body-file', type=Path, required=True)
+    close = sub.add_parser('overview-close', help='Eintrag mit Ergebnisverweis abschließen')
+    close.add_argument('item_id')
+    close.add_argument('--expected-version', required=True, type=int)
+    close.add_argument('--outcome', required=True)
     serve = sub.add_parser('serve')
     serve.add_argument('--port', type=int, default=8765)
     wrapped = sub.add_parser('track')
@@ -267,6 +344,12 @@ def main(argv=None):
         elif args.operation == 'heartbeat':
             heartbeat(path, args.run_id)
             output = {'heartbeat': 'ok', 'run_id': args.run_id}
+        elif args.operation == 'overview-put':
+            if args.body_file.stat().st_size > 32768:
+                raise ValueError('Übersichtseintrag zu groß; nur kurze Zusammenfassung und Quellenverweis ablegen.')
+            output = put_overview(path, json.loads(args.body_file.read_text(encoding='utf-8-sig')))
+        elif args.operation == 'overview-close':
+            output = close_overview(path, args.item_id, args.expected_version, args.outcome)
         elif args.operation == 'track':
             return track(path, args.run_id, command, args.result, workspace=args.project_root.resolve())
         else:
