@@ -45,6 +45,7 @@ Stand: 14. Dezember 2026. Der Methodenentwurf wird anhand verallgemeinerbarer An
 | [PBI Abhängigkeiten](pbi-abhaengigkeiten.md) | Führende Beziehungsangaben, Graph, Erfüllungsbedingungen und phasenbezogene Blocker |
 | [Lokale Agents und Skills](agents-and-skills.md) | Auswahl und Anpassung der Webinar-Vorlagen, Herkunft und zurückgestellte Werkzeuge |
 | [Requirement Factory](requirement-factory.md) | Analyst, Requirements Designer und Integrator; gemeinsamer RE-Dialog über GitLab |
+| [Workerübersicht und Timeline](worker-uebersicht.md) | Lokale Liveansicht für Aufträge, Rückfragen und Ergebnisse über mehrere Worktrees |
 | [Feature-Vorgang](feature-vorgang.md) | Erprobungsablauf von der Featureidee zum bestätigten fachlichen Umfang, mit Labels und Übergabegrenze |
 | [Fachprojekt starten](factory-start.md) | „Initialisiere die Factory“: automatische Projektanbindung, danach erster Analystenauftrag und Dialogprüfung |
 | [Weiteren RE onboarden](onboarding-re.md) | Schritte für macOS, Windows und Linux: persönliche Anmeldung, lokale Skills, Botzugang und erster gemeinsamer Durchlauf |

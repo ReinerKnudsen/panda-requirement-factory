@@ -42,6 +42,10 @@ Die wiederverwendbaren Skills können in Produktarbeitsbereichen Produktartefakt
 
 Nutze für die GitLab-Erprobung requirement-factory.md, feature-vorgang.md und .gitlab/issue_templates/Feature.md. Zunächst genau ein Issue pro Feature führen und dessen fachlichen Umfang und Inhalt klären. Keine DevOps-Auftragssteuerung oder Webhooks für diesen Ablauf einführen. Eine Umfangsbestätigung beauftragt weder Designer noch Umsetzung oder Junior-Review. GitLab-Tasks als mögliche spätere PBI-Träger bleiben auszugestalten; sie sind begrifflich keine Implementierungs-Tasks. Produkt-Issues bleiben im jeweiligen Produktarbeitsbereich. Die Erprobungslabels sind noch nicht eingerichtet.
 
+## Laufübersicht bei paralleler Arbeit
+
+Nutze bei eingerichteter paralleler Arbeit [worker-uebersicht.md](worker-uebersicht.md): Jeder ausdrücklich beauftragte Workerauftrag erhält einen referenzierbaren Eingabestand und eine Lauf-ID. Die ausführende Session meldet tatsächlichen Beginn, Aktivität, Warten mit konkretem Rückfrageort, ausdrückliche Fortsetzung und Abschluss mit Ergebnisverweis. `scripts/factory_activity.py` führt das gemeinsame lokale Journal aller Worktrees; die Ansicht startet keine Worker. Behaupte ohne Meldung keine Aktivität und ohne Ergebnisprüfung keine fachliche Freigabe. Alte Sessions und fremde Rechner werden nicht automatisch erfasst. Der Junior bleibt werkzeuglos; die beauftragende Session übernimmt seine Laufmeldungen. Produktlaufdaten bleiben ausschließlich im Fachprojekt. Siehe die Anleitung für Einrichtung und Statusgrenzen.
+
 ## Lokale Skills und Agentenrolle
 
 | Auftrag | Einstieg |

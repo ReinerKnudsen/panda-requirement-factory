@@ -69,6 +69,39 @@ Eine spätere Workerübergabe benennt Ziel, Umfang, Betrachtungsebene, beauftrag
 
 Der Integrator prüft auch übergreifende Grundlagen: Ein Vergleich nur mit alten PBIs könnte eine in beiden Ständen fehlende Anforderung übersehen. Vor Übernahme von Änderungen wird der aktuelle Stand abgeglichen; zwischenzeitliche Festlegungen werden nicht überschrieben. Gemeinsame Modelle werden koordiniert fortgeschrieben. Parallelisierung unabhängiger Features bleibt eine spätere Erprobung, kein Startauftrag.
 
+## Vorschlag: Projektanalyst und Designer parallel einsetzen
+
+Der Nutzer möchte mit dem Projektanalysten weiterarbeiten können, während ein Designer einen beauftragten Umfang ausarbeitet. Dies ist ein gewünschtes Arbeitsziel; die folgende Aufteilung ist zur Ausgestaltung vorgeschlagen, kein bereits laufender paralleler Betrieb.
+
+Der Projektanalyst bleibt fachlicher Gesprächspartner über die einzelne Designerübergabe hinaus. Ein Designer erhält einen ausdrücklich beauftragten, benannten Stand eines Features mit den relevanten Modell-, Regel- und Entscheidungsgrundlagen. Dieser Stand bleibt für den Lauf nachvollziehbar. Der Analyst kann andere Features weiterentwickeln oder neue Erkenntnisse zum selben Feature aufnehmen.
+
+| Situation | Vorgeschlagener Umgang |
+| --- | --- |
+| Analyse eines anderen unabhängigen Features | Parallel weiterarbeiten; gemeinsame Begriffe und Regeln weiterhin koordiniert pflegen. |
+| Neue Erkenntnis zum gerade ausgearbeiteten Feature | Als Änderung gegenüber der Designergrundlage sichtbar machen und Auswirkung prüfen. Neue Erkenntnisse sind nicht stillschweigend Teil des laufenden Auftrags. |
+| Neue Erkenntnis ändert eine tragende Grundlage | Betroffenen Designerumfang gezielt anpassen oder zurückstellen; unabhängige Teile können weiterbearbeitet werden. |
+| Designer liefert seinen Entwurf | Integrator prüft sowohl die beauftragte Grundlage als auch relevante Änderungen des aktuellen Projektstands vor einer Übernahme. |
+
+Der Analyst pflegt den aktuellen Featureentwurf. Der Designer arbeitet zunächst in einer getrennten Entwurfsablage beziehungsweise einem eigenen Änderungsbranch und überschreibt die gemeinsame Featurebeschreibung nicht. Sein Auftrag benennt erlaubte Dateien und Ergebnisort. Bei einer Dateibearbeitung schützen getrennte Arbeitskopien die parallele Arbeit; eine Branchbenennung allein verhindert keine gemeinsamen Dateizugriffe.
+
+Die vorgeschlagene Regel einer aktiven schreibenden Analysten-Session je Feature-Issue bleibt damit vereinbar: Sie sperrt nicht das gesamte Projekt und verhindert keinen getrennten Designlauf. Kommentare und Rückfragen können zusammengeführt werden, während die führenden Artefakte eindeutige Schreibzuständigkeiten behalten.
+
+```mermaid
+flowchart TD
+  H["REs"] <--> A["Projektanalyst: laufender Dialog"]
+  A -->|Ausdrücklich beauftragter Featurestand| D["Designer: getrennter Entwurf"]
+  A -->|Weitere Features und neue Erkenntnisse| P["Aktueller Projektstand"]
+  D --> I["Integrator"]
+  P -->|Relevante Änderungen seit Übergabe| I
+  I -->|Befunde / abgestimmte Übernahme| A
+```
+
+Visualisierungsprüfung: Die Darstellung zeigt gleichzeitig laufende Tätigkeiten und den Abgleich bei der Rückführung. Der aktuelle Projektstand wird durch eine Designerübergabe nicht eingefroren.
+
+Fachlicher Featurestand und Ausführungszustand eines Designerauftrags sind zu unterscheiden. Die beauftragte [Workerübersicht mit Timeline](worker-uebersicht.md) zeigt registrierte Aufträge, Rückfragen und Ergebnisse über mehrere lokale Worktrees. Die bisherigen vier Analyse-/Umfangslabels werden dadurch nicht geändert. Ein laufender Auftrag wird durch die ausführende Session oder den Prozessstarter gemeldet; ein Label allein belegt keine Aktivität. Die erste lokale Umsetzung ist vorhanden, die Übernahme in Fachprojekte bleibt ein ausdrücklicher Einrichtungsschritt.
+
+Im manuellen Betrieb können getrennte projektgebundene Sessions die Rollen übernehmen. Designerstart, Zugangsbereitstellung, Arbeitskopien und Ergebnisübergabe müssen dafür konkret eingerichtet werden. Ein dauerhaft laufender Designer oder automatische Verteilung auf Worker wird nicht behauptet. Die ausdrückliche Designer-Beauftragung und die bestehende menschliche Entscheidungszuständigkeit bleiben erhalten.
+
 ## Getrennter Erstlesetest
 
 Der [Junior Engineer](junior-review.md) ergänzt die kontextreiche Integratorprüfung. Er erhält ausschließlich ein Feature und dessen PBIs einschließlich AK, keine Modelle, weiteren Fachinformationen, Gesprächshistorie, früheren Befunde oder Memory. Jeder Lauf beginnt neu, ohne Werkzeugaufrufe und eigene Ablage. Seine einfache Erkenntnisliste wird gemeinsam gesichtet. Die frühe Umfangsbestätigung allein löst diesen Review nicht aus.
