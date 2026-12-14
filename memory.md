@@ -109,6 +109,10 @@ Der Nutzer beauftragt am 14. Dezember 2026 ausdrücklich, die Einrichtung durch 
 
 Der Skill wird einmalig auf dem Arbeitsplatz verfügbar gemacht, damit der Sprachauftrag auch ohne Projektvorwissen routbar ist. Diese Bereitstellung speichert nur den allgemeinen Methodenort und eine Version, kein Produktwissen. Die Initialisierung selbst wird in dieser Methodensession nicht gegen ein Fachprojekt ausgeführt. Erste Featureanalyse und automatische Reaktion auf neue Kommentare bleiben getrennte Aufträge.
 
+## Kurzer Einstieg statt Analyseformular
+
+Nutzerkorrektur zur Feature-Vorlage: Die bisherige Vorlage war für den Einstieg zu umfangreich. Der Eingang wird auf Idee und Nutzen in wenigen Sätzen verkürzt. Die strukturierte Analyse, Umfangsabgrenzung und Modellpflege sind Aufgabe des Analysten im kreativen Dialog. Auch unklare Ziele dürfen gemeinsam entwickelt werden. Die spätere Prüfstruktur bleibt im Vorgang; sie wird nicht als vorab auszufüllender Fragebogen oder als leere Abschnittssammlung ins neue Issue übertragen. Bereits angelegte Issues oder im Fachprojekt installierte Vorlagen werden durch eine Änderung im Methodenrepository nicht automatisch überschrieben.
+
 ## Gemeinsame Nutzung und Schutz des RE-Dialogs
 
 Aktuelle Festlegung vom 14. Dezember 2026: Die gemeinsame RE-Arbeit beginnt in GitLab mit genau einem Issue pro Feature. Zuerst werden der exakte fachliche Umfang und Inhalt beschrieben. Die Issue-Beschreibung hält den aktuellen Entwurf; Kommentare und Threads tragen den Dialog. Entwickler und Kunden erhalten keinen Zugriff auf die internen Entwurfsdiskussionen. Die effektiven Projekt- und geerbten Rechte müssen vor der Nutzung geprüft werden; Labels und vertrauliche Issues ersetzen keine RE-Gruppengrenze.

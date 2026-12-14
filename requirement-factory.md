@@ -62,7 +62,7 @@ Visualisierungsprüfung: Die Übersicht trennt den aktuellen Umfangsdialog von d
 
 ## Führender Stand und Übergaben
 
-Im Feature-Issue hält die Beschreibung den aktuellen Entwurf; Kommentare und Threads halten den Dialog. Übergreifende Modelle und Regeln werden an ihren führenden Fundstellen im Repository verlinkt. Die konkrete Zuordnung weiterer PBI-Artefakte wird erst bei deren Einführung festgelegt. Eine Umstellung bestehender Produktablagen wird nicht stillschweigend vorgenommen.
+Im Feature-Issue hält die Beschreibung den aktuellen Entwurf; Kommentare und Threads halten den Dialog. Die Eingangsvorlage fragt nur nach Idee und Nutzen. Umfang, Abläufe, Regeln und Modellbezüge erarbeitet und pflegt der Analyst schrittweise; er überträgt diese Analysearbeit nicht als auszufüllendes Formular an die REs. Übergreifende Modelle und Regeln werden an ihren führenden Fundstellen im Repository verlinkt. Die konkrete Zuordnung weiterer PBI-Artefakte wird erst bei deren Einführung festgelegt. Eine Umstellung bestehender Produktablagen wird nicht stillschweigend vorgenommen.
 
 Eine spätere Workerübergabe benennt Ziel, Umfang, Betrachtungsebene, beauftragte Rolle, den konkreten Eingabestand und relevante Fundstellen. Dazu gehören bestätigte Grundlagen, sichtbare AN-IDs, Questions und das erwartete Ergebnis. Ein knapper Index ersetzt keine benötigten Inhalte. Fehlende Grundlagen begrenzen die Aussagekraft einer Prüfung.
 

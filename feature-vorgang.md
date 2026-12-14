@@ -12,7 +12,9 @@ Die Methode bleibt produktunabhängig. Konkrete Feature-Issues und Fachmodelle e
 
 ## 1. Issue anlegen
 
-Der RE wählt die [Vorlage Feature](.gitlab/issue_templates/Feature.md), beschreibt Anlass und Ziel und benennt die fachliche Fähigkeit im Titel. Vorhandene Quellen können verlinkt werden. Der Analyst hilft beim Vervollständigen; ein vollständig ausgefülltes Formular ist keine Eintrittsbedingung. Unbekannte Angaben bleiben sichtbar offen.
+Der RE wählt die [Vorlage Feature](.gitlab/issue_templates/Feature.md), vergibt einen Titel und schildert die Idee sowie den gewünschten Nutzen in wenigen Sätzen. Vorhandene Quellen können verlinkt werden. Sind Ziel oder Nutzen selbst noch unklar, hilft der Analyst bereits bei dieser Klärung.
+
+Die Eingabevorlage enthält nur diesen kurzen Einstieg. Die spätere Umfangsprüfung ist Arbeitsauftrag des Analysten, kein vom Menschen vorab auszufüllender Fragebogen. Der Analyst entwickelt den Entwurf schrittweise aus dem vorhandenen Material und dem Dialog, ergänzt nur hilfreiche Abschnitte und hält entscheidungsrelevante Unklarheiten sichtbar. Er erzeugt zum Start keine leeren Tabellen und keine Liste sämtlicher theoretisch noch ausfüllbarer Felder. Bereits bekannte Inhalte werden selbstständig übernommen; der RE bestätigt oder korrigiert die fachliche Verdichtung.
 
 Der zuständige RE, die Product-Owner-Zuständigkeit und der Arbeitsauftrag werden früh geklärt. Mehrere REs dürfen am selben Issue mitarbeiten. Beiträge und Entscheidungen müssen ihren tatsächlichen Verfassern zuordenbar sein; der PO entscheidet nicht auflösbare fachliche Konflikte und Prioritätsfragen.
 
