@@ -118,6 +118,14 @@ class AccessTests(unittest.TestCase):
         self.assertNotIn(TOKEN,output.getvalue())
         self.assertIn('RE-Analyst',output.getvalue())
 
+    def test_windows_utf8_bom_comment_is_read_without_bom(self):
+        body=self.root/'comment.md';body.write_bytes(b'\xef\xbb\xbf'+ 'Fachliche Übergabe'.encode('utf-8'))
+        fake=Fake();output=io.StringIO()
+        with patch.object(access,'Transport',return_value=fake),contextlib.redirect_stdout(output):
+            status=access.main(['--project-root',str(self.root),'--project-url',URL,'comment','3','--body-file',str(body)])
+        self.assertEqual(status,0)
+        self.assertEqual(fake.calls[-1][2],{'body':'Fachliche Übergabe'})
+
     def test_url_credentials_and_insecure_urls_are_refused(self):
         for value in ('http://gitlab.example.test/team/project','https://user:secret@gitlab.example.test/team/project','https://gitlab.example.test/team/project?token=secret'):
             with self.assertRaises(access.AccessError):access.project_location(value)

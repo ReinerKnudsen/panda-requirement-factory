@@ -166,6 +166,8 @@ Am 14. Dezember 2026 nennt der Nutzer den Assistenten „Requirement Factory“ 
 
 ## Methodenfeedback aus der Erprobung
 
+[FB-027](feedback/methodik/FB-027-bewertung.md) konkretisiert als Vorschlag die Übergabeprüfung spezifischer Umfangspunkte: Eine bestätigte Featuregrenze und Zuordnungsanweisung belegen noch keine ausgeführte PBI-/AK-Abdeckung. Fachlicher Bezug und Geltungsbereich bleiben bei der Ausarbeitung erhalten; fehlende konkrete Zuordnung bleibt sichtbar. Keine Produktinhalte oder Umsetzungsreife übernommen.
+
 [FB-026](feedback/methodik/FB-026-bewertung.md) ordnet die erneute Relevanzprüfung vorgemerkter Detailfragen nach einer Umfangsentscheidung als Anwendung vorhandener Auswirkungsregeln ein. Fragen können für den betrachteten Umfang entfallen, ohne fachlich beantwortet oder automatisch zu späteren Anforderungen zu werden. Ähnlich benannte eigenständige Fähigkeiten bleiben gesondert zu prüfen. Sichtung, Bestätigung und Designerstart bleiben getrennt. Ein zusätzlicher Prüfanlass ist vorgeschlagen, keine neue allgemeine Pflichtvorlage beschlossen.
 
 [FB-025](feedback/methodik/FB-025-bewertung.md) zieht die pauschale Ablagebehauptung aus FB-024 zurück: Die Reichweite einer Anweisung war auf weitere fachliche Ebenen ausgedehnt worden. Der Assistent präzisiert seinen eigenen Ablagevorschlag auf Projektfragen gegenüber Feature-/PBI-Fragen; eine allgemeine Nutzerbestätigung dieser Ausgestaltung wird nicht unterstellt. Redaktionelles Schließen eines irrtümlich getrennten Issues ist von fachlicher Beantwortung zu unterscheiden. Die Restumfangsnachverfolgung aus FB-024 bleibt ein unabhängiger Vorschlag.

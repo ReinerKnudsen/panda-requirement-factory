@@ -43,5 +43,6 @@ Die folgenden Bewertungen enthalten vorgeschlagene Präzisierungen. Eine verbind
 | [FB-024](FB-024-bewertung.md) | Bestätigten Restumfang bei MVP-Reduktion erhalten und Führungswechsel der Fragenablage nachvollziehen |
 | [FB-025](FB-025-bewertung.md) | Fragenablage nach fachlicher Ebene eingrenzen und redaktionellen Abschluss von Beantwortung trennen |
 | [FB-026](FB-026-bewertung.md) | Detailfragen nach Umfangsentscheidungen auf Relevanz und tatsächliche Abhängigkeit prüfen |
+| [FB-027](FB-027-bewertung.md) | Spezifische Umfangspunkte beim Übergang in passende PBI-Kontexte erhalten |
 
 Visualisierungsprüfung: Die Tabelle reicht als Themenübersicht. Die vorhandenen allgemeinen Beziehungsdiagramme bleiben in den verlinkten Bewertungen als bearbeitbarer Mermaid-Quelltext erhalten.

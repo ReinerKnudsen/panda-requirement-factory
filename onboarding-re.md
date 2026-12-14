@@ -55,14 +55,14 @@ Benötigt werden Git, Python **3.10 oder neuer** und eine freigegebene lokale Co
 Mit dem **persönlichen** Zugang anmelden, nicht mit dem Analysten-Token:
 
 ```bash
-glab auth login --hostname <GITLAB-HOST> --git-protocol https --setup-git-credential-helper
+glab auth login --hostname "<GITLAB-HOST>" --git-protocol https --setup-git-credential-helper
 ```
 
 Danach Factory und Fachprojekt per HTTPS klonen:
 
 ```bash
-git clone <FACTORY-HTTPS-URL> requirement-factory
-git clone <FACHPROJEKT-HTTPS-URL> fachprojekt
+git clone "<FACTORY-HTTPS-URL>" requirement-factory
+git clone "<FACHPROJEKT-HTTPS-URL>" fachprojekt
 ```
 
 Bereits vorhandene Checkouts verwenden und ihren Stand prüfen, statt sie zu ersetzen. Der neue RE liest Issues im Browser weiterhin unter seinem persönlichen Konto. Eine fehlende Projektberechtigung wird am Konto behoben, nicht durch Teilen eines persönlichen Tokens.
@@ -89,7 +89,9 @@ Standardmäßig wird ausschließlich `use-analyst` unter `~/.codex/skills/` eing
 
 ## 5. Lokale `.env.analyst` bereitstellen
 
-Im **Fachprojekt**, nicht im Factory-Checkout, eine lokale Datei `.env.analyst` mit genau diesem Schlüssel bereitstellen:
+Zuerst in den tatsächlichen Fachprojekt-Checkout wechseln. Bei den oben neu angelegten Verzeichnissen führt vom Factory-Checkout aus `cd ../fachprojekt` dorthin. Den vollständigen Pfad mit `git rev-parse --show-toplevel` prüfen und in Codex genau diesen Ordner öffnen. Mehrere lokale Klone desselben Projekts dürfen nicht mit unterschiedlichen Zugangsdateien verwechselt werden.
+
+Dort eine lokale Datei **exakt namens `.env.analyst`** mit genau diesem Schlüssel bereitstellen. Unter Windows die Dateinamenerweiterungen anzeigen und eine versehentliche Endung `.txt` vermeiden:
 
 ```dotenv
 GITLAB_ANALYST_TOKEN=<technischer Token aus sicherer Übergabe>

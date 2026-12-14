@@ -190,7 +190,7 @@ def main(argv=None):
             if args.body_file.resolve() == (args.project_root / ENV_NAME).resolve():
                 raise AccessError('Die Zugangsdatei ist kein Beitragstext.')
             result = bot.write(args.issue, 'comment' if op == 'comment' else 'describe',
-                               args.body_file.read_text(), getattr(args, 'expected_updated_at', None))
+                               args.body_file.read_text(encoding='utf-8-sig'), getattr(args, 'expected_updated_at', None))
         output = json.dumps(result, ensure_ascii=False)
         print(output.replace(token, '[REDACTED]'))
         return 0
