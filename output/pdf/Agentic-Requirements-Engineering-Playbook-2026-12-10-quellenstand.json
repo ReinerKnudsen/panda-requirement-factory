@@ -1,0 +1,476 @@
+{
+  "stand": "2026-12-10",
+  "pdf": "Agentic-Requirements-Engineering-Playbook-2026-12-10.pdf",
+  "pdf_sha256": "b6846b1e48bd1f98930429388521e09fd1f4742679a0d9dee4eb88b5bffb07b5",
+  "pages": 128,
+  "documents": 51,
+  "diagrams": 9,
+  "checked_text_fragments": 1949,
+  "summary_pages": [
+    2,
+    3,
+    4
+  ],
+  "visual_review": "Kommentierte Abschnitte zu Annahmen, Wiedervorlage, Lösungsfragen und Modellpflege in voller Auflösung geprüft. Aktualisierten Vorspann, Zusammenfassung, Modell- und Profilkapitel, betroffene Decision Records, Arbeitsregeln, Projektgedächtnis und Quellenverzeichnis in Seitenübersichten geprüft. Automatische Prüfung aller Seiten ohne Layoutbefund; Textabgleich ohne fehlende Fragmente. Q-007 ist gestellt, bis zur Antwort bleibt der Ablaufkatalog Vorschlag.",
+  "sources": [
+    {
+      "path": "kurzfassung.md",
+      "sha256": "5ca8fa675f05e2e563d9ea037f63246e6b5dbd4c630c6631542fb8b7e924ed8f",
+      "bytes": 11015,
+      "prefix": "doc-01",
+      "title": "Das Playbook auf drei Seiten",
+      "group": "S",
+      "number": 1
+    },
+    {
+      "path": "README.md",
+      "sha256": "47ad683ae34360c7d5eb699c5c5fae73d821893e68598f24544b7b708bcdb583",
+      "bytes": 9519,
+      "prefix": "doc-02",
+      "title": "Agentic Requirements Engineering Playbook",
+      "group": "A",
+      "number": 2
+    },
+    {
+      "path": "playbook.md",
+      "sha256": "32fb3dccf7983cade1773575044ff575d7423a85fc3c86d2c60b2495b79ea838",
+      "bytes": 45969,
+      "prefix": "doc-03",
+      "title": "Playbook für Agentic Requirements Engineering",
+      "group": "A",
+      "number": 3
+    },
+    {
+      "path": "arbeitsoptionen.md",
+      "sha256": "8f177f7cf130ffc22b14b7c8ab5b15d689f563e87fe95bc90fbe8342a499c30e",
+      "bytes": 5480,
+      "prefix": "doc-04",
+      "title": "Arbeitsoptionen für die Zusammenarbeit",
+      "group": "A",
+      "number": 4
+    },
+    {
+      "path": "vertiefung.md",
+      "sha256": "0f7681b9f606fc3e872968f1430bada01aed3bdc8c093e1ba9074243dedc3119",
+      "bytes": 9578,
+      "prefix": "doc-05",
+      "title": "Vom Gesamtbild zu prüfbaren Anforderungen",
+      "group": "A",
+      "number": 5
+    },
+    {
+      "path": "fachliches-gesamtbild.md",
+      "sha256": "b4af523000db985648be073eab00f54b65c1f8a75be160d8b0a2ff37ffe85248",
+      "bytes": 10883,
+      "prefix": "doc-06",
+      "title": "Fachliches Gesamtbild vor der Vertiefung",
+      "group": "A",
+      "number": 6
+    },
+    {
+      "path": "domain-model.md",
+      "sha256": "da6781e181782717544712964b803b9d8f9edad42439154fa36b09da64ba1299",
+      "bytes": 8451,
+      "prefix": "doc-07",
+      "title": "Begriffsmodell für Agentic Requirements Engineering",
+      "group": "A",
+      "number": 7
+    },
+    {
+      "path": "fachmodelle.md",
+      "sha256": "a2e5e97aaecd29493f6043f8f5457fbdeee40b50624bc07146b5ac7e0ef53f88",
+      "bytes": 14470,
+      "prefix": "doc-08",
+      "title": "Fachmodelle und Geschäftsvorfälle fortlaufend pflegen",
+      "group": "A",
+      "number": 8
+    },
+    {
+      "path": "pbi-qualitaet.md",
+      "sha256": "83d1b3b77031e97afa0730ded4891476911e9518f2dca2743044430411e76c06",
+      "bytes": 13322,
+      "prefix": "doc-09",
+      "title": "Qualitätsprofil für Akzeptanzkriterien und PBI Beschreibung",
+      "group": "A",
+      "number": 9
+    },
+    {
+      "path": "pbi-abhaengigkeiten.md",
+      "sha256": "4db12907f82b7635a0d0c4d5d6086c69fa2192fde1703d5cb957d46c3f93af33",
+      "bytes": 7135,
+      "prefix": "doc-10",
+      "title": "Abhängigkeiten zwischen PBIs erfassen und sichtbar machen",
+      "group": "A",
+      "number": 10
+    },
+    {
+      "path": "decisions/README.md",
+      "sha256": "5f679c9a22090110302d3154b3ebd6470aadffcbad7daf1f5885660473bd5faf",
+      "bytes": 10041,
+      "prefix": "doc-11",
+      "title": "Decision Records für das Requirements Engineering Playbook",
+      "group": "B",
+      "number": 11
+    },
+    {
+      "path": "decisions/DEC-001-repository-als-fuehrende-ablage.md",
+      "sha256": "6b727f05f3893067d7714c88d7fa414b519b650fe9e15637244eebdbe36145d8",
+      "bytes": 2094,
+      "prefix": "doc-12",
+      "title": "DEC-001 Repository zunächst als führende Ablage",
+      "group": "B",
+      "number": 12
+    },
+    {
+      "path": "decisions/DEC-003-fachmodelle-fortschreiben.md",
+      "sha256": "8c64728f52209bbf565ae6c94b186b5c31e0083c13f315329c76dba479dc2536",
+      "bytes": 2131,
+      "prefix": "doc-13",
+      "title": "DEC-003 Domänenmodell und Objektmodell gemeinsam fortschreiben",
+      "group": "B",
+      "number": 13
+    },
+    {
+      "path": "decisions/DEC-007-product-owner-benennen.md",
+      "sha256": "5b338346a6a9705d9eb84bccc60d488b8cdf2b9a6b1d561be93acca4db4a71f8",
+      "bytes": 2144,
+      "prefix": "doc-14",
+      "title": "DEC-007 Für jedes Vorhaben einen Product Owner benennen",
+      "group": "B",
+      "number": 14
+    },
+    {
+      "path": "decisions/DEC-009-decision-records-fuehren.md",
+      "sha256": "c6e538336e67a38be46a477fcdef87132b591a496dc0ffcc26df97cac4dd6512",
+      "bytes": 2757,
+      "prefix": "doc-15",
+      "title": "DEC-009 Wesentliche Entscheidungen als Decision Records führen",
+      "group": "B",
+      "number": 15
+    },
+    {
+      "path": "decisions/DEC-010-pbi-qualitaet-und-abhaengigkeiten.md",
+      "sha256": "73f8ee38ae6cd8790e7339ffbec3a0ba2aa407e38a130dd374a2ddacb4985f9d",
+      "bytes": 2660,
+      "prefix": "doc-16",
+      "title": "DEC-010 Qualitätsprofil und sichtbare PBI Abhängigkeiten führen",
+      "group": "B",
+      "number": 16
+    },
+    {
+      "path": "decisions/DEC-011-sollzustaende-und-testfaelle.md",
+      "sha256": "bfd614bab6020f8734b0d72695815196e04225d19131ba092b882bc8f42ec148",
+      "bytes": 2392,
+      "prefix": "doc-17",
+      "title": "DEC-011 Sollzustände und Testfälle für Akzeptanzkriterien beschreiben",
+      "group": "B",
+      "number": 17
+    },
+    {
+      "path": "decisions/DEC-012-methodik-und-produkt-trennen.md",
+      "sha256": "600000f0f27abeb2054d8f516acfe7ebb4072ff0341698c3406ead1648c9108c",
+      "bytes": 2190,
+      "prefix": "doc-18",
+      "title": "DEC-012 Methodik und Produktergebnisse getrennt führen",
+      "group": "B",
+      "number": 18
+    },
+    {
+      "path": "decisions/DEC-013-gesamtschau-nach-antworten.md",
+      "sha256": "9efae8793dd0e20ed5405a0aa3a4cdb5a48b656e625d8382d48b452928bc2e9d",
+      "bytes": 2521,
+      "prefix": "doc-19",
+      "title": "DEC-013 Abschaltbare Gesamtschau nach beantworteten Fragen",
+      "group": "B",
+      "number": 19
+    },
+    {
+      "path": "decisions/DEC-014-vom-groben-zum-detail.md",
+      "sha256": "c3990a7ddf78f506a01e360b6a57e16bca85a796edf22c82dd6c16c227de5cd4",
+      "bytes": 3366,
+      "prefix": "doc-20",
+      "title": "DEC-014 Schichtweise vom Groben zum Detail arbeiten",
+      "group": "B",
+      "number": 20
+    },
+    {
+      "path": "decisions/DEC-015-loesungswege-hinterfragen.md",
+      "sha256": "d86ce10efe27e50784a762b7ef1b4ebcf7a9c48d41c6f97fb8772394190ad51d",
+      "bytes": 6456,
+      "prefix": "doc-21",
+      "title": "DEC-015 Lösungswege aktiv hinterfragen und Alternativen anbieten",
+      "group": "B",
+      "number": 21
+    },
+    {
+      "path": "decisions/DEC-016-fachliches-mindestbild.md",
+      "sha256": "9ad84dbe9bac4de99771111e15c5eea9d0976ea04d45a44bb179f8027644616b",
+      "bytes": 3169,
+      "prefix": "doc-22",
+      "title": "DEC-016 Fachliches Mindestbild vor der Vertiefung",
+      "group": "B",
+      "number": 22
+    },
+    {
+      "path": "decisions/DEC-017-produktunabhaengiges-playbook.md",
+      "sha256": "f661d21501a9f1a5fa2d220ce9d2201c1285a0d8aa1de0c953428798d42f8fb0",
+      "bytes": 2361,
+      "prefix": "doc-23",
+      "title": "DEC-017 Das Playbook vollständig produktunabhängig führen",
+      "group": "B",
+      "number": 23
+    },
+    {
+      "path": "templates/pbi.md",
+      "sha256": "8b2432b76984e1c464f3f56e5248f51234d12f2d85b2fe5c32651703685c9e38",
+      "bytes": 2020,
+      "prefix": "doc-24",
+      "title": "PBI ID und Titel",
+      "group": "C",
+      "number": 24
+    },
+    {
+      "path": "templates/pbi-abhaengigkeit.md",
+      "sha256": "ee6ab4c2aff6bbcc6797d493c609f3c8d0391574ec7d0ea5ece0ee131b14c00d",
+      "bytes": 733,
+      "prefix": "doc-25",
+      "title": "DEP ID und Gegenstand der Vorleistung",
+      "group": "C",
+      "number": 25
+    },
+    {
+      "path": "decisions/template.md",
+      "sha256": "f053421d5159aad89c18f03bf545a34d1d9c190367cc82ee4f7d288acce7ce3e",
+      "bytes": 1535,
+      "prefix": "doc-26",
+      "title": "ID und Gegenstand der Entscheidung",
+      "group": "C",
+      "number": 26
+    },
+    {
+      "path": "agents-and-skills.md",
+      "sha256": "c8ebac3ad3cbaffa8e3ac29e37eb12c92955e259617c135119edcf96f464d017",
+      "bytes": 9099,
+      "prefix": "doc-27",
+      "title": "Auswahl und Anpassung der Webinar Agents und Skills",
+      "group": "C",
+      "number": 27
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "232e15c603a1576132866a98dcfa4ae0495d47510b222620cf1dc4bfa1fd285d",
+      "bytes": 11819,
+      "prefix": "doc-28",
+      "title": "Arbeitsregeln für das Requirements Engineering Playbook",
+      "group": "C",
+      "number": 28
+    },
+    {
+      "path": ".agents/skills/plan-work/SKILL.md",
+      "sha256": "2cd335212ccf9c95e1d03d88c536d734bcf1027eba56dc0af5ba67a64471c449",
+      "bytes": 4870,
+      "prefix": "doc-29",
+      "title": "Requirements Arbeit planen",
+      "group": "C",
+      "number": 29
+    },
+    {
+      "path": ".agents/skills/groom-backlog/SKILL.md",
+      "sha256": "74afce3f4dcfd4983369e81f0aa4d6bd376abab6f562ba2f379bf80db1645ee2",
+      "bytes": 5713,
+      "prefix": "doc-30",
+      "title": "Bestehende PBIs klären und überarbeiten",
+      "group": "C",
+      "number": 30
+    },
+    {
+      "path": ".agents/skills/check-readiness/SKILL.md",
+      "sha256": "2e1d059db366fe3973b116a4fee3c62afc833e6683bff83cbc30c8d68d68a91b",
+      "bytes": 5575,
+      "prefix": "doc-31",
+      "title": "Umsetzungsreife prüfen",
+      "group": "C",
+      "number": 31
+    },
+    {
+      "path": ".codex/agents/junior-engineer.toml",
+      "sha256": "c01740d5ac6ca23d74f6f7a5cb25feaa1de2daf05e2106cfa13c06c5589158dd",
+      "bytes": 3958,
+      "prefix": "doc-32",
+      "title": "Agentendefinition: Junior Engineer",
+      "group": "C",
+      "number": 32
+    },
+    {
+      "path": "feedback/methodik/README.md",
+      "sha256": "cf9b0a5bdb2aea103b06f362af432875393bbd87ffe9e4accdc8150536d439a7",
+      "bytes": 4542,
+      "prefix": "doc-33",
+      "title": "Methodische Rückkopplung aus der Erprobung",
+      "group": "D",
+      "number": 33
+    },
+    {
+      "path": "feedback/methodik/FB-001-bewertung.md",
+      "sha256": "7c30588a09dce173bef2a86f183e2d42beb2726d1566cd2084e08811d828d2f5",
+      "bytes": 5274,
+      "prefix": "doc-34",
+      "title": "Bewertung der Quellenübernahme bei einer Neudefinition",
+      "group": "D",
+      "number": 34
+    },
+    {
+      "path": "feedback/methodik/FB-002-bewertung.md",
+      "sha256": "cf1179c8729b460d425764892848f6665c8dd6a488b1e33cd8267abe09266ca5",
+      "bytes": 4367,
+      "prefix": "doc-35",
+      "title": "Bewertung von Fachbegriffen und ihrem Systembezug",
+      "group": "D",
+      "number": 35
+    },
+    {
+      "path": "feedback/methodik/FB-003-bewertung.md",
+      "sha256": "1363cfa7502774abedd3f64b4b6f56b89c6884a82cfa44d1824d2a10bb91cea2",
+      "bytes": 6534,
+      "prefix": "doc-36",
+      "title": "Bewertung der frühen Quellensicherung",
+      "group": "D",
+      "number": 36
+    },
+    {
+      "path": "feedback/methodik/FB-004-bewertung.md",
+      "sha256": "42a471fd82ff553bb7e79a8afb40f06f0660096383120b9545e4088b1c3863d8",
+      "bytes": 6552,
+      "prefix": "doc-37",
+      "title": "Bewertung mehrdeutiger Aufgaben und Rollen an der Systemgrenze",
+      "group": "D",
+      "number": 37
+    },
+    {
+      "path": "feedback/methodik/FB-005-bewertung.md",
+      "sha256": "2d060542c583585f715123f010110e39b50baf0bb888a526b2d7d14d87733b9d",
+      "bytes": 7344,
+      "prefix": "doc-38",
+      "title": "Bewertung der Trennung von Fachverhalten und Architektur",
+      "group": "D",
+      "number": 38
+    },
+    {
+      "path": "feedback/methodik/FB-006-bewertung.md",
+      "sha256": "808efefb34b25e3913d0661fb1f3cc9104a6e2efb5af753122f57f7ca2a9a2d0",
+      "bytes": 5861,
+      "prefix": "doc-39",
+      "title": "Bewertung der Voraussetzungen einer Pilotempfehlung",
+      "group": "D",
+      "number": 39
+    },
+    {
+      "path": "feedback/methodik/FB-007-bewertung.md",
+      "sha256": "6c1f2fd2739c55ab2a0bf74756ff9a3eb39859567875e956580e5f6fba610785",
+      "bytes": 8837,
+      "prefix": "doc-40",
+      "title": "Bewertung von Fähigkeit Nutzungspflicht und Lieferumfang",
+      "group": "D",
+      "number": 40
+    },
+    {
+      "path": "feedback/methodik/FB-008-bewertung.md",
+      "sha256": "0d9b34d3816da6a3fe69ec0f575be31b79ae55f046e9decc59af470efc98e3c8",
+      "bytes": 3403,
+      "prefix": "doc-41",
+      "title": "Bewertung konkreter Rollen in Fragen Szenarien und Kriterien",
+      "group": "D",
+      "number": 41
+    },
+    {
+      "path": "feedback/methodik/FB-009-bewertung.md",
+      "sha256": "6f7dd0acd34ba70eaa32e547315151a478ec051802b2ef25113262c2c2135bc3",
+      "bytes": 4402,
+      "prefix": "doc-42",
+      "title": "Neue Ergebnisanforderungen gegen den bisherigen Umfang prüfen",
+      "group": "D",
+      "number": 42
+    },
+    {
+      "path": "feedback/methodik/FB-010-bewertung.md",
+      "sha256": "388f6e125e5fe7f64b9505381fea468eaee6f513bbd4c7562d5553f71fc5c64e",
+      "bytes": 3276,
+      "prefix": "doc-43",
+      "title": "Bestätigungsstatus und Geltungsbereich getrennt führen",
+      "group": "D",
+      "number": 43
+    },
+    {
+      "path": "feedback/methodik/FB-011-bewertung.md",
+      "sha256": "3bf6b80b272035bd0524837fa0d72d5db84d96bc5dd3925f512e7d0a9a3b9a01",
+      "bytes": 3202,
+      "prefix": "doc-44",
+      "title": "Aktives Lösungsdenken und angemessenen Systembeitrag erproben",
+      "group": "D",
+      "number": 44
+    },
+    {
+      "path": "feedback/methodik/FB-012-bewertung.md",
+      "sha256": "067c9af3498d78faccc176ae76d00965a2a3fcbe4e5b2f2f9292c6fb132bf679",
+      "bytes": 2841,
+      "prefix": "doc-45",
+      "title": "Bestätigten Kern und annahmenabhängigen Entwurf getrennt ausarbeiten",
+      "group": "D",
+      "number": 45
+    },
+    {
+      "path": "feedback/methodik/FB-013-bewertung.md",
+      "sha256": "f487ef42c429327f17a8ad9997426bc91e042758f5b19061f83aeb942e4b9afd",
+      "bytes": 4202,
+      "prefix": "doc-46",
+      "title": "Akzeptanzgegenstand und tatsächliche Vorleistungen schärfen",
+      "group": "D",
+      "number": 46
+    },
+    {
+      "path": "feedback/methodik/FB-014-bewertung.md",
+      "sha256": "9d006db26640102258ec818f7c9ea4da16af30721320b6cb4a1c8cf336f18790",
+      "bytes": 3770,
+      "prefix": "doc-47",
+      "title": "Kürze, Lesbarkeit und Folgen einer Zusammenführung prüfen",
+      "group": "D",
+      "number": 47
+    },
+    {
+      "path": "feedback/methodik/FB-015-bewertung.md",
+      "sha256": "789e6c25d40d7d7fbffe49d4c8ecb6a5f15e741243c93ec40ea85cd91f59cd58",
+      "bytes": 2665,
+      "prefix": "doc-48",
+      "title": "Fachliche Identität und redaktionelle Reihenfolge unterscheiden",
+      "group": "D",
+      "number": 48
+    },
+    {
+      "path": "feedback/methodik/FB-016-bewertung.md",
+      "sha256": "30ea5f6b5f070ef6dbcdba2917faf006f2cd39902fe61fbb37a8dcaf06a62647",
+      "bytes": 3221,
+      "prefix": "doc-49",
+      "title": "Bewusst grobe Fähigkeitsbeschreibungen als Entwurf führen",
+      "group": "D",
+      "number": 49
+    },
+    {
+      "path": "memory.md",
+      "sha256": "80fe1c4ae2027bae0b8ac3e779dbb31cbc47ab29efced6dd6c00ce7e80e8a50f",
+      "bytes": 25397,
+      "prefix": "doc-50",
+      "title": "Projektgedächtnis für das Requirements Engineering Playbook",
+      "group": "E",
+      "number": 50
+    },
+    {
+      "path": "agentic_engineering_workshop_factual_transcript_en.md",
+      "sha256": "6e28e762f70b84e6e220b2220aa1da9d0d10e80841912b5adf5a23f2ef28551d",
+      "bytes": 26223,
+      "prefix": "doc-51",
+      "title": "The Agentic Engineering Playbook - Condensed Factual Transcript",
+      "group": "F",
+      "number": 51
+    }
+  ]
+}
