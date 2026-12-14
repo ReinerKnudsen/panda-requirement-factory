@@ -31,6 +31,16 @@ Bei großen Vorhaben wird der aktuelle zusammenhängende Ablauf oder fachliche T
 
 Bei Konzepten und Beziehungen gilt weiterhin die [Visualisierungsprüfung](fachmodelle.md#visualisierungen-bei-konzepten-und-beziehungen-prüfen): Hilfreiche Darstellungen werden im passenden Arbeitsbereich gepflegt und gezeigt. Für unveränderte Beziehungen kann eine weiterhin passende Darstellung verwendet werden. Für diese kleine Ein-/Aus-Option reicht die obige Tabelle als Übersicht.
 
+## Gebündelte Antworten im GitLab-Dialog
+
+Für ausdrücklich gebündelte Fragerunden wird die gemeinsame Gesamtschau nach dem Fortsetzungsauftrag und der Verarbeitung der gesammelten Antworten gezeigt. Die einzelnen Antwortkommentare sind zunächst Beiträge zur Runde und lösen keine sofortige neue Analyse aus. Der RE kann auch bei teilweise beantworteten Fragen weiterarbeiten lassen; verbleibende Unklarheiten werden sichtbar gehalten. Die Option `Gesamtschau: ein/aus` behält ihre Bedeutung. Die genaue Fortsetzungsbedienung wird im [Feature-Vorgang](feature-vorgang.md#fragerunden-mit-ausdrücklicher-fortsetzung) konkretisiert; es ist noch kein Kommentartrigger eingerichtet.
+
+## Beobachtungspunkt: Ausführlichkeit der Analystenbeiträge
+
+Der Nutzer empfindet die laufenden Analystenbeiträge möglicherweise als zu ausführlich und möchte dies zunächst beobachten. Es wird deshalb noch keine Einstellung geändert. Eine künftige Option für knappe, normale oder ausführliche Beiträge ist ein Ausgestaltungsvorschlag, noch keine aktive Konvention.
+
+Eine solche Option wäre getrennt von `Gesamtschau: ein/aus` und der Anzahl der Fragen pro Runde zu behandeln. Kompakte Formulierungen sollen aktuelle Kernaussagen, relevante Widersprüche, Entscheidungen und offene Fragen weiterhin verständlich machen. Die Wahl der Darstellungsmenge ersetzt weder die Pflege des fachlichen Entwurfs noch die ausdrückliche Fortsetzung einer Fragerunde.
+
 ## Dokumentation und Grenzen
 
 Die Gesamtschau wird aus dem aktuellen Stand der führenden Unterlagen abgeleitet und nennt deren Bezug beziehungsweise Stand. Sie ersetzt weder Modelle noch Backlog. Eine zusätzlich gepflegte, widersprüchliche Spezifikation und eine Kopie jedes Gesprächsstands sind nicht erforderlich.

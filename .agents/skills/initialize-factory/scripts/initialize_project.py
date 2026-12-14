@@ -87,7 +87,7 @@ def plan(project: Path, factory: Path, revision: str, url: str, context: dict) -
     values = {
         '<URL des Methodenrepositorys>': factory_url,
         '<vollständige Commit-ID; bei Änderung bewusst aktualisieren>': commit,
-        '<Ablage mit genau diesem Stand>': f'{factory}; versioniert lesen mit git show {commit}:PFAD',
+        '<Ablage mit genau diesem Stand>': f'Factory-Repository; versioniert lesen mit git show {commit}:PFAD; lokaler Checkout aus Skillbereitstellung',
         '<Projekt-URL>': url,
         '<Personen und @Kennungen>': context.get('res', 'Offen – im Fachprojekt zu benennen'),
         '<benannte Person und Kontakt>': context.get('po', 'Offen – im Fachprojekt zu benennen'),

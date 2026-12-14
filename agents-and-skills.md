@@ -25,6 +25,10 @@ Für die Erkennung in neuen Fachprojekt-Sessions wird der Skill einmalig auf dem
 
 [update-factory](.agents/skills/update-factory/SKILL.md) ergänzt die Erstinitialisierung um den ausdrücklichen Auftrag „Aktualisiere die Factory“. Er bindet das Fachprojekt an den gewählten neuen Methodencommit, führt bestehende Feature-Vorlagen per Dreiwegevergleich mit lokalen Anpassungen zusammen und aktiviert den begrenzten Update-MR gemäß Projektregeln. Vorhandene Issues, fachliche Bestände und Labelmetadaten bleiben erhalten. Ein bereits aktueller Stand erzeugt keine erneute Änderung. Beide Factory-Skills werden gemeinsam bereitgestellt und nutzen den lokalen Dateihelfer im Initialisierungsskill. Die bestehenden Planungs-, Grooming- und Reviewrollen bleiben davon getrennt.
 
+## Analystenzugang und Arbeitsplatzbereitstellung
+
+[use-analyst](.agents/skills/use-analyst/SKILL.md) verbindet die beauftragte Featureanalyse mit einem lokalen Projektbotzugang aus `.env.analyst`. Der Helfer akzeptiert nur einen geprüften Projektbot für das Zielprojekt, verwendet die HTTPS-API direkt und verändert keine persönliche GitLab-Anmeldung. Der [Installer](scripts/install_factory_skills.py) stellt standardmäßig nur diesen Skill auf einem weiteren Arbeitsplatz bereit; Initialisierung und Update werden mit `--with-maintenance` ausdrücklich ergänzt. Die [Onboarding-Anleitung](onboarding-re.md) trennt Softwareeinrichtung, lokale Geheimnisbereitstellung, Verbindungsprüfung und den ersten echten RE-Durchlauf.
+
 ## Zusammenspiel der übernommenen Definitionen
 
 Die Verbindungen zeigen Arbeitsübergaben. Der reguläre Junior-Review beginnt, wenn der RE ein Feature als vollständig definiert benannt hat, und wird von einer Prüfung gegen die Definition of Ready unterschieden. Der Junior liefert eine einfache Erkenntnisliste. Erst deren gemeinsame Besprechung führt zu beauftragten Änderungen; ein zusätzlicher Bewertungsbogen ist nicht erforderlich.

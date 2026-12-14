@@ -23,12 +23,61 @@ Der zuständige RE, die Product-Owner-Zuständigkeit und der Arbeitsauftrag werd
 1. Der Analyst liest Beschreibung, relevante Kommentare und verlinkte Grundlagen. Er beginnt auf der benannten Ebene mit einem zusammenhängenden Entwurf, nicht mit einem erschöpfenden Fragenkatalog.
 2. Er erkennt Lücken und Widersprüche, prüft tragende Lösungsannahmen und bringt konkrete Alternativen mit Gründen und Folgen ein. Fragen und Vorschläge bleiben auf der aktuellen Abstraktionsebene.
 3. Ein konkretes Klärungsthema erhält einen eigenen Thread. Questions erhalten bei Nachverfolgungsbedarf eine ID nach der Konvention des Arbeitsbereichs. Der Analyst erwähnt die Person, deren Antwort benötigt wird; Antwortende beziehen sich auf die Frage beziehungsweise ID.
-4. Nach einer Antwort arbeitet der Analyst den geklärten Stand in die Beschreibung und betroffene Modelle ein. Er nutzt vorhandene Antworten zuerst und markiert verbleibende Punkte. Ein Thread wird erst nach Übernahme seines Ergebnisses als erledigt behandelt; seine Erledigung ist keine Freigabe des Features.
+4. Bei einer gebündelten GitLab-Fragerunde wartet der Analyst auf den ausdrücklichen Fortsetzungsauftrag des RE. Danach arbeitet er die bis dahin vorliegenden Antworten in die Beschreibung und betroffene Modelle ein. Er nutzt vorhandene Antworten zuerst und markiert verbleibende Punkte. Ein Thread wird erst nach Übernahme seines Ergebnisses als erledigt behandelt; seine Erledigung ist keine Freigabe des Features.
 5. Er zeigt standardmäßig eine zusammenhängende Gesamtschau mit weiterhin geltendem Kern, Änderungen, offenen Punkten und möglichen Widersprüchen. Die bestehende Option `Gesamtschau: ein/aus` gilt auch hier. Die Beschreibung wird unabhängig davon gepflegt.
 
 Annahmen erhalten arbeitsbereichsweit stabile AN-IDs mit sichtbarem Status, Inhalt, Geltungsbereich und Auswirkungen. Nummern vor Vergabe prüfen; nicht in jedem Feature neu bei AN-01 beginnen. Nach Bestätigung wird die Aussage im bestätigten Umfang als Fakt geführt, der AN-Eintrag mit Übernahmeverweis erhalten. Quellenbelege, Ableitungen und Vorschläge bleiben unterscheidbar. Potenzielle Decision Records aktiv vorschlagen und vor neuer Anlage nach den bestehenden Regeln fragen.
 
 Themen einer späteren Abstraktionsebene werden mit Bezug und Anlass zur Wiedervorlage festgehalten. Sie treiben den aktuellen Dialog nicht in vorzeitige technische Detailfragen. Der Analyst prüft vorhandene Konzepte auf Wiederverwendung und gemeinsame Fähigkeiten auf benötigte Ausprägungen je Ablauf.
+
+### Fragerunden mit ausdrücklicher Fortsetzung
+
+Der Nutzer möchte mehrere Fragen beantworten können und selbst bestimmen, wann die nächste Verarbeitung beginnt. Eine Runde darf mit unvollständigen Antworten fortgesetzt werden. Deshalb trennen wir Antwortsammlung und Fortsetzungsauftrag; der genaue technische Trigger ist noch nicht eingerichtet.
+
+Der Analyst stellt eine überschaubare Gruppe zusammenhängender, einzeln referenzierbarer Fragen auf derselben Betrachtungsebene. Der RE antwortet im eigenen Tempo. Ein Antwortkommentar, die vermeintlich letzte Antwort oder ein erledigter Thread startet nicht von allein die nächste Runde. Das Feature bleibt in `RE-Analyse`.
+
+Vorgeschlagener expliziter Auftrag im Issue:
+
+> Factory: weiter
+
+Optional ergänzt der RE etwa, welche Fragen bewusst offenbleiben. Auch ohne diesen Zusatz bleiben nicht beantwortete Fragen offen. Der Analyst verarbeitet nach dem Auftrag die vorliegenden Antworten, benennt den berücksichtigten Stand, aktualisiert Entwurf und Modelle und zeigt gemäß Arbeitsoption eine gemeinsame Gesamtschau. Anschließend stellt er bei Bedarf die nächste fokussierte Fragerunde. Später eingehende Antworten werden bei der nächsten Fortsetzung berücksichtigt.
+
+„Weiter“ bestätigt keine fehlenden Antworten, verwirft keine Questions und beauftragt weder Designer noch Umsetzung. Unabhängige Ausarbeitung geht voran; nur tatsächlich von einer fehlenden Antwort abhängige Teile bleiben zurückgestellt. Vorschläge oder begründete Annahmen bleiben deutlich gekennzeichnet und erhalten bei Übernahme in den Entwurf die vorgesehenen AN-IDs.
+
+```mermaid
+flowchart LR
+  A["Analyst: fokussierte Fragerunde"] --> B["REs: Antworten sammeln"]
+  B --> C["RE: ausdrücklich weiter"]
+  C --> D["Analyst: Antworten verarbeiten und Gesamtschau"]
+  D -->|Bei weiterem Klärungsbedarf| A
+```
+
+Visualisierungsprüfung: Die Darstellung trennt die Sammlung menschlicher Antworten vom Start der Verarbeitung. Der Fortsetzungsauftrag kann künftig technisch automatisch ausgeführt werden, ohne auf jeden Einzelkommentar zu reagieren. `Factory: weiter` ist ein Vorschlag für die Bediensprache, kein bereits unterstützter GitLab-Befehl. Bis zur Einrichtung wird die Analysten-Session mit dem Issue-Verweis ausdrücklich zur Verarbeitung beauftragt.
+
+### Vorschlag: Questions in GitLab führen
+
+Der Nutzer möchte offene fachliche Fragen im gemeinsamen GitLab-Arbeitsraum sehen. Die folgende Aufteilung ist ein Vorschlag zur gemeinsamen Festlegung; sie richtet noch keine zusätzlichen Issues oder Labels ein.
+
+| Klärung | Vorgeschlagener Ort |
+| --- | --- |
+| Frage zum betrachteten Feature | Referenzierbarer Kommentar-Thread und offener Punkt im Feature-Issue, auch bei längerer Klärung oder anderen Zuständigen. |
+| Frage zu einem später beschriebenen PBI | Im jeweiligen PBI-Arbeits-Issue, soweit dieses bereits geführt wird; andernfalls im zugehörigen Featurekontext. |
+| Übergreifende Projektfrage | Eigenes normales Issue mit Label `RE-Frage` und Verweisen auf die betroffenen Arbeitsobjekte. |
+| Bestätigte fachliche Folge | In den aktuellen Featureentwurf und betroffene Modelle, Regeln beziehungsweise spätere PBIs übernehmen; auf die beantwortete Question verweisen. |
+
+Der Vorschlag ist nach [FB-025](feedback/methodik/FB-025-bewertung.md) auf die fachliche Ebene ausgerichtet: Eine längere Wartezeit oder andere Zuständigkeit allein löst keine Detailfrage aus ihrem Gesprächszusammenhang. Diese engere Ausgestaltung bleibt zur gemeinsamen Festlegung vorgeschlagen.
+
+Die Beschreibung einer nachverfolgten Frage benennt knapp eine entscheidbare Unklarheit, ihren Anlass und die betroffenen Features beziehungsweise Auswirkungen. Der Analyst erarbeitet den Inhalt aus dem vorhandenen Kontext; der RE erhält kein zusätzliches umfangreiches Formular. Zuständigkeit wird sichtbar zugeordnet. Vor Anlage nach bestehenden Fragen suchen, damit derselbe Klärungsbedarf nicht mehrfach verfolgt wird.
+
+GitLab führt bei dieser Variante Frage, Dialog, Antwort und Bearbeitungsstatus. Ein vorhandenes Markdown-Register kann als verlinkter Index oder ausdrücklich datierte Ableitung weiterbestehen; Antworten und Status werden nicht unabhängig an zwei Stellen gepflegt. Vorhandene Q-IDs bleiben bei einer Übernahme referenzierbar. Der Umzug eines bestehenden Registers benötigt einen ausdrücklichen Auftrag; neue Ablageregeln überschreiben keinen Produktbestand automatisch.
+
+Eine Antwort allein schließt die Question noch nicht: Zuerst Antwort und Geltungsbereich festhalten, ihre Auswirkungen prüfen und den geklärten Stand an den betroffenen führenden Stellen einarbeiten. Danach den Thread als erledigt behandeln beziehungsweise das Frage-Issue mit Ergebnisverweis schließen. Wesentliche Entscheidungen werden weiterhin als DR-Kandidaten vorgeschlagen. Offene Questions blockieren nur tatsächlich abhängige Arbeit.
+
+Wird ein irrtümlich getrenntes Frage-Issue in seinen richtigen Feature-/PBI-Kontext zurückgeführt, kann es mit Weiterführungsverweis geschlossen werden. Die Frage bleibt dort offen; das Schließen wegen Rückführung bedeutet keine fachliche Beantwortung.
+
+`RE-Frage` wäre ein Typ-Label für Frage-Issues und keine weitere Featurephase. Die normale Open-/Closed-Führung genügt zunächst; zusätzliche Statuskataloge sind nicht vorgeschlagen. Ein Frage-Issue erhält nicht automatisch einen neuen Feature-Analyseauftrag. Das Label ist noch nicht Teil der vier Initialisierungslabels; eine Aufnahme in Einrichtung und späteres Routing setzt die Übernahme dieses Vorschlags voraus.
+
+Die Tabelle stellt Ort und Beziehung der Klärungen ausreichend dar; eine zusätzliche Grafik bringt für diese einfache Zuordnung keinen weiteren Nutzen.
 
 ## 3. Featureumfang zur Sichtung vorlegen
 

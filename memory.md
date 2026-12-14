@@ -109,6 +109,34 @@ Der Nutzer beauftragt am 14. Dezember 2026 ausdrücklich, die Einrichtung durch 
 
 Der Skill wird einmalig auf dem Arbeitsplatz verfügbar gemacht, damit der Sprachauftrag auch ohne Projektvorwissen routbar ist. Diese Bereitstellung speichert nur den allgemeinen Methodenort und eine Version, kein Produktwissen. Die Initialisierung selbst wird in dieser Methodensession nicht gegen ein Fachprojekt ausgeführt. Erste Featureanalyse und automatische Reaktion auf neue Kommentare bleiben getrennte Aufträge.
 
+## Analystenzugang aus lokaler Datei und weiterer Arbeitsplatz
+
+Der Nutzer hat die lokale Variante `.env.analyst` mit Git-Ausschluss gewählt und beauftragt, dass der Analyst diesen Zugang nutzt. Der allgemeine Skill [use-analyst](.agents/skills/use-analyst/SKILL.md) und sein HTTPS-Helfer lesen ausschließlich `GITLAB_ANALYST_TOKEN` programmgesteuert, prüfen die tatsächliche Projektbotidentität und verhindern den Rückfall auf persönliche Anmeldungen. Die Methodensession liest keine produktbezogene Geheimnisdatei. Die konkrete Anbindung und ein tatsächlicher Beitrag sind im Fachprojekt zu prüfen; lokale Tests mit Mock-Transport sind kein Nachweis dafür.
+
+Für das Onboarding im Januar 2027 ist [onboarding-re.md](onboarding-re.md) mit getrennten Abschnitten für macOS, Windows und Linux ausgearbeitet. Der Nutzer verlangt ausdrücklich Abschnitte pro Betriebssystem. Der lokale Installer stellt für einen zusätzlichen RE zunächst nur den Analysten-Skill bereit und registriert einen eigenen Methodencheckout; die vorläufige Zuständigkeit des bisherigen Verantwortlichen für Factory-Updates bleibt erhalten. Bestehende private Chat-Historien sind keine Onboarding-Voraussetzung.
+
+## Gewünschte eigene Analystenidentität in GitLab
+
+Der Nutzer wünscht eine eigene, gern projektbezogene GitLab-Identität für den Analysten, damit dessen Kommentare von menschlichen Beiträgen unterscheidbar sind. In [factory-start.md](factory-start.md) ist ein Projektbot über ein entsprechend benanntes Projektzugriffstoken als mögliche Umsetzung empfohlen. Konkrete Anlage und technische Zugangsanbindung sind noch nicht beauftragt oder ausgeführt. Menschliche Konten und Botzugang sollen getrennt verwendet werden; die bisherige persönliche Standardanmeldung wird nicht allein durch diese Methodenfestlegung ersetzt. Keine Tokens oder Produktzugangsdaten werden im Methodenrepository geführt.
+
+## Weitere RE-Session und Ausführlichkeit
+
+Der Nutzer präzisiert, dass der manuelle Fortsetzungsauftrag aktuell aus der Codex-Session erfolgt und für einen weiteren RE eine entsprechende projektgebundene Analysten-Session vorzubereiten ist. Diese nutzt dieselbe Factory-Bindung und den gemeinsamen GitLab-/Modellstand mit eigenen zulässigen Zugängen; private Tokens oder Chatverläufe werden nicht geteilt. Die bestehende Zuständigkeit des Nutzers für Factory-Updates bleibt erhalten. Eine manuelle Konvention mit jeweils einer schreibenden Analysten-Session pro Feature-Issue ist als Vorschlag dokumentiert, kein eingerichteter Sperrmechanismus.
+
+Der Nutzer möchte außerdem die Ausführlichkeit der Analystenbeiträge beobachten und später bei Bedarf steuern. Aktuell wird keine Einstellung geändert. Eine gesonderte Umfangsoption neben der Gesamtschau und der Fragerundengröße bleibt Vorschlag; mögliche redaktionelle Kürzung darf den fachlichen Zusammenhang nicht verlieren.
+
+## Vorgemerkte Automatisierung des Analystendialogs
+
+Der Nutzer wünscht, den manuellen Start und die Fortsetzung der Analyse bei Gelegenheit technisch zu automatisieren. Er präzisiert nun die menschliche Kontrolle: Der Analyst darf mehrere fokussierte Fragen stellen, Antworten werden gesammelt und der RE stößt die nächste Verarbeitung ausdrücklich an, auch bei unvollständigen Antworten. Ein unmittelbarer Wiederanlauf nach jedem Antwortkommentar wird nicht weiterverfolgt. Nicht beantwortete Fragen bleiben offen; nur tatsächlich abhängige Teile werden zurückgestellt. Das Feature bleibt in RE-Analyse. Als Bediensprache ist „Factory: weiter“ im Issue vorgeschlagen, aber noch nicht technisch unterstützt. Konkrete Triggerumsetzung und Laufumgebung bleiben offen. Nach Verarbeitung der Runde gilt die gemeinsame Gesamtschau gemäß Arbeitsoption. Die ausdrückliche Designer-Beauftragung bleibt erhalten. Keine Infrastruktur oder dauerhafte Überwachung wurde eingerichtet; bis dahin wird die Analysten-Session ausdrücklich beauftragt.
+
+## Offene fachliche Fragen im gemeinsamen GitLab-Arbeitsraum
+
+Der Nutzer äußert die Präferenz, offene fachliche Questions auch in GitLab sichtbar zu führen. Als nach FB-025 enger gefasster Vorschlag in [feature-vorgang.md](feature-vorgang.md) ausgearbeitet: Feature-/PBI-Fragen bleiben im jeweiligen Arbeitskontext, übergreifende Projektfragen erhalten verlinkte Issues mit Typ-Label `RE-Frage`. Dauer oder andere Zuständigkeit allein sind kein Auslagerungsgrund. GitLab wäre für Frage, Antwort und Status führend; ein Markdown-Register bliebe ein referenzierender Index oder eine klar gekennzeichnete Ableitung. Bereits vorhandene Q-IDs und fachliche Fundstellen bleiben nachvollziehbar. Eine Auflösung wird erst nach Auswirkungsprüfung und Einarbeitung geschlossen. Konkrete Aufteilung und Label sind noch nicht bestätigt oder technisch eingerichtet; bestehende Produktregister werden nicht automatisch migriert.
+
+## Vorläufige Zuständigkeit für Factory-Updates
+
+Der Nutzer akzeptiert am 14. Dezember 2026 ausdrücklich, Aktualisierungen der Factory-Anbindung vorerst über seinen eigenen Arbeitsplatz auszuführen. Eine sofortige Bereitstellung der Skills auf weiteren Arbeitsplätzen ist nicht beauftragt. Dies ist eine vorläufige Betriebsregel, keine Änderung der gemeinsamen RE-Arbeit oder der tatsächlichen GitLab-Berechtigungen.
+
 ## Eigener Aktualisierungsauftrag
 
 Der Nutzer bestätigt am 14. Dezember 2026 den getrennten Ablauf „Aktualisiere die Factory“. Der Skill [update-factory](.agents/skills/update-factory/SKILL.md) konkretisiert den ausdrücklichen Versionswechsel einer bestehenden Fachprojekt-Anbindung. Der bisher gebundene und der ausgewählte Zielcommit werden verglichen. Lokale Vorlagenanpassungen werden erhalten beziehungsweise bei nicht überlappenden Änderungen zusammengeführt. Echte Konflikte, uneindeutige Vorlagennamen und nicht erklärte Rücksprünge werden vor dem Schreiben sichtbar gemacht. `factory.md` hält Zielcommit und aktive Vorlage fest, vorhandene fachliche Fundstellen und Zuständigkeiten bleiben erhalten.
@@ -137,6 +165,16 @@ Am 14. Dezember 2026 nennt der Nutzer den Assistenten „Requirement Factory“ 
 - Zwischen den bestätigten Methodenvorgaben ist bisher kein Widerspruch bekannt. Produktfachliche Klärung und Entscheidungen erfolgen im jeweiligen Produktarbeitsbereich; hier werden ausschließlich verallgemeinerbare methodische Erkenntnisse und Vorgehenshinweise geführt.
 
 ## Methodenfeedback aus der Erprobung
+
+[FB-027](feedback/methodik/FB-027-bewertung.md) konkretisiert als Vorschlag die Übergabeprüfung spezifischer Umfangspunkte: Eine bestätigte Featuregrenze und Zuordnungsanweisung belegen noch keine ausgeführte PBI-/AK-Abdeckung. Fachlicher Bezug und Geltungsbereich bleiben bei der Ausarbeitung erhalten; fehlende konkrete Zuordnung bleibt sichtbar. Keine Produktinhalte oder Umsetzungsreife übernommen.
+
+[FB-026](feedback/methodik/FB-026-bewertung.md) ordnet die erneute Relevanzprüfung vorgemerkter Detailfragen nach einer Umfangsentscheidung als Anwendung vorhandener Auswirkungsregeln ein. Fragen können für den betrachteten Umfang entfallen, ohne fachlich beantwortet oder automatisch zu späteren Anforderungen zu werden. Ähnlich benannte eigenständige Fähigkeiten bleiben gesondert zu prüfen. Sichtung, Bestätigung und Designerstart bleiben getrennt. Ein zusätzlicher Prüfanlass ist vorgeschlagen, keine neue allgemeine Pflichtvorlage beschlossen.
+
+[FB-025](feedback/methodik/FB-025-bewertung.md) zieht die pauschale Ablagebehauptung aus FB-024 zurück: Die Reichweite einer Anweisung war auf weitere fachliche Ebenen ausgedehnt worden. Der Assistent präzisiert seinen eigenen Ablagevorschlag auf Projektfragen gegenüber Feature-/PBI-Fragen; eine allgemeine Nutzerbestätigung dieser Ausgestaltung wird nicht unterstellt. Redaktionelles Schließen eines irrtümlich getrennten Issues ist von fachlicher Beantwortung zu unterscheiden. Die Restumfangsnachverfolgung aus FB-024 bleibt ein unabhängiger Vorschlag.
+
+[FB-024](feedback/methodik/FB-024-bewertung.md) konkretisiert als Vorschlag die vorhandene Umfangs- und Ablageführung: Eine MVP-Reduktion darf bestätigten weitergehenden Bedarf nicht stillschweigend entfernen; aktueller Lieferumfang, bestätigter Restbedarf und ungeklärter Ausbau bleiben getrennt. Vorhandene Umfangs-/Abdeckungseinträge können den Verbleib tragen, ohne sofort vollständige Folge-PBIs oder künstliche Questions zu erzeugen. Bei einem beauftragten Wechsel der Fragenablage werden führender Inhalt/Status, bestehende IDs, Referenzen und fachliche Rückpflege ausdrücklich geregelt. Die konkrete Ablageentscheidung des Ursprungs wird nicht zur allgemeinen Playbook-Pflicht erhoben. Keine Übernahme von Produktinhalten oder Nachweis von Vollständigkeit beziehungsweise späterer Lieferung.
+
+[FB-022/023](feedback/methodik/FB-022-023-bewertung.md) werden als Anwendung der vorhandenen Annahmen- und Geltungsbereichsregel eingeordnet: Teilbestätigungen gelten nur für die bestätigten Anteile, eine begrenzte Bestätigung wird durch Schließen einer Question nicht allgemein. Derselbe Geltungsbereich bleibt am historischen AN-Eintrag und der aktuell als Fakt geführten Aussage nachvollziehbar. Eine zusätzliche gezielte Prüffrage bei Übernahme bedingter Bestätigungen bleibt Präzisierungsvorschlag; keine neue Pflichtvorlage oder Produktregel übernommen.
 
 [FB-021](feedback/methodik/FB-021-bewertung.md) präzisiert als Vorschlag die vorhandene Abdeckungsprüfung: Gemeinsame Fähigkeiten ersetzen nicht die Beschreibung benötigter Ausprägungen je Geschäftsvorfall. Führende gemeinsame Regeln und konkrete Ausprägungen sollen nachvollziehbar zugeordnet sein; fehlende Angaben bleiben offen. Daraus folgen weder technische Komponenten noch automatisch getrennte PBIs. Die zusätzliche Prüffrage ist noch nicht als allgemeine Pflicht übernommen; eine Erprobung im Integrator-Auftrag ist vorgeschlagen.
 

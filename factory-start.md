@@ -39,6 +39,10 @@ Die Änderung wird über einen begrenzten Update-MR aktiviert und anschließend 
 
 „Initialisiere“ ergänzt eine Einrichtung innerhalb ihrer Bindung. „Aktualisiere“ beauftragt ausdrücklich den Versionswechsel. Beide Skills werden auf dem Arbeitsplatz zusammen bereitgestellt, weil sie den lokalen Dateihelfer gemeinsam nutzen. Ein automatisches Update allein durch eine neue Factory-Veröffentlichung findet nicht statt.
 
+## Vorläufige Zuständigkeit für Aktualisierungen
+
+Der Nutzer akzeptiert für den ersten Betrieb, dass Aktualisierungen der Factory-Anbindung zunächst über seinen Arbeitsplatz und die dort bereitgestellten Skills erfolgen. Eine Bereitstellung auf weiteren Arbeitsplätzen ist vorerst nicht erforderlich. Dies beschränkt nicht die vorgesehene gemeinsame fachliche Arbeit der berechtigten REs an den Issues. Tatsächliche GitLab-Rechte bleiben unabhängig von der Skill-Verfügbarkeit maßgeblich.
+
 ## Was die Session im Fachprojekt einrichtet
 
 | Schritt | Konkretes Ergebnis |
@@ -71,6 +75,43 @@ Die Session wird im Fachprojekt gestartet. Die Platzhalter des folgenden Auftrag
 
 Die allgemeine Rollenanweisung kommt aus der Factory, Issue und Fachwissen aus dem Projekt. Eine zusätzliche Agentendatei im Fachprojekt ist für diesen manuellen Start nicht erforderlich. Ein Prompt allein verschafft keinen fehlenden GitLab-Zugriff.
 
+## Eigene GitLab-Identität des Analysten
+
+Der Nutzer möchte Analystenbeiträge anhand ihres tatsächlichen GitLab-Verfassers von menschlichen Beiträgen unterscheiden können. Eine eigene projektbezogene technische Identität wird deshalb als gewünschte Ausgestaltung geführt; sie ist noch nicht eingerichtet.
+
+Empfehlung für den ersten Betrieb: ein Projektzugriffstoken mit Namen `RE-Analyst`. GitLab erzeugt dabei einen Bot, dessen Anzeigename vom Tokennamen stammt und dem seine Beiträge zugeordnet werden. Die Anlage benötigt Maintainer-/Owner-Rechte und muss im Projekt zulässig sein. Siehe [GitLab: Projektbots](https://docs.gitlab.com/user/project/settings/project_access_tokens/#bot-users-for-projects).
+
+### Einmalige Schritte durch den Projektverantwortlichen
+
+1. Im **Fachprojekt**, nicht im persönlichen Profil oder Methodenprojekt, **Settings → Access tokens → Add new token** öffnen.
+2. Falls bereits ein eigener Analysten-Projektzugang vorhanden und sicher verfügbar ist, diesen prüfen und wiederverwenden. Sonst Name `RE-Analyst`, Ablaufdatum nach Projektvorgabe, zunächst Rolle **Developer** und Scope **api** für den Issue-Dialog wählen. Tatsächlich erforderliche Projektberechtigungen im konkreten Zugang prüfen.
+3. Token erzeugen und den einmal angezeigten Wert im vorgesehenen Passwortspeicher sichern. Der Bot wird mit der Anlage erzeugt. Ein neues Token je Feature oder Session ist nicht nötig.
+4. Die Analysten-Anbindung anschließend gesondert einrichten: den Projektzugang nur für die beauftragten Analystenaufrufe verwenden, die persönliche Standardanmeldung erhalten und die tatsächliche Botidentität vor dem ersten Beitrag prüfen. Tokenanlage allein schaltet eine vorhandene Session nicht um; dafür wird der unten beschriebene Analystenzugang verwendet.
+
+Das Bot-Token nicht als Ersatz der persönlichen Anmeldung per gewöhnlichem `glab auth login` für denselben Host hinterlegen. Keinen Tokenwert in einen Chat, ein Issue oder eine Projektdatei schreiben. Die vorhandenen Initialisierungs-/Updateskills erzeugen diesen Zugang nicht automatisch.
+
+### Lokale Botanbindung über `.env.analyst`
+
+Für den ersten Betrieb ist eine lokale ignorierte `.env.analyst` mit `GITLAB_ANALYST_TOKEN` vorgesehen. Ein Passwortmanager ist keine Laufzeitvoraussetzung. Der [Skill use-analyst](.agents/skills/use-analyst/SKILL.md) liest die Datei über seinen Helfer programmgesteuert und verwendet den Wert nur für die projektbezogene HTTPS-API. Er ändert weder die persönliche `glab`-Anmeldung noch die Prozessumgebung anderer Aufrufe. Ohne gültigen Projektbotzugang wird nicht unter menschlicher Identität weitergeschrieben.
+
+In der Fachprojekt-Session lautet der Auftrag:
+
+> Nutze $use-analyst und verbinde den Analysten für dieses Fachprojekt über .env.analyst. Prüfe Git-Ausschluss und Dateirechte, lies keinen Tokenwert in den Dialog aus und bestätige Botidentität sowie Lesezugriff. Verwende den Bot für die ausdrücklich beauftragten Analystenbeiträge.
+
+Der Helfer unterstützt Identitätsprüfung, Lesen von Issues und Kommentaren, beauftragte Kommentare, Beschreibungspflege mit Standvergleich und additive Labelwechsel. Er speichert keine Tokens und folgt keinen HTTP-Weiterleitungen. Ein erfolgreiches `check` belegt noch keinen Schreibzugriff; dieser zeigt sich erst an einem tatsächlich beauftragten Beitrag. Die Zugangsdatei wird nicht versioniert oder als Shellskript ausgeführt.
+
+Für zusätzliche Arbeitsplätze steht die [Onboarding-Anleitung](onboarding-re.md) mit getrennten Abschnitten für macOS, Windows und Linux bereit. Der Installer `scripts/install_factory_skills.py` stellt standardmäßig nur den Analysten-Skill und einen lokalen Methodenpfad bereit; `--with-maintenance` bleibt dem dafür zuständigen Arbeitsplatz vorbehalten.
+
+Menschliche REs verwenden weiterhin ihre eigenen Konten; die Analysten-Session nutzt bei Projektbeiträgen gezielt den technischen Zugang. Dieser wird getrennt von der persönlichen Standardanmeldung verwaltet, damit die Projektbindung nicht den Zugang zu anderen Repositories ersetzt. Geheimnisse stehen weder in `factory.md` noch in Issues. Dort werden nur Identität und der zulässige Zugriffsweg referenziert. Für reine Issuepflege werden passende begrenzte Rechte vorgesehen; administrative Einrichtung und Updates bleiben ein gesonderter Auftrag.
+
+Die Identität ist kein eigener Worker und startet keinen Lauf. Bestehende Kommentare werden dadurch nicht rückwirkend dem Bot zugeordnet. Bei späterer Automatisierung können eigene Beiträge anhand der tatsächlichen Verfasseridentität von menschlichen Antworten unterschieden werden. Ein bekannter Botname ersetzt keine Prüfung des autorisierten Fortsetzungsauftrags.
+
+## Analysten-Session für einen weiteren RE
+
+Die manuelle Fortsetzung erfolgt aktuell in der jeweiligen Codex-Session. Für einen weiteren RE wird deshalb eine eigene projektgebundene Analysten-Session mit demselben Startauftrag aus dieser Anleitung vorbereitet. Sie liest dieselbe `factory.md`, denselben Methodencommit und den aktuellen gemeinsamen Issue-/Modellstand. Sie benötigt eigene zulässige Zugänge zu GitLab und den Fachgrundlagen; persönliche Tokens und private Chatverläufe werden nicht geteilt. Die Bereitstellung dieser Session wird vor der gemeinsamen Nutzung geprüft. Die bisherige Zuständigkeit des Nutzers für Factory-Updates bleibt davon unberührt; für die Analystenarbeit ist kein eigener Updateauftrag nötig.
+
+Vorgeschlagene manuelle Übergabekonvention: Pro Feature-Issue ist jeweils eine schreibende Analysten-Session aktiv. Bei einer Übernahme wird im Issue kurz kenntlich gemacht, wer den Auftrag jetzt bearbeitet. Die neue Session liest den aktuellen Entwurf, Questions, Annahmen und die seit der letzten Verarbeitung eingegangenen Kommentare, bevor sie weiterarbeitet. Verschiedene REs können Antworten beitragen; parallele Überschreibungen der Beschreibung sollen vermieden werden. Ein technischer Sperr- oder Übergabemechanismus ist damit noch nicht eingerichtet.
+
 ## Den ersten Austausch prüfen
 
 1. Der Analyst liest das Issue, kennzeichnet seine Beiträge und veröffentlicht einen ersten Entwurf samt gezielter Frage.
@@ -79,6 +120,14 @@ Die allgemeine Rollenanweisung kommt aus der Factory, Issue und Fachwissen aus d
 4. Der Analyst verarbeitet die Antwort, aktualisiert den aktuellen Entwurf, berücksichtigt zwischenzeitliche Änderungen und zeigt die Gesamtschau. Rückfragen bleiben im Issue.
 
 Damit ist der manuelle Arbeitsweg vom RE zum Analysten und zurück geprüft. Eine automatische Reaktion auf Kommentare, eine gemeinsame dauerhaft laufende Chat-Instanz oder spätere Workerübergaben sind dadurch nicht eingerichtet.
+
+## Geplante Ausbaustufe: Analyst reagiert selbstständig
+
+Der Nutzer möchte den bislang manuellen Start und die Wiederaufnahme bei neuen Issue-Antworten künftig automatisieren. Dies ist als Ausbauauftrag vorgemerkt, kein bereits laufender Dienst und kein Auftrag, in dieser Methodensession Produktinfrastruktur einzurichten.
+
+Aktuell präzisiertes Zielverhalten: Eine erkennbare RE-Beauftragung startet den projektgebundenen Analysten. Antworten werden in einer Fragerunde gesammelt; erst ein ausdrücklicher Fortsetzungsauftrag des RE stößt ihre Verarbeitung an. Dieser Auftrag darf auch bei unvollständigen Antworten erfolgen. Der früher erwogene unmittelbare Wiederanlauf nach jedem menschlichen Kommentar wird nicht weiterverfolgt. Bearbeitungsstand, Rückfragen, Fehler und Ergebnis bleiben am Issue sichtbar. Eigene Analystenkommentare lösen keine endlosen weiteren Läufe aus; wiederholte Ereignisse starten keine doppelten Aufträge. Unterbrechen und Wiederaufnehmen müssen möglich sein. Die ausdrückliche Designer-Beauftragung durch den RE bleibt bestehen.
+
+Die genaue Bedeutung von `RE-Eingang` als möglichem Erststartsignal, die Umsetzung des ausdrücklichen Fortsetzungssignals, Laufumgebung, Berechtigungen und Fehlerbehandlung werden vor Umsetzung gemeinsam festgelegt. Die vorgeschlagene Bediensprache „Factory: weiter“ und die Verarbeitung teilweise beantworteter Runden stehen im [Feature-Vorgang](feature-vorgang.md#fragerunden-mit-ausdrücklicher-fortsetzung). Die ersten manuellen Durchläufe sollen zeigen, ob Dialog und sichtbare Ergebnisse fachlich funktionieren. Die Wahl der Zustellung ist noch offen; eine DevOps-Auftragssteuerung wird dadurch nicht wieder eingeführt.
 
 ## Was als Nächstes offen bleibt
 

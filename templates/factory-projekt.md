@@ -15,6 +15,8 @@ nicht eine Kopie der Factory-Rollen. Bestehende führende Fundstellen verwenden.
 | Zuständige REs / GitLab-Kennungen | <Personen und @Kennungen> |
 | Product Owner | <benannte Person und Kontakt> |
 | Analysten-Session / technische Identität | <Session-Zuordnung und tatsächlicher GitLab-Verfasser> |
+| Analystenzugang | Lokal: .env.analyst / GITLAB_ANALYST_TOKEN; keine Geheimnisse in dieser Datei |
+| Analystenaufruf | Skill use-analyst aus der lokalen Skillbereitstellung; persönliche glab-Anmeldung bleibt getrennt |
 | Aktueller Startmodus | Ausdrücklicher manueller Start; weitere Antworten nach beauftragter Wiederaufnahme |
 | Gesamtschau | ein |
 
