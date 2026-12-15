@@ -97,6 +97,8 @@ Eine Frage, die Zugehörigkeit, Ergebnis oder tragende Bedingungen des Features 
 
 ## 4. Umfang bestätigen
 
+Für die vorausgehende Konzeptarbeit gilt die [Rollengrenze zwischen Analyst und Designer](requirement-factory.md#konzeptarbeit-und-einzelner-designerauftrag): Konzept und Modelle mit dem RE abgleichen, keine PBI-/AK-Ausarbeitung durch den Analysten. Nach dem Abgleich gezielt um den Designerauftrag für genau den benannten Konzeptstand bitten. Eine Beauftragung gilt weder für sämtliche Konzepte im Feature noch für spätere Konzepte. Bei mehreren Konzepten im selben Feature ersetzen dessen Phasenlabels nicht die einzelnen Auftragsbezüge; parallele Arbeit bleibt über Konzeptreferenzen und konkrete Läufe nachvollziehbar.
+
 Der RE bestätigt ausdrücklich den beschriebenen Umfang; erforderliche fachliche Entscheidungen bleiben beim PO. Der Analyst hält Verfasser, Datum und den konkreten Stand fest. Für eine reproduzierbare Bestätigung wird eine Fassung der Beschreibung im Bestätigungskommentar oder einer versionierten Datei gesichert und verlinkt; Datum oder Label allein sind kein Inhaltsnachweis.
 
 **Umfang bestätigt** bedeutet: Die fachliche Grenze des Features ist für den benannten Stand gemeinsam verstanden. Es bedeutet weder vollständige PBI-Beschreibung noch Implementierungsreife, Designer-Beauftragung oder Junior-Start.

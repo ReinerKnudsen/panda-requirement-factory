@@ -18,6 +18,8 @@ Die folgende Methode wird nach Risiko und Umfang angewandt. Eine kleine Änderun
 
 ## Parallele Arbeit und Zusammenführung
 
+Im Fachkonzeptauftrag bleibt der Analyst bei Konzept und Modellen und erstellt oder überarbeitet keine PBIs oder AK. Er gleicht den zusammenhängenden Konzeptstand mit dem RE ab und bittet anschließend gezielt um den Designerauftrag für genau dieses Konzept in diesem Stand. Die Konzeptbestätigung allein beauftragt keinen Designer; eine Beauftragung gilt nicht für weitere Konzepte. Der Analyst kann diese unabhängig weiter klären. Es gelten die [Rollengrenze und konkrete Übergabe](requirement-factory.md#konzeptarbeit-und-einzelner-designerauftrag); ein Skill erweitert den Auftrag nicht.
+
 Es gelten die [Branch- und Merge-Regeln](branch-und-merge-regeln.md): eigene auftragsbezogene Branches und Worktrees, klare Schreibzuständigkeiten und Merge Requests mit technischem sowie fachlichem Abgleich gegen den aktuellen Main. Main darf klar gekennzeichnete Entwürfe enthalten. Die Assistenten übernehmen Git-Arbeit, Konfliktprüfung und eindeutig begründbare Auflösungen. Offene fachliche Entscheidungen bleiben bei RE beziehungsweise PO; ein Merge ersetzt keine fachliche Bestätigung. GitLab-Issues benötigen zusätzlich koordinierte Schreibzuständigkeiten, weil Branches ihre Inhalte nicht trennen.
 
 ## Kreativer Entwurfsdialog

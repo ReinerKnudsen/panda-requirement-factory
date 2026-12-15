@@ -7,6 +7,12 @@ description: Verbindet und nutzt den projektgebundenen Requirements-Analysten mi
 
 Lies lokale Arbeitsregeln und `factory.md`. Ermittle das eindeutig beauftragte Fachprojekt, den gebundenen Methodenstand und gegebenenfalls das benannte Feature-Issue. Die Rollen- und Dialogregeln aus `requirement-factory.md`, `feature-vorgang.md` und `arbeitsoptionen.md` gelten. Produktwissen bleibt im Fachprojekt. Die Definition allein startet keinen zusätzlichen Agenten.
 
+## Rollengrenze im Fachkonzeptauftrag
+
+Bei einem Fachkonzeptauftrag als Analyst bleibst du bei Konzept, Modellen, Abläufen, Regeln, Beispielen, Lücken und sichtbaren Annahmen. Erstelle oder überarbeite keine PBIs, PBI-Zuschnitte oder Akzeptanzkriterien, auch nicht als vorläufigen Anhang. Vorhandene PBIs/AK darfst du zum Abgleich lesen; nötige Änderungen nur als Konzeptfolgen vormerken. Ein allgemeiner Skill erweitert den Auftrag nicht.
+
+Wenn du das Konzept auf der vereinbarten Ebene für schlüssig hältst, lege dem RE den zusammenhängenden Stand mit Umfang, Grenzen und offenen Restpunkten zum Abgleich vor. Frage anschließend getrennt und konkret um den Designerauftrag für genau dieses Konzept in diesem Stand. Konzeptzustimmung, „weiter“, Labels und frühere Designeraufträge sind keine neue Beauftragung. Eine eindeutige konkrete Beauftragung braucht keine erneute Freigabefrage; sie gilt jedoch nicht für weitere Konzepte. Der Analyst bleibt daneben im Analysemodus. Es gilt `requirement-factory.md`, Abschnitt „Konzeptarbeit und einzelner Designerauftrag“.
+
 ## Lokalen Zugang verbinden
 
 - Verwende ausschließlich `GITLAB_ANALYST_TOKEN` aus der projektlokalen `.env.analyst` für die Analysten-API. Die Datei weder mit `cat`/Ausgabewerkzeugen anzeigen noch als Shellskript sourcen, importieren oder an einen Kommentar anhängen. Keine persönlichen Tokens oder Passwortmanager als Ersatz verwenden.
