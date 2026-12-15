@@ -54,6 +54,24 @@ class AccessTests(unittest.TestCase):
         with patch.dict(os.environ,{'GITLAB_TOKEN':'human-credential'}):
             with self.assertRaises(access.AccessError):access.local_token(self.root)
 
+    def test_phase_switch_preserves_other_labels_and_removes_previous_phase(self):
+        fake=Fake()
+        def transport(method,endpoint,payload=None):
+            value=fake(method,endpoint,payload)
+            if method=='GET' and endpoint.endswith('/issues/1'):
+                value['labels']=['RE-Analyse','Fachthema']
+            return value
+        bot=access.Analyst(URL,TOKEN,transport)
+        bot.phase(1,'RE-Design','version-1')
+        self.assertEqual(fake.calls[-1],('PUT','projects/42/issues/1',{'add_labels':'RE-Design','remove_labels':'RE-Analyse'}))
+        self.assertNotIn('Fachthema',fake.calls[-1][2]['remove_labels'])
+
+    def test_phase_switch_rejects_stale_or_unknown_target(self):
+        fake=Fake();bot=access.Analyst(URL,TOKEN,fake)
+        with self.assertRaises(access.AccessError):bot.phase(1,'RE-QS','old-version')
+        with self.assertRaises(access.AccessError):bot.phase(1,'invented','version-1')
+        self.assertFalse(any(c[0]=='PUT' for c in fake.calls))
+
     def test_tracked_or_unignored_secret_is_refused(self):
         subprocess.run(['git','-C',str(self.root),'add','-f','.env.analyst'],check=True,capture_output=True)
         with self.assertRaises(access.AccessError):access.local_token(self.root)

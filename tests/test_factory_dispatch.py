@@ -1,0 +1,148 @@
+"""No inference or real GitLab: trigger boundaries and persistent start protection."""
+import importlib.util
+from pathlib import Path
+import sys
+import tempfile
+import subprocess
+import unittest
+from unittest.mock import patch
+from types import SimpleNamespace
+
+SCRIPTS=Path(__file__).resolve().parents[1]/'scripts'
+sys.path.insert(0,str(SCRIPTS))
+import factory_dispatch as d
+
+
+class Bot:
+    prefix='projects/7/'
+    project={'id':7,'web_url':'https://gitlab.example.test/g/p','default_branch':'main'}
+    user={'id':10}
+    def __init__(self):
+        self.issue={'iid':1,'project_id':7,'state':'opened','labels':['RE-Eingang'],'updated_at':'version-1'}
+        self.events=[{'id':2,'label':{'name':'RE-Eingang'},'action':'add','user':{'id':20},'created_at':'2026-12-15T12:00:00Z'}]
+    def call(self,method,endpoint):
+        assert method=='GET'
+        return self.events if 'resource_label_events' in endpoint else [self.issue]
+    def show(self,iid):return self.issue
+    def issue_path(self,iid):return self.prefix+f'issues/{iid}'
+    def phase(self,iid,name,expected):
+        assert expected==self.issue['updated_at']
+        self.issue['labels']=[name]
+
+
+class DispatchTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
+        self.path=Path(self.temp.name)/'journal.sqlite3';self.bot=Bot()
+        self.start='2026-12-15T11:00:00+00:00'
+
+    def test_human_label_add_after_enabling_is_candidate(self):
+        self.assertEqual(list(d.candidates(self.bot,self.start)),[(1,2)])
+
+    def test_existing_labels_not_replayed(self):
+        self.assertEqual(list(d.candidates(self.bot,'2026-12-15T13:00:00+00:00')),[])
+
+    def test_bot_add_and_removed_label_do_not_start(self):
+        self.bot.events[0]['user']['id']=10
+        self.assertEqual(list(d.candidates(self.bot,self.start)),[])
+        self.bot.events[0]['user']['id']=20;self.bot.events[0]['action']='remove'
+        self.assertEqual(list(d.candidates(self.bot,self.start)),[])
+
+    def test_latest_remove_wins_even_with_stale_issue_list(self):
+        self.bot.events.append(dict(self.bot.events[0],id=3,action='remove'))
+        self.assertEqual(list(d.candidates(self.bot,self.start)),[])
+
+    def test_conflicting_phases_are_not_guessed(self):
+        self.bot.issue['labels'].append('RE-Analyse')
+        self.assertEqual(list(d.candidates(self.bot,self.start)),[])
+
+    def test_design_and_qs_block_accidental_analysis_start(self):
+        for phase in ('RE-Design','RE-QS'):
+            self.bot.issue['labels']=['RE-Eingang',phase]
+            self.assertEqual(list(d.candidates(self.bot,self.start)),[])
+
+    def test_issue_and_work_item_routes_have_same_identity(self):
+        base=self.bot.project['web_url']
+        for route in ('issues','work_items'):
+            self.assertTrue(d.same_issue(base+f'/-/{route}/1',base,1))
+            self.assertTrue(d.same_issue(base+f'/-/{route}/1/?view=details#note_3',base,1))
+
+    def test_other_project_host_or_iid_not_the_same_issue(self):
+        base=self.bot.project['web_url']
+        for url in (base+'/-/issues/2',base+'other/-/issues/1','https://other.invalid/g/p/-/issues/1','http://[invalid'):
+            self.assertFalse(d.same_issue(url,base,1))
+
+    def test_foreign_project_rejected(self):
+        self.bot.issue['project_id']=8
+        with self.assertRaises(ValueError):list(d.candidates(self.bot,self.start))
+
+    def test_no_second_automatic_round_even_for_new_event(self):
+        d.setup(self.path,'https://gitlab.example.test/g/p')
+        self.assertTrue(d.reserve(self.path,1,2))
+        d.job_state(self.path,1,'waiting','run-id')
+        self.assertFalse(d.reserve(self.path,1,3))
+
+    def test_restart_preserves_enable_time_and_reservation(self):
+        old=d.setup(self.path,'https://gitlab.example.test/g/p')
+        d.reserve(self.path,1,2)
+        self.assertEqual(d.setup(self.path,old['url'])['enabled_at'],old['enabled_at'])
+        self.assertFalse(d.reserve(self.path,1,2))
+        with self.assertRaises(ValueError):d.setup(self.path,'https://gitlab.example.test/g/other')
+
+    def test_one_local_watcher_at_a_time(self):
+        d.setup(self.path,'https://gitlab.example.test/g/p')
+        with d.single_dispatcher(self.path):
+            with self.assertRaises(OSError):
+                with d.single_dispatcher(self.path):pass
+
+    def test_failed_preparation_visible_and_no_automatic_retry(self):
+        d.setup(self.path,self.bot.project['web_url']);d.reserve(self.path,1,2)
+        with patch.object(d.subprocess,'run',side_effect=OSError('synthetic')):
+            d.launch(self.path,self.bot,1,2,Path(self.temp.name),Path('/helper.py'),Path(self.temp.name)/'trees')
+        data=d.activity.snapshot(self.path)
+        self.assertEqual(data['runs'][0]['status'],'cancelled')
+        self.assertFalse(d.reserve(self.path,1,2))
+
+    def test_isolated_branch_and_explicit_wait_survive_process_exit(self):
+        origin=Path(self.temp.name)/'origin';origin.mkdir()
+        def git(root,*args):return subprocess.check_output(['git','-C',str(root),*args],stderr=subprocess.PIPE)
+        git(origin,'init','-b','main')
+        git(origin,'-c','user.name=Test','-c','user.email=test@example.test','commit','--allow-empty','-m','Initial')
+        root=Path(self.temp.name)/'project'
+        subprocess.check_call(['git','clone','-q',str(origin),str(root)])
+        d.setup(self.path,self.bot.project['web_url']);d.reserve(self.path,1,2)
+        seen={}
+        test=self
+        class FakeProcess:
+            returncode=0
+            def communicate(self,prompt):
+                seen['prompt']=prompt.decode()
+                row=d.activity.snapshot(test.path)['runs'][0]
+                d.activity.change(test.path,row['id'],'waiting','Antwort im Issue benötigt')
+            def poll(self):return 0
+        def start(command,**kwargs):seen['command']=command;return FakeProcess()
+        with patch.object(d,'start_process',side_effect=start):
+            d.launch(self.path,self.bot,1,2,root,Path('/helper.py'),Path(self.temp.name)/'trees')
+        row=d.activity.snapshot(self.path)['runs'][0]
+        self.assertEqual(row['status'],'waiting')
+        self.assertEqual(self.bot.issue['labels'],['RE-Analyse'])
+        self.assertNotEqual(row['workspace'],str(root))
+        self.assertIn('codex/re-feature-1-2',git(Path(row['workspace']),'branch','--show-current').decode())
+        self.assertIn('--approve-for-me',seen['command'])
+        self.assertNotIn('--dangerously-bypass-approvals-and-sandbox',seen['command'])
+        self.assertIn('ausdrücklichen RE-Fortsetzungsauftrag',seen['prompt'])
+        self.assertEqual(git(root,'status','--porcelain'),b'')
+
+    def test_separate_credential_checkout_is_explicit_and_both_remotes_checked(self):
+        root=Path(self.temp.name)/'project';creds=Path(self.temp.name)/'bot'
+        seen=[]
+        helper=SimpleNamespace(project_location=lambda url:None,local_token=lambda p:seen.append(p) or 'synthetic',
+                               Analyst=lambda url,token:self.bot,AccessError=ValueError)
+        with patch.object(d,'load_helper',return_value=helper),patch.object(d.activity,'location',return_value=self.path),patch.object(d.subprocess,'check_output',return_value=self.bot.project['web_url']) as remote:
+            code=d.main(['--project-root',str(root),'--credential-root',str(creds),'--project-url',self.bot.project['web_url'],'--analyst-helper','/helper.py','init'])
+        self.assertEqual(code,0)
+        self.assertEqual(seen,[creds.resolve()])
+        self.assertEqual({call.args[0][2] for call in remote.call_args_list},{str(root.resolve()),str(creds.resolve())})
+
+
+if __name__=='__main__':unittest.main()

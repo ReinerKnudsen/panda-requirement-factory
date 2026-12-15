@@ -15,6 +15,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ENV_NAME = '.env.analyst'
 TOKEN_KEY = 'GITLAB_ANALYST_TOKEN'
+PHASES = ('RE-Eingang', 'RE-Analyse', 'RE-Umfang-zur-Sichtung', 'RE-Umfang-bestaetigt', 'RE-Design', 'RE-QS')
 
 
 class AccessError(Exception):
@@ -145,6 +146,18 @@ class Analyst:
         # GitLab offers no atomic compare-and-swap here; the session must coordinate writers.
         return self.call('PUT', endpoint, {'description': body})
 
+    def phase(self, iid, name, expected):
+        if name not in PHASES:
+            raise AccessError('Unbekannte RE-Phase.')
+        current = self.show(iid)
+        if not expected or current.get('updated_at') != expected:
+            raise AccessError('Issue wurde zwischenzeitlich geändert; Phase nach erneutem Lesen prüfen.')
+        labels = current.get('labels', [])
+        remove = [label for label in PHASES if label != name and label in labels]
+        if name in labels and not remove:
+            return current
+        return self.labels(iid, [name], remove)
+
     def labels(self, iid, add, remove):
         payload = {}
         for field, names in (('add_labels', add), ('remove_labels', remove)):
@@ -163,7 +176,7 @@ def main(argv=None):
     parser.add_argument('--project-url', required=True)
     commands = parser.add_subparsers(dest='operation', required=True)
     commands.add_parser('check')
-    for name in ('show', 'comments', 'comment', 'describe', 'labels'):
+    for name in ('show', 'comments', 'comment', 'describe', 'labels', 'phase'):
         command = commands.add_parser(name)
         command.add_argument('issue', type=int)
         if name == 'comments':
@@ -171,6 +184,9 @@ def main(argv=None):
         if name in ('comment', 'describe'):
             command.add_argument('--body-file', type=Path, required=True)
         if name == 'describe':
+            command.add_argument('--expected-updated-at', required=True)
+        if name == 'phase':
+            command.add_argument('phase_name', choices=PHASES)
             command.add_argument('--expected-updated-at', required=True)
         if name == 'labels':
             command.add_argument('--add', action='append', default=[])
@@ -185,6 +201,7 @@ def main(argv=None):
         if op == 'check': result = bot.check()
         elif op == 'show': result = bot.show(args.issue)
         elif op == 'comments': result = bot.comments(args.issue, args.page)
+        elif op == 'phase': result = bot.phase(args.issue, args.phase_name, args.expected_updated_at)
         elif op == 'labels': result = bot.labels(args.issue, args.add, args.remove)
         else:
             if args.body_file.resolve() == (args.project_root / ENV_NAME).resolve():

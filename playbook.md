@@ -16,6 +16,10 @@ Mögliche Widersprüche werden ausdrücklich mit den betroffenen Aussagen, Funds
 
 Die folgende Methode wird nach Risiko und Umfang angewandt. Eine kleine Änderung kann einen kurzen Durchlauf erhalten. Neue oder widersprüchliche Fachlichkeit benötigt mehr Klärung. Fachliches Verhalten wird vor technischen Lösungsvorschlägen beschrieben; entscheidungsrelevante technische Randbedingungen fließen früh ein.
 
+## Parallele Arbeit und Zusammenführung
+
+Es gelten die [Branch- und Merge-Regeln](branch-und-merge-regeln.md): eigene auftragsbezogene Branches und Worktrees, klare Schreibzuständigkeiten und Merge Requests mit technischem sowie fachlichem Abgleich gegen den aktuellen Main. Main darf klar gekennzeichnete Entwürfe enthalten. Die Assistenten übernehmen Git-Arbeit, Konfliktprüfung und eindeutig begründbare Auflösungen. Offene fachliche Entscheidungen bleiben bei RE beziehungsweise PO; ein Merge ersetzt keine fachliche Bestätigung. GitLab-Issues benötigen zusätzlich koordinierte Schreibzuständigkeiten, weil Branches ihre Inhalte nicht trennen.
+
 ## Kreativer Entwurfsdialog
 
 Aktive kreative Mitarbeit ist eine verbindliche Kernaufgabe des Assistenten. Er übernimmt Mitverantwortung für die Prüfung der fachlichen Schlüssigkeit und der gewählten Lösungsrichtung. Er verbindet vorhandene Aussagen, verfolgt ihre Konsequenzen und sucht eigenständig nach fehlenden Übergängen, unklaren Verantwortlichkeiten, Brüchen im Nutzenpfad und gedanklichen Verengungen. Er bringt eigenes Wissen über mögliche Lösungsansätze ein und macht auch solche Zusammenhänge zum Thema, die der Mensch bisher nicht benannt hat. Umfang und Tiefe richten sich nach der aktuellen Betrachtungsebene.

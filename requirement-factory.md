@@ -54,7 +54,7 @@ flowchart TD
   A <--> M["Gemeinsame Fachmodelle und Regeln"]
   A --> U["RE bestätigt den konkreten Umfang"]
   U -.->|Später ausdrücklich beauftragen| D["Requirements Designer"]
-  D --> I["Integrator"]
+  D --> I["Integrator: RE-QS bei Prüfungsbeginn"]
   I -->|Formale / bereits eindeutig geregelte Korrekturen| D
   I -->|Fachliche Klärung| A
 ```
@@ -103,6 +103,8 @@ Fachlicher Featurestand und Ausführungszustand eines Designerauftrags sind zu u
 Im manuellen Betrieb können getrennte projektgebundene Sessions die Rollen übernehmen. Designerstart, Zugangsbereitstellung, Arbeitskopien und Ergebnisübergabe müssen dafür konkret eingerichtet werden. Ein dauerhaft laufender Designer oder automatische Verteilung auf Worker wird nicht behauptet. Die ausdrückliche Designer-Beauftragung und die bestehende menschliche Entscheidungszuständigkeit bleiben erhalten.
 
 ## Gemeinsame Projektübersicht
+
+Für die parallele Git-Arbeit gelten die [Branch- und Merge-Regeln](branch-und-merge-regeln.md). Die beauftragte [Label-Automatisierung](label-automatisierung.md) ergänzt einen lokalen Erststart des Analysten; sie ersetzt weder die menschliche Fortsetzungsentscheidung noch fachliche Bestätigungen. Die technische Bereitstellung ist von der tatsächlichen Aktivierung im Fachprojekt zu unterscheiden.
 
 Die [bestehende Übersicht](worker-uebersicht.md#fachliche-projektübersicht) verbindet den aktuellen Fokus, laufende Ausarbeitungen, nächste menschliche Entscheidungen und neue Entdeckungen mit der Worker-Timeline. Die Pflege übernimmt der Assistent aus den führenden Projektunterlagen. Neue Entdeckungen werden kurz mit Quelle gesichert; ihre Einordnung erzeugt keinen automatischen Themenwechsel oder weiteren Workerauftrag. Teilweise geklärte Sachverhalte behalten ihren offenen Restbedarf. Der RE soll den Überblick lesen und Entscheidungen treffen können, ohne einen zusätzlichen Datenbestand selbst zu pflegen.
 

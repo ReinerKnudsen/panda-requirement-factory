@@ -1,6 +1,6 @@
 # Feature im GitLab-Issue definieren
 
-Stand: 14. Dezember 2026. **Vorgangsdefinition zur Erprobung.** Festgelegt sind GitLab als interner Arbeitsraum, zunächst ein Issue pro Feature und der Vorrang der fachlichen Umfangsklärung. Die folgenden Labels und Bedienkonventionen sind dafür ausgearbeitet; sie sind noch nicht im Projekt eingerichtet. Die [Requirement Factory](requirement-factory.md) beschreibt die beteiligten Rollen.
+Stand: 15. Dezember 2026. **Vorgangsdefinition zur Erprobung.** Festgelegt sind GitLab als interner Arbeitsraum, zunächst ein Issue pro Feature und der Vorrang der fachlichen Umfangsklärung. Die [Requirement Factory](requirement-factory.md) beschreibt die beteiligten Rollen. Einrichtung und Aktivierung der Labels erfolgen projektbezogen; die [Label-Automatisierung](label-automatisierung.md) ergänzt den beauftragten automatischen Erststart.
 
 ## Zweck und Arbeitsobjekt
 
@@ -75,7 +75,7 @@ Eine Antwort allein schließt die Question noch nicht: Zuerst Antwort und Geltun
 
 Wird ein irrtümlich getrenntes Frage-Issue in seinen richtigen Feature-/PBI-Kontext zurückgeführt, kann es mit Weiterführungsverweis geschlossen werden. Die Frage bleibt dort offen; das Schließen wegen Rückführung bedeutet keine fachliche Beantwortung.
 
-`RE-Frage` wäre ein Typ-Label für Frage-Issues und keine weitere Featurephase. Die normale Open-/Closed-Führung genügt zunächst; zusätzliche Statuskataloge sind nicht vorgeschlagen. Ein Frage-Issue erhält nicht automatisch einen neuen Feature-Analyseauftrag. Das Label ist noch nicht Teil der vier Initialisierungslabels; eine Aufnahme in Einrichtung und späteres Routing setzt die Übernahme dieses Vorschlags voraus.
+`RE-Frage` wäre ein Typ-Label für Frage-Issues und keine weitere Featurephase. Die normale Open-/Closed-Führung genügt zunächst; zusätzliche Statuskataloge sind nicht vorgeschlagen. Ein Frage-Issue erhält nicht automatisch einen neuen Feature-Analyseauftrag. Das Label ist nicht Teil des Phasenkatalogs; eine Aufnahme in Einrichtung und späteres Routing setzt die Übernahme dieses Vorschlags voraus.
 
 Die Tabelle stellt Ort und Beziehung der Klärungen ausreichend dar; eine zusätzliche Grafik bringt für diese einfache Zuordnung keinen weiteren Nutzen.
 
@@ -112,11 +112,17 @@ Normale Projektlabels genügen; lizenzabhängige Labelgruppen werden nicht vorau
 | Label | Bedeutung | Wer setzt den Übergang? |
 | --- | --- | --- |
 | `RE-Eingang` | Featureidee aufgenommen | RE bei Anlage |
-| `RE-Analyse` | Analyst und RE klären den fachlichen Umfang | RE mit Analyseauftrag; Analyst nach begründeter Rückgabe in die Klärung |
+| `RE-Analyse` | Analyst und RE klären den fachlichen Umfang | Analyst beim tatsächlichen Beginn eines beauftragten Laufs oder nach begründeter Rückgabe in die Klärung |
 | `RE-Umfang-zur-Sichtung` | Zusammenhängender Entwurf zur Umfangsprüfung vorgelegt | Analyst |
 | `RE-Umfang-bestaetigt` | RE hat den referenzierten Umfang bestätigt | RE; Analyst dokumentiert die Bestätigung |
+| `RE-Design` | Feature nach ausdrücklichem Auftrag an den Designer übergeben | Führende Session bei tatsächlicher Übergabe; Umfangsbestätigung allein genügt nicht |
+| `RE-QS` | Integrator führt die Konsistenzprüfung durch | Führende Session bei Beginn der beauftragten Prüfung |
 
-Ein Labelwechsel dokumentiert den Auftrag beziehungsweise Zustand. Er startet ohne separate technische Anbindung keinen Worker. Im ersten Versuch wird der Analyst ausdrücklich in einer Session beauftragt und erhält den Issue-Verweis. Zugriffe und Rückschreiben erfolgen nur im autorisierten Umfang. Es wird nicht behauptet, dass bereits ein Bot oder eine Kommentarautomatik läuft.
+RE-QS bezeichnet ausdrücklich die Prüfung durch den Integrator, keine allgemeine Koordination und keine bestandene QS oder Freigabe. Die Issuephase beschreibt die führende Bearbeitungsverantwortung. Parallele Unteraufträge verändern sie nicht unkoordiniert; deren Aktivität bleibt in der Timeline sichtbar. Eine Rückgabe zur Korrektur wechselt bei entsprechender Übergabe zurück zu RE-Design, fachlicher Klärungsbedarf bei beauftragter Wiederaufnahme zu RE-Analyse. Ein Befund allein startet weder einen weiteren Worker noch eine Fragerunde.
+
+Die zuständige Session setzt beim Wechsel genau eines dieser sechs Phasenlabels und entfernt die anderen RE-Phasenlabels. Andere fachliche oder organisatorische Labels bleiben erhalten. Der Bothelfer unterstützt dafür `phase <iid> <Phase> --expected-updated-at <gelesener-stand>`. Vorher aktuellen Issue-Stand lesen; der Clientvergleich ist keine atomare GitLab-Sperre. Historische Umfangsbestätigungen bleiben mit ihrem konkreten Stand dokumentiert, auch wenn das aktive Label später RE-Design oder RE-QS lautet.
+
+Ein Labelwechsel dokumentiert den Auftrag beziehungsweise Zustand. Bei aktivierter [Label-Automatisierung](label-automatisierung.md) startet ein nach Aktivierung neu menschlich gesetztes RE-Eingang einmalig den initialen Analystenauftrag. Weitere Labelwechsel pflegt der Analyst nach belegtem Stand. Ohne aktivierten Dispatcher wird weiterhin ausdrücklich in einer Session beauftragt. Antworten und spätere Fragerunden starten dadurch nicht automatisch; der RE-Fortsetzungsauftrag bleibt erforderlich. Zugriffe und Rückschreiben erfolgen nur im autorisierten Umfang.
 
 ```mermaid
 flowchart TD
@@ -125,10 +131,13 @@ flowchart TD
   S -->|Klärungsbedarf| A
   S --> B["RE: Umfang am konkreten Stand bestätigen"]
   B -->|Umfang ändert sich| A
-  B -.-> D["Später: Designer ausdrücklich beauftragen"]
+  B -.->|Designer ausdrücklich beauftragen| D["Designer: RE-Design"]
+  D -.->|Prüfung beauftragt und begonnen| Q["Integrator: RE-QS"]
+  Q -->|Koordinierte Rückgabe zur Korrektur| D
+  Q -->|Fachliche Klärung beauftragt| A
 ```
 
-Visualisierungsprüfung: Der Ablauf zeigt den aktuellen Gegenstand und die Grenze zur späteren PBI-Ausarbeitung. Er beschreibt keine PBI-Abhängigkeiten.
+Visualisierungsprüfung: Der Ablauf zeigt die Phasenübergänge und die ausdrücklich beauftragten Übergaben zur Ausarbeitung und Konsistenzprüfung. Rückgaben verändern die führende Bearbeitungsphase; sie sind keine PBI-Abhängigkeiten oder automatische Workerstarts.
 
 ## Zusammenarbeit und Benachrichtigung
 
@@ -146,7 +155,7 @@ Nur freigegebene Ergebnisse werden später nach DevOps veröffentlicht. Interne 
 
 ## Installation und erste Erprobung
 
-1. In der Fachprojekt-Session „Initialisiere die Factory“ beauftragen. Der verfügbare [Initialisierungsskill](.agents/skills/initialize-factory/SKILL.md) übernimmt Vorlage, `factory.md`, AGENTS-Einstieg und die vier Labels sowie den Einrichtungs-MR. Wiederholte Aufrufe ergänzen nur Fehlendes. Details und Zugriffsgrenzen stehen in der [Projektstartanleitung](factory-start.md).
+1. In der Fachprojekt-Session „Initialisiere die Factory“ beauftragen. Der verfügbare [Initialisierungsskill](.agents/skills/initialize-factory/SKILL.md) übernimmt Vorlage, `factory.md`, AGENTS-Einstieg und die sechs Phasenlabels sowie den Einrichtungs-MR. Wiederholte Aufrufe ergänzen nur Fehlendes. Details und Zugriffsgrenzen stehen in der [Projektstartanleitung](factory-start.md).
 2. Die Session prüft die tatsächliche Aktivierung auf dem Default-Branch; GitLab liest Beschreibungsvorlagen von dort. Siehe [GitLab-Beschreibungsvorlagen](https://docs.gitlab.com/user/project/description_templates/). Pflichtfreigaben, fehlende Rechte oder unklare RE-Sichtbarkeit werden konkret gemeldet und nicht umgangen.
 3. Danach ein Feature-Issue mit der Vorlage öffnen, beide RE-Zugänge und Benachrichtigungen prüfen und den Analysten zur Umfangsklärung beauftragen. Erfolg ist ein verständlicher, abgegrenzter Featureumfang; keine Zahl von Kommentaren oder automatisch erzeugten PBIs.
 
