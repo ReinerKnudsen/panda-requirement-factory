@@ -53,7 +53,7 @@ Der UI-Designer erhält im jeweiligen Fachrepository `ui-design/` als eigenes Ar
 
 Zum UI-Ergebnis gehören ein nachvollziehbarer Nutzerfluss, die wesentlichen Ansichten und relevanten Zustände, möglichst ein klickbarer Prototyp sowie die Zuordnung zu den verfügbaren Konzept-, PBI- und AK-Grundlagen. Offene Abdeckung und Fragen bleiben sichtbar; ein Prototyp allein belegt keine vollständige Anforderungsabdeckung. Bestehende Gestaltungsmuster werden genutzt, soweit sie das fachliche Ziel unterstützen. Unschlüssige Bedienwege werden mit konkreten Alternativen hinterfragt. Ein UI-Auftrag enthält keine automatische Beauftragung zur Produktimplementierung.
 
-Der UI-Designer löst Gestaltungsfragen innerhalb seines Auftrags selbst. Neue fachliche Verpflichtungen werden als Vorschlag zurückgegeben; ergänzende Annahmen erhalten stabile AN-IDs. Er schreibt PBIs, AK oder führende Fachmodelle nicht stillschweigend um. Eine Rückmeldung an eine Rolle ist kein neuer Arbeitsauftrag: Im bestehenden Auftrag bearbeitbare Korrekturen laufen direkt zurück, sonst wird eine passende Beauftragung angefragt. Der Integrator prüft vor Übernahme auch relevante Änderungen seit dem Eingabestand. Die führende Session koordiniert Issuephasen; ein paralleler UI-Auftrag überschreibt diese nicht eigenständig. Die Timeline benennt die tatsächliche Rolle.
+Der UI-Designer löst Gestaltungsfragen innerhalb seines Auftrags selbst. Neue fachliche Verpflichtungen werden als Vorschlag zurückgegeben; ergänzende Annahmen erhalten stabile AN-IDs. Er schreibt PBIs, AK oder führende Fachmodelle nicht stillschweigend um. Abgesehen vom nachfolgend verbindlich geregelten Annotationsweg ist eine Rückmeldung an eine Rolle kein neuer Arbeitsauftrag: Im bestehenden Auftrag bearbeitbare Korrekturen laufen direkt zurück, sonst wird eine passende Beauftragung angefragt. Der Integrator prüft vor Übernahme auch relevante Änderungen seit dem Eingabestand. Die führende Session koordiniert Issuephasen; ein paralleler UI-Auftrag überschreibt diese nicht eigenständig. Die Timeline benennt die tatsächliche Rolle.
 
 ```mermaid
 flowchart LR
@@ -69,6 +69,18 @@ flowchart LR
 ```
 
 Visualisierungsprüfung: Die Darstellung zeigt getrennte Beauftragungen und gezielte Rückmeldungen. Die Rollen sind Arbeitsdefinitionen; daraus folgt kein gestarteter Agentenlauf. Einzelheiten und die wiederverwendbare Ablage stehen unter [UI-Designer](ui-designer.md).
+
+### Verbindliche Annotationen in interaktiven UI-Vorschauen
+
+Jede interaktive UI-Vorschau ermöglicht Annotationen direkt an den dargestellten Komponenten. Eine Annotation hält den Komponentenbezug, die betrachtete Entwurfsfassung und die Rückmeldung nachvollziehbar fest. Der RE muss seinen Hinweis nicht zusätzlich in einem anderen Kanal wiederholen.
+
+**Mit Abgabe einer Annotation wird ihre sofortige Bearbeitung durch den UI-Designer innerhalb des beauftragten Konzepts ausgelöst.** Eine weitere Start- oder Fortsetzungsbestätigung ist dafür nicht erforderlich. Der UI-Auftrag umfasst diesen Rückmeldeweg für genau seinen Konzeptstand; daraus entsteht keine Dauerfreigabe für weitere Konzepte. Annotationen werden nicht lediglich bis zu einem späteren manuellen Sammelauftrag aufbewahrt. Läuft bereits eine Bearbeitung am selben Entwurf, wird die neue Annotation unmittelbar angenommen und sichtbar vorgemerkt; die Änderungen werden geordnet nacheinander bearbeitet, damit sie sich nicht überschreiben.
+
+Sofortige Bearbeitung bedeutet kritische Prüfung und eine passende Reaktion, keinen ungeprüften Umbau: Änderungswünsche im erlaubten UI-Umfang werden umgesetzt, Fragen beantwortet und erkennbare Widersprüche mit Gründen und einem Vorschlag zurückgemeldet. Vor der Änderung prüft der UI-Designer, ob der Komponenten- und Versionsbezug noch passt. Bei unklarer Absicht oder überholtem Bezug stellt er eine gezielte Rückfrage. Relevante Annahmen erhalten die bestehenden beziehungsweise nächsten freien AN-IDs.
+
+Neue Fachregeln, Konzeptwechsel oder Umfangserweiterungen gehen an Analyst/RE; notwendige PBI-/AK-Änderungen an den dafür beauftragten Requirements Designer. Der UI-Designer nimmt sie nicht stillschweigend selbst vor. Unabhängige UI-Korrekturen können im bestehenden Auftrag weiterlaufen. Die Annotation beauftragt weder eine andere Rolle noch Produktimplementierung.
+
+An der Rückmeldung werden Eingang, laufende beziehungsweise vorgemerkte Bearbeitung, nötige Rückfrage und Ergebnis nachvollziehbar sichtbar. Das Ergebnis verweist auf den aktualisierten Entwurf oder begründet, weshalb eine Änderung Klärung benötigt. Technischer Abschluss ersetzt keine fachliche Bestätigung oder Integratorprüfung. Bereitstellung und tatsächliche Auslösung dieses Rückmeldewegs werden bei jeder interaktiven Vorschau geprüft; eine bloß kommentierbare Datei oder ein simuliert getesteter Startweg belegt keine funktionierende unmittelbare Bearbeitung.
 
 ## Kreativer Entwurfsdialog
 
