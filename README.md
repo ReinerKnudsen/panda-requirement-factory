@@ -12,7 +12,7 @@ Die [Kurzfassung auf drei Seiten](kurzfassung.md) bündelt Ziel, Zusammenarbeit,
 
 ## Arbeitsstand
 
-Stand: 14. Dezember 2026. Der Methodenentwurf wird anhand verallgemeinerbarer Anwendungserkenntnisse weiterentwickelt. Die vom Nutzer bestätigten Festlegungen und die noch offenen Fragen stehen in [memory.md](memory.md).
+Stand: 15. Dezember 2026. Der Methodenentwurf wird anhand verallgemeinerbarer Anwendungserkenntnisse weiterentwickelt. Die vom Nutzer bestätigten Festlegungen und die noch offenen Fragen stehen in [memory.md](memory.md).
 
 - Das Repository ist zunächst der führende Ablageort. Azure DevOps liefert die Begriffe Epic, Feature, PBI und Task.
 - Wir arbeiten schichtweise vom Groben zum Detail. Jede Vertiefung wird im fachlichen Gesamtbild verortet. Ein konkretes Ebenenmodell mit Orientierungspunkten ist zur Abstimmung vorgeschlagen.
@@ -45,6 +45,8 @@ Stand: 14. Dezember 2026. Der Methodenentwurf wird anhand verallgemeinerbarer An
 | [PBI Abhängigkeiten](pbi-abhaengigkeiten.md) | Führende Beziehungsangaben, Graph, Erfüllungsbedingungen und phasenbezogene Blocker |
 | [Lokale Agents und Skills](agents-and-skills.md) | Auswahl und Anpassung der Webinar-Vorlagen, Herkunft und zurückgestellte Werkzeuge |
 | [Requirement Factory](requirement-factory.md) | Analyst, Requirements Designer und Integrator; gemeinsamer RE-Dialog über GitLab |
+| [Branch- und Merge-Regeln](branch-und-merge-regeln.md) | Auftragsbezogene Arbeitskopien, gekennzeichnete Entwürfe in Main und Konfliktprüfung durch Assistenten |
+| [Label-Automatisierung](label-automatisierung.md) | Lokaler automatischer Erststart über RE-Eingang; weitere Fragerunden bleiben ausdrücklich beauftragt |
 | [Projektübersicht, Worker und Timeline](worker-uebersicht.md) | Vom Assistenten gepflegter Fokus, Ausarbeitungen, nächste Entscheidungen und Entdeckungen mit lokaler Laufansicht über mehrere Worktrees |
 | [Feature-Vorgang](feature-vorgang.md) | Erprobungsablauf von der Featureidee zum bestätigten fachlichen Umfang, mit Labels und Übergabegrenze |
 | [Fachprojekt starten](factory-start.md) | „Initialisiere die Factory“: automatische Projektanbindung, danach erster Analystenauftrag und Dialogprüfung |

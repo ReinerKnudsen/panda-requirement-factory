@@ -197,15 +197,20 @@ def snapshot(path, stale_seconds=120):
         events = [dict(e) for e in con.execute('SELECT * FROM events ORDER BY sequence')]
         has_overview = con.execute("SELECT 1 FROM sqlite_master WHERE name='overview_items'").fetchone()
         items = [dict(r) for r in con.execute('SELECT * FROM overview_items ORDER BY updated_at DESC')] if has_overview else []
+        has_dispatch = con.execute("SELECT 1 FROM sqlite_master WHERE name='dispatch_health'").fetchone()
+        service = con.execute('SELECT * FROM dispatch_health WHERE id=1').fetchone() if has_dispatch else None
+        service = dict(service) if service else None
     finally:
         con.close()
     at = datetime.now(timezone.utc)
+    if service:
+        service['stale'] = (at - datetime.fromisoformat(service['updated_at'])).total_seconds() > 120
     for row in runs:
         row['stale'] = row['status'] == 'running' and (
             not row['heartbeat_at'] or
             (at - datetime.fromisoformat(row['heartbeat_at'])).total_seconds() > stale_seconds)
     return {'as_of': at.isoformat(), 'stale_seconds': stale_seconds,
-            'runs': runs, 'events': events, 'overview': items}
+            'runs': runs, 'events': events, 'overview': items, 'dispatcher': service}
 
 
 def server(path, port=8765):

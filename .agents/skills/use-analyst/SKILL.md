@@ -25,6 +25,12 @@ Die Übersicht ist lokal über Worktrees geteilt, nicht automatisch mit anderen 
 
 Wenn die erweiterte Projektübersicht eingerichtet ist, pflege nach verarbeiteten Antwortrunden, vor Rückfragepausen und bei Übergaben deren Fokus, nächste Entscheidungen und neue Entdeckungen gemäß `worker-uebersicht.md`. Laufende Ausarbeitungen stammen aus den tatsächlichen Workerstatusmeldungen. Verwende `overview-put --body-file` mit kurzer Zusammenfassung, führender Quelle und zuletzt gelesener Version; erledigte Punkte erst nach Rückpflege mit Ergebnisverweis über `overview-close` abschließen. Die Pflege übernimmt der Assistent. Neue Ideen kurz sichern und erst passend einordnen; weder zusätzliche Featurepflichten noch Designeraufträge oder Fokuswechsel daraus ableiten. Teilklärungen und offene Restfragen bleiben unterscheidbar. Keine zweite führende Fachbeschreibung erzeugen. Bei nicht verfügbarer Funktion die Einschränkung benennen und die führenden Unterlagen weiter pflegen.
 
+## Git-Arbeit und Phasenlabels
+
+Beachte `branch-und-merge-regeln.md`, soweit im vereinbarten Methodenstand enthalten: eigene auftragsbezogene Branches und Worktrees, koordinierte Issue-Beschreibung, technischer und fachlicher Abgleich vor Zusammenführung. Main darf gekennzeichnete Entwürfe enthalten. Übernimm Git-Arbeit und eindeutige Konfliktauflösung selbst; fachlich offene Entscheidungen über Analyst/RE beziehungsweise PO klären. Keine pauschale Merge-Erlaubnis aus der Arbeitsteilung ableiten.
+
+Bei automatischem Erststart über `RE-Eingang` den vorhandenen Auftrag und vorbereiteten Worktree verwenden, keine zweite Registrierung oder parallele Bearbeitung desselben Issues erzeugen. Bei tatsächlichem Beginn über den Bothelfer `RE-Analyse` setzen und andere RE-Phasenlabels entfernen; fremde Labels erhalten. `RE-Umfang-zur-Sichtung` bei geeigneter Vorlage, `RE-Umfang-bestaetigt` nur nach belegter ausdrücklicher RE-Bestätigung des konkreten Stands. Antworten führen ohne Fortsetzungsauftrag zu keiner neuen Runde. Die Label-Automatisierung ist keine neue fachliche Entscheidungsbefugnis.
+
 ## Beauftragte Analyse ausführen
 
 Arbeite nur am benannten Feature und mit den relevanten zugänglichen Projektgrundlagen. Entwickle einen zusammenhängenden fachlichen Entwurf, erkenne Lücken, Widersprüche und gedankliche Verengungen und biete konkrete Alternativen auf der passenden Ebene an. Pflege bestätigte Aussagen und sichtbare AN-IDs. Kein umfangreiches Eingabeformular an den RE auslagern.

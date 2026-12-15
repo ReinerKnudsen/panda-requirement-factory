@@ -104,6 +104,8 @@ Im manuellen Betrieb können getrennte projektgebundene Sessions die Rollen übe
 
 ## Gemeinsame Projektübersicht
 
+Für die parallele Git-Arbeit gelten die [Branch- und Merge-Regeln](branch-und-merge-regeln.md). Die beauftragte [Label-Automatisierung](label-automatisierung.md) ergänzt einen lokalen Erststart des Analysten; sie ersetzt weder die menschliche Fortsetzungsentscheidung noch fachliche Bestätigungen. Die technische Bereitstellung ist von der tatsächlichen Aktivierung im Fachprojekt zu unterscheiden.
+
 Die [bestehende Übersicht](worker-uebersicht.md#fachliche-projektübersicht) verbindet den aktuellen Fokus, laufende Ausarbeitungen, nächste menschliche Entscheidungen und neue Entdeckungen mit der Worker-Timeline. Die Pflege übernimmt der Assistent aus den führenden Projektunterlagen. Neue Entdeckungen werden kurz mit Quelle gesichert; ihre Einordnung erzeugt keinen automatischen Themenwechsel oder weiteren Workerauftrag. Teilweise geklärte Sachverhalte behalten ihren offenen Restbedarf. Der RE soll den Überblick lesen und Entscheidungen treffen können, ohne einen zusätzlichen Datenbestand selbst zu pflegen.
 
 ## Getrennter Erstlesetest

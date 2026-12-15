@@ -92,6 +92,10 @@ python3 scripts/factory_activity.py --project-root /pfad/zum/fachprojekt serve
 
 Unter Windows entsprechend `py -3` und den tatsächlichen Pfad verwenden. Die Ausgabe nennt die Browseradresse, standardmäßig [http://127.0.0.1:8765](http://127.0.0.1:8765). Bei belegtem Port beispielsweise `serve --port 8766` verwenden. Der Prozess bleibt für die Anzeige geöffnet; Beenden mit Strg+C. Das Journal bleibt erhalten. Der RE muss die Befehle nicht laufend selbst ausführen: Die beauftragenden Sessions übernehmen die Statuspflege nach den folgenden Regeln.
 
+In der Fachprojekt-Session genügt der Auftrag **„Starte die lokale Projektübersicht“**. Der Assistent ermittelt zuerst Projektjournal und hinterlegten Laufzeitstand, prüft den Port und startet bei Bedarf den passenden Dienst. Ein bereits passender laufender Dienst wird wiederverwendet; fremde Prozesse werden nicht beendet. Der Browser allein startet den lokalen Pythonprozess nicht. Nach einem Neustart des Rechners oder beendeten Terminalprozess ist der Dienst erneut zu starten. Den Startbefehl und die tatsächlich verwendete Version hält der Assistent im Fachprojekt nachvollziehbar bereit.
+
+Der unabhängig gestartete [RE-Eingang-Dispatcher](label-automatisierung.md) erhält bei aktualisierter Laufzeit eine eigene Aktivitätsanzeige im Kopfbereich. Eine erreichbare Projektübersicht belegt nicht, dass auch der automatische Analystenstart läuft.
+
 ### Bestehende Session anbinden
 
 Die Session registriert nur einen tatsächlich beauftragten Auftrag. Sie erfindet keine früheren Startzeiten oder Laufaktivitäten. `create` liefert die Lauf-ID als JSON:

@@ -1,6 +1,6 @@
 # Feature im GitLab-Issue definieren
 
-Stand: 14. Dezember 2026. **Vorgangsdefinition zur Erprobung.** Festgelegt sind GitLab als interner Arbeitsraum, zunächst ein Issue pro Feature und der Vorrang der fachlichen Umfangsklärung. Die folgenden Labels und Bedienkonventionen sind dafür ausgearbeitet; sie sind noch nicht im Projekt eingerichtet. Die [Requirement Factory](requirement-factory.md) beschreibt die beteiligten Rollen.
+Stand: 15. Dezember 2026. **Vorgangsdefinition zur Erprobung.** Festgelegt sind GitLab als interner Arbeitsraum, zunächst ein Issue pro Feature und der Vorrang der fachlichen Umfangsklärung. Die [Requirement Factory](requirement-factory.md) beschreibt die beteiligten Rollen. Einrichtung und Aktivierung der Labels erfolgen projektbezogen; die [Label-Automatisierung](label-automatisierung.md) ergänzt den beauftragten automatischen Erststart.
 
 ## Zweck und Arbeitsobjekt
 
@@ -112,11 +112,11 @@ Normale Projektlabels genügen; lizenzabhängige Labelgruppen werden nicht vorau
 | Label | Bedeutung | Wer setzt den Übergang? |
 | --- | --- | --- |
 | `RE-Eingang` | Featureidee aufgenommen | RE bei Anlage |
-| `RE-Analyse` | Analyst und RE klären den fachlichen Umfang | RE mit Analyseauftrag; Analyst nach begründeter Rückgabe in die Klärung |
+| `RE-Analyse` | Analyst und RE klären den fachlichen Umfang | Analyst beim tatsächlichen Beginn eines beauftragten Laufs oder nach begründeter Rückgabe in die Klärung |
 | `RE-Umfang-zur-Sichtung` | Zusammenhängender Entwurf zur Umfangsprüfung vorgelegt | Analyst |
 | `RE-Umfang-bestaetigt` | RE hat den referenzierten Umfang bestätigt | RE; Analyst dokumentiert die Bestätigung |
 
-Ein Labelwechsel dokumentiert den Auftrag beziehungsweise Zustand. Er startet ohne separate technische Anbindung keinen Worker. Im ersten Versuch wird der Analyst ausdrücklich in einer Session beauftragt und erhält den Issue-Verweis. Zugriffe und Rückschreiben erfolgen nur im autorisierten Umfang. Es wird nicht behauptet, dass bereits ein Bot oder eine Kommentarautomatik läuft.
+Ein Labelwechsel dokumentiert den Auftrag beziehungsweise Zustand. Bei aktivierter [Label-Automatisierung](label-automatisierung.md) startet ein nach Aktivierung neu menschlich gesetztes RE-Eingang einmalig den initialen Analystenauftrag. Weitere Labelwechsel pflegt der Analyst nach belegtem Stand. Ohne aktivierten Dispatcher wird weiterhin ausdrücklich in einer Session beauftragt. Antworten und spätere Fragerunden starten dadurch nicht automatisch; der RE-Fortsetzungsauftrag bleibt erforderlich. Zugriffe und Rückschreiben erfolgen nur im autorisierten Umfang.
 
 ```mermaid
 flowchart TD
