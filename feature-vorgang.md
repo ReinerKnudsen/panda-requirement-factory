@@ -115,6 +115,12 @@ Normale Projektlabels genügen; lizenzabhängige Labelgruppen werden nicht vorau
 | `RE-Analyse` | Analyst und RE klären den fachlichen Umfang | Analyst beim tatsächlichen Beginn eines beauftragten Laufs oder nach begründeter Rückgabe in die Klärung |
 | `RE-Umfang-zur-Sichtung` | Zusammenhängender Entwurf zur Umfangsprüfung vorgelegt | Analyst |
 | `RE-Umfang-bestaetigt` | RE hat den referenzierten Umfang bestätigt | RE; Analyst dokumentiert die Bestätigung |
+| `RE-Design` | Feature nach ausdrücklichem Auftrag an den Designer übergeben | Führende Session bei tatsächlicher Übergabe; Umfangsbestätigung allein genügt nicht |
+| `RE-QS` | Integrator führt die Konsistenzprüfung durch | Führende Session bei Beginn der beauftragten Prüfung |
+
+RE-QS bezeichnet ausdrücklich die Prüfung durch den Integrator, keine allgemeine Koordination und keine bestandene QS oder Freigabe. Die Issuephase beschreibt die führende Bearbeitungsverantwortung. Parallele Unteraufträge verändern sie nicht unkoordiniert; deren Aktivität bleibt in der Timeline sichtbar. Eine Rückgabe zur Korrektur wechselt bei entsprechender Übergabe zurück zu RE-Design, fachlicher Klärungsbedarf bei beauftragter Wiederaufnahme zu RE-Analyse. Ein Befund allein startet weder einen weiteren Worker noch eine Fragerunde.
+
+Die zuständige Session setzt beim Wechsel genau eines dieser sechs Phasenlabels und entfernt die anderen RE-Phasenlabels. Andere fachliche oder organisatorische Labels bleiben erhalten. Der Bothelfer unterstützt dafür `phase <iid> <Phase> --expected-updated-at <gelesener-stand>`. Vorher aktuellen Issue-Stand lesen; der Clientvergleich ist keine atomare GitLab-Sperre. Historische Umfangsbestätigungen bleiben mit ihrem konkreten Stand dokumentiert, auch wenn das aktive Label später RE-Design oder RE-QS lautet.
 
 Ein Labelwechsel dokumentiert den Auftrag beziehungsweise Zustand. Bei aktivierter [Label-Automatisierung](label-automatisierung.md) startet ein nach Aktivierung neu menschlich gesetztes RE-Eingang einmalig den initialen Analystenauftrag. Weitere Labelwechsel pflegt der Analyst nach belegtem Stand. Ohne aktivierten Dispatcher wird weiterhin ausdrücklich in einer Session beauftragt. Antworten und spätere Fragerunden starten dadurch nicht automatisch; der RE-Fortsetzungsauftrag bleibt erforderlich. Zugriffe und Rückschreiben erfolgen nur im autorisierten Umfang.
 
@@ -146,7 +152,7 @@ Nur freigegebene Ergebnisse werden später nach DevOps veröffentlicht. Interne 
 
 ## Installation und erste Erprobung
 
-1. In der Fachprojekt-Session „Initialisiere die Factory“ beauftragen. Der verfügbare [Initialisierungsskill](.agents/skills/initialize-factory/SKILL.md) übernimmt Vorlage, `factory.md`, AGENTS-Einstieg und die vier Labels sowie den Einrichtungs-MR. Wiederholte Aufrufe ergänzen nur Fehlendes. Details und Zugriffsgrenzen stehen in der [Projektstartanleitung](factory-start.md).
+1. In der Fachprojekt-Session „Initialisiere die Factory“ beauftragen. Der verfügbare [Initialisierungsskill](.agents/skills/initialize-factory/SKILL.md) übernimmt Vorlage, `factory.md`, AGENTS-Einstieg und die sechs Phasenlabels sowie den Einrichtungs-MR. Wiederholte Aufrufe ergänzen nur Fehlendes. Details und Zugriffsgrenzen stehen in der [Projektstartanleitung](factory-start.md).
 2. Die Session prüft die tatsächliche Aktivierung auf dem Default-Branch; GitLab liest Beschreibungsvorlagen von dort. Siehe [GitLab-Beschreibungsvorlagen](https://docs.gitlab.com/user/project/description_templates/). Pflichtfreigaben, fehlende Rechte oder unklare RE-Sichtbarkeit werden konkret gemeldet und nicht umgangen.
 3. Danach ein Feature-Issue mit der Vorlage öffnen, beide RE-Zugänge und Benachrichtigungen prüfen und den Analysten zur Umfangsklärung beauftragen. Erfolg ist ein verständlicher, abgegrenzter Featureumfang; keine Zahl von Kommentaren oder automatisch erzeugten PBIs.
 

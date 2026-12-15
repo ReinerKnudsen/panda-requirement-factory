@@ -5,7 +5,7 @@ description: Richtet die Requirement Factory im aktuellen Fachprojekt ein. Bei �
 
 # Factory im Fachprojekt initialisieren
 
-Der ausdrückliche Initialisierungsauftrag autorisiert die nachfolgende Einrichtung im eindeutig bestimmten aktuellen Fachprojekt: Dateien ergänzen, vier fehlende Projektlabels anlegen, einen begrenzten Einrichtungsbranch committen und pushen sowie dessen MR erstellen und regelkonform mergen. Eine separate Bestätigung jedes dieser Schritte ist nicht nötig. Projektregeln und technische Berechtigungen bleiben wirksam. Keine Projektanlage, Mitglieder-/Rechteänderung, Zugangserzeugung, Feature-Issues, weiteren Worker oder Umsetzung daraus ableiten.
+Der ausdrückliche Initialisierungsauftrag autorisiert die nachfolgende Einrichtung im eindeutig bestimmten aktuellen Fachprojekt: Dateien ergänzen, fehlende vorgesehene Projektlabels anlegen, einen begrenzten Einrichtungsbranch committen und pushen sowie dessen MR erstellen und regelkonform mergen. Eine separate Bestätigung jedes dieser Schritte ist nicht nötig. Projektregeln und technische Berechtigungen bleiben wirksam. Keine Projektanlage, Mitglieder-/Rechteänderung, Zugangserzeugung, Feature-Issues, weiteren Worker oder Umsetzung daraus ableiten.
 
 Für einen ausdrücklich gewünschten Versionswechsel verwende den zusammen bereitgestellten [Skill update-factory](../update-factory/SKILL.md). Eine vorhandene Versionsbindung wird durch erneute Initialisierung nicht geändert.
 
@@ -29,6 +29,8 @@ Für einen ausdrücklich gewünschten Versionswechsel verwende den zusammen bere
 | `RE-Analyse` | `#1D4ED8` | Fachlichen Featureumfang gemeinsam klären |
 | `RE-Umfang-zur-Sichtung` | `#D97706` | Umfangsentwurf zur RE-Sichtung vorgelegt |
 | `RE-Umfang-bestaetigt` | `#15803D` | RE hat den referenzierten Featureumfang bestätigt |
+| `RE-Design` | `#7C3AED` | Feature nach ausdrücklichem Auftrag an Designer übergeben |
+| `RE-QS` | `#0891B2` | Konsistenzprüfung durch Integrator |
 
 CLI-Fallback: `glab api --hostname <host> 'projects/<id>/labels?per_page=100&page=<n>'`. Zum Anlegen `POST projects/<id>/labels` mit `name`, `color`, `description` als strukturiertem JSON-Input; keine ungeschützt interpolierten Shellwerte oder Tokens. Bei einer konkurrierenden Anlage einmal neu lesen und den exakten Namen bestätigen. Bei fehlender Berechtigung oder anderem dauerhaften Fehler keinen spekulativen Wiederholungszyklus starten. Bereits erledigte Schritte für den nächsten Lauf benennen. Siehe [Labels API](https://docs.gitlab.com/api/labels/).
 
@@ -37,6 +39,6 @@ CLI-Fallback: `glab api --hostname <host> 'projects/<id>/labels?per_page=100&pag
 1. Prüfe Änderungen und versioniere ausschließlich `factory.md`, den vorgesehenen AGENTS-Einstieg und die übernommene Issue-Vorlage. Bei abweichendem bestehendem `Feature.md` nutzt das Hilfsskript `Feature-Factory.md`; den tatsächlichen Vorlagennamen melden. Keine anderen Produktdateien committen.
 2. Erstelle beziehungsweise aktualisiere den Einrichtungs-MR. Beschreibe die tatsächlich geänderten Dateien und separat angelegten Labels. Erzeuge keine unnötigen Commits oder MRs, wenn die Einrichtung bereits unverändert aktiv ist.
 3. Merge ausschließlich den geprüften Einrichtungs-MR, wenn sein gesamter Diff zum Auftrag gehört und Projektregeln, Pflichtprüfungen und erforderliche Freigaben dies zulassen. Keine Reviews, Branchschutz- oder CI-Regeln umgehen. Bei Konflikten oder blockiertem Merge alle möglichen Vorarbeiten abschließen und den konkreten Rest melden.
-4. Lies anschließend den Default-Branch und die Labels erneut. Erst vorhandene Dateien auf dem Default-Branch und die vier bestätigten Labelnamen bedeuten „technisch initialisiert“. Ein offener MR allein bedeutet „vorbereitet, Aktivierung ausstehend“. Die tatsächliche RE-Zugriffsgrenze und noch unbekannte Zuständigkeiten separat ausweisen.
+4. Lies anschließend den Default-Branch und die Labels erneut. Erst vorhandene Dateien auf dem Default-Branch und die sechs bestätigten Phasenlabelnamen bedeuten „technisch initialisiert“. Ein offener MR allein bedeutet „vorbereitet, Aktivierung ausstehend“. Die tatsächliche RE-Zugriffsgrenze und noch unbekannte Zuständigkeiten separat ausweisen.
 
 Melde knapp Projekt, gebundene Factory-Version, aktive Vorlage, angelegte beziehungsweise vorhandene Labels, MR und verbleibende echte Hindernisse. Keine vollständige Mitgliedsliste oder Geheimnisse ausgeben. Die erste Featureanalyse wird gesondert beauftragt. Ein Kommentar oder Labelwechsel startet dadurch weiterhin keinen Analysten automatisch.

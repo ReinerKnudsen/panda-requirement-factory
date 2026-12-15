@@ -16,6 +16,8 @@ from urllib.parse import urlencode
 
 import factory_activity as activity
 
+PHASES={'RE-Eingang','RE-Analyse','RE-Umfang-zur-Sichtung','RE-Umfang-bestaetigt','RE-Design','RE-QS'}
+
 
 def load_helper(path):
     spec=importlib.util.spec_from_file_location('factory_bot_access',path)
@@ -50,7 +52,7 @@ def candidates(bot, enabled_at):
         iid=issue.get('iid')
         if type(iid) is not int or issue.get('project_id')!=bot.project['id']:
             raise ValueError('Issue gehört nicht zum gebundenen Projekt.')
-        phases=set(issue.get('labels',[])) & {'RE-Eingang','RE-Analyse','RE-Umfang-zur-Sichtung','RE-Umfang-bestaetigt'}
+        phases=set(issue.get('labels',[])) & PHASES
         if phases!={'RE-Eingang'}:continue
         events=list(pages(bot,bot.issue_path(iid)+'/resource_label_events'))
         relevant=[e for e in events if (e.get('label') or {}).get('name')=='RE-Eingang']
@@ -118,7 +120,7 @@ def launch(path,bot,iid,event,root,helper,worktrees,credential_root=None):
         folder.parent.mkdir(parents=True,exist_ok=True)
         subprocess.run(['git','-C',str(root),'worktree','add','-b',f'codex/re-feature-{iid}-{event}',str(folder),base],check=True,capture_output=True)
         current=bot.show(iid)
-        if current.get('state')!='opened' or set(current.get('labels',[])) & {'RE-Eingang','RE-Analyse','RE-Umfang-zur-Sichtung','RE-Umfang-bestaetigt'}!={'RE-Eingang'}:
+        if current.get('state')!='opened' or set(current.get('labels',[])) & PHASES!={'RE-Eingang'}:
             raise ValueError('Eingangsauftrag wurde inzwischen geändert.')
         with activity.database(path) as con:
             con.execute('UPDATE runs SET workspace=?,input_ref=? WHERE id=?',
@@ -136,6 +138,7 @@ Deine Lauf-ID ist {run_id}; der Lauf wird vom Starter überwacht. Bei Rückfrage
             if os.name=='posix':os.chmod(log,0o600)
             process=start_process(['codex','exec','--approve-for-me','--cd',str(folder),'--json','-'],
                                      stdin=subprocess.PIPE,stdout=output,stderr=subprocess.STDOUT,env=env)
+            bot.phase(iid,'RE-Analyse',current.get('updated_at'))
             activity.change(path,run_id,'running');job_state(path,iid,'running',run_id)
             thread=threading.Thread(target=pulse,daemon=True);thread.start()
             process.communicate(prompt.encode())
@@ -177,6 +180,8 @@ def main(argv=None):
         credential_root=args.credential_root.resolve() if args.credential_root else root
         # Delegated helper checks credentials and exact project identity; never prints token.
         bot=helper.Analyst(args.project_url,helper.local_token(credential_root))
+        if not callable(getattr(bot,'phase',None)):
+            raise ValueError('Aktueller Bothelfer mit versionsgeprüftem Phasenwechsel erforderlich.')
         for checkout in {root,credential_root}:
             actual=subprocess.check_output(['git','-C',str(checkout),'remote','get-url','origin'],text=True).strip()
             if actual.removesuffix('.git')!=args.project_url.rstrip('/').removesuffix('.git'):

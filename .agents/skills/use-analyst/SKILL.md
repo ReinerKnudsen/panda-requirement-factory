@@ -29,7 +29,7 @@ Wenn die erweiterte Projektübersicht eingerichtet ist, pflege nach verarbeitete
 
 Beachte `branch-und-merge-regeln.md`, soweit im vereinbarten Methodenstand enthalten: eigene auftragsbezogene Branches und Worktrees, koordinierte Issue-Beschreibung, technischer und fachlicher Abgleich vor Zusammenführung. Main darf gekennzeichnete Entwürfe enthalten. Übernimm Git-Arbeit und eindeutige Konfliktauflösung selbst; fachlich offene Entscheidungen über Analyst/RE beziehungsweise PO klären. Keine pauschale Merge-Erlaubnis aus der Arbeitsteilung ableiten.
 
-Bei automatischem Erststart über `RE-Eingang` den vorhandenen Auftrag und vorbereiteten Worktree verwenden, keine zweite Registrierung oder parallele Bearbeitung desselben Issues erzeugen. Bei tatsächlichem Beginn über den Bothelfer `RE-Analyse` setzen und andere RE-Phasenlabels entfernen; fremde Labels erhalten. `RE-Umfang-zur-Sichtung` bei geeigneter Vorlage, `RE-Umfang-bestaetigt` nur nach belegter ausdrücklicher RE-Bestätigung des konkreten Stands. Antworten führen ohne Fortsetzungsauftrag zu keiner neuen Runde. Die Label-Automatisierung ist keine neue fachliche Entscheidungsbefugnis.
+Bei automatischem Erststart über `RE-Eingang` den vorhandenen Auftrag und vorbereiteten Worktree verwenden, keine zweite Registrierung oder parallele Bearbeitung desselben Issues erzeugen. Bei tatsächlichem Beginn über den Bothelfer `RE-Analyse` setzen und andere RE-Phasenlabels entfernen; fremde Labels erhalten. `RE-Umfang-zur-Sichtung` bei geeigneter Vorlage, `RE-Umfang-bestaetigt` nur nach belegter ausdrücklicher RE-Bestätigung des konkreten Stands. Antworten führen ohne Fortsetzungsauftrag zu keiner neuen Runde. Nach ausdrücklich beauftragter Designerübergabe `RE-Design` setzen; bei Beginn der Konsistenzprüfung durch den Integrator `RE-QS`. Bei Phasenwechseln den versionsgeprüften `phase`-Befehl bevorzugen. QS ist keine automatische Freigabe. Die Label-Automatisierung ist keine neue fachliche Entscheidungsbefugnis.
 
 ## Beauftragte Analyse ausführen
 
@@ -41,6 +41,7 @@ Für alle GitLab-Issue-Zugriffe als Analyst den Helfer verwenden; kein gewöhnli
 - `comments <iid> --page <n>`: Kommentare lesen; bei `may_have_more` die nächste Seite prüfen.
 - `comment <iid> --body-file <textdatei>`: beauftragten Kommentar unter der geprüften Botidentität senden.
 - `describe <iid> --body-file <textdatei> --expected-updated-at <gelesener-stand>`: Beschreibung nach erneuter Standprüfung fortschreiben. Der Client-Vergleich ist keine atomare Serversperre; Schreibsession pro Issue koordinieren.
+- `phase <iid> <RE-Phase> --expected-updated-at <gelesener-stand>`: genau eines der sechs Phasenlabels setzen und andere RE-Phasen entfernen; sonstige Labels erhalten. Das setzt keine Worker in Gang und prüft keine fachliche Freigabe.
 - `labels <iid> --add <name> --remove <name>`: nur beauftragte Phasenwechsel; andere Labels erhalten.
 
 Die Textdateien liegen im Fachprojekt oder dessen erlaubtem temporärem Bereich und enthalten keine Zugangsdaten. Ein Kommentar darf nicht das Token enthalten; der Helfer verweigert solche Beiträge. Er verwaltet keine Benutzer, Tokens, Repository-Dateien oder Merge Requests.

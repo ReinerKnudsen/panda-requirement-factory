@@ -18,13 +18,16 @@ class Bot:
     project={'id':7,'web_url':'https://gitlab.example.test/g/p','default_branch':'main'}
     user={'id':10}
     def __init__(self):
-        self.issue={'iid':1,'project_id':7,'state':'opened','labels':['RE-Eingang']}
+        self.issue={'iid':1,'project_id':7,'state':'opened','labels':['RE-Eingang'],'updated_at':'version-1'}
         self.events=[{'id':2,'label':{'name':'RE-Eingang'},'action':'add','user':{'id':20},'created_at':'2026-12-15T12:00:00Z'}]
     def call(self,method,endpoint):
         assert method=='GET'
         return self.events if 'resource_label_events' in endpoint else [self.issue]
     def show(self,iid):return self.issue
     def issue_path(self,iid):return self.prefix+f'issues/{iid}'
+    def phase(self,iid,name,expected):
+        assert expected==self.issue['updated_at']
+        self.issue['labels']=[name]
 
 
 class DispatchTests(unittest.TestCase):
@@ -52,6 +55,11 @@ class DispatchTests(unittest.TestCase):
     def test_conflicting_phases_are_not_guessed(self):
         self.bot.issue['labels'].append('RE-Analyse')
         self.assertEqual(list(d.candidates(self.bot,self.start)),[])
+
+    def test_design_and_qs_block_accidental_analysis_start(self):
+        for phase in ('RE-Design','RE-QS'):
+            self.bot.issue['labels']=['RE-Eingang',phase]
+            self.assertEqual(list(d.candidates(self.bot,self.start)),[])
 
     def test_foreign_project_rejected(self):
         self.bot.issue['project_id']=8
@@ -106,6 +114,7 @@ class DispatchTests(unittest.TestCase):
             d.launch(self.path,self.bot,1,2,root,Path('/helper.py'),Path(self.temp.name)/'trees')
         row=d.activity.snapshot(self.path)['runs'][0]
         self.assertEqual(row['status'],'waiting')
+        self.assertEqual(self.bot.issue['labels'],['RE-Analyse'])
         self.assertNotEqual(row['workspace'],str(root))
         self.assertIn('codex/re-feature-1-2',git(Path(row['workspace']),'branch','--show-current').decode())
         self.assertIn('--approve-for-me',seen['command'])
