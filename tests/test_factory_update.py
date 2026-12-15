@@ -172,6 +172,54 @@ class UpdateTests(unittest.TestCase):
         repeated=json.loads(subprocess.check_output([*args,'--apply'],text=True))
         self.assertEqual(repeated['changes'],[])
 
+    def ui_version(self):
+        for name in initializer.UI_FILES:
+            target = self.factory/'templates/ui-design'/name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((ROOT/'templates/ui-design'/name).read_bytes())
+        return self.version(BASE)
+
+    def test_update_adds_ui_workspace_and_keeps_project_material(self):
+        text = self.config.read_text()
+        self.config.write_text(''.join(line for line in text.splitlines(keepends=True)
+                                       if 'UI-Design-Arbeitsverzeichnis' not in line))
+        original = self.project/'ui-design/README.md'
+        original.parent.mkdir()
+        original.write_text('Eigene UI-Ablage\n')
+        asset = original.with_name('idee.txt')
+        asset.write_text('Vorhandene Idee\n')
+        target = self.ui_version()
+        initializer.apply(self.plan(target))
+        self.assertEqual(initializer.table_value(self.config.read_text(), 'UI-Design-Arbeitsverzeichnis'), 'ui-design/')
+        self.assertEqual(original.read_text(), 'Eigene UI-Ablage\n')
+        self.assertEqual(asset.read_text(), 'Vorhandene Idee\n')
+        self.assertTrue((self.project/'ui-design/vorlagen/README.md').is_file())
+        self.assertEqual(self.plan(target)['changes'], {})
+
+    def test_update_respects_custom_ui_path_and_rejects_escape(self):
+        self.config.write_text(self.config.read_text().replace('| UI-Design-Arbeitsverzeichnis | ui-design/ |',
+                                                               '| UI-Design-Arbeitsverzeichnis | entwurf/ui/ |'))
+        target = self.ui_version()
+        initializer.apply(self.plan(target))
+        self.assertTrue((self.project/'entwurf/ui/vorlagen/README.md').is_file())
+        self.assertFalse((self.project/'ui-design').exists())
+        self.config.write_text(self.config.read_text().replace('| UI-Design-Arbeitsverzeichnis | entwurf/ui/ |',
+                                                               '| UI-Design-Arbeitsverzeichnis | ../fremd/ |'))
+        with self.assertRaises(ValueError):
+            self.plan(target)
+
+    def test_update_checks_concurrent_ui_creation_before_binding_change(self):
+        target = self.ui_version()
+        result = self.plan(target)
+        before = self.config.read_bytes()
+        path = self.project/'ui-design/vorlagen/README.md'
+        path.parent.mkdir(parents=True)
+        path.write_text('Neue lokale Anleitung\n')
+        with self.assertRaises(ValueError):
+            initializer.apply(result)
+        self.assertEqual(self.config.read_bytes(), before)
+        self.assertEqual(path.read_text(), 'Neue lokale Anleitung\n')
+
 
 if __name__ == '__main__':
     unittest.main()

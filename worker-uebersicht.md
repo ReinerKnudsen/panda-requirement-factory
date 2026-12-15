@@ -102,7 +102,7 @@ Die Session registriert nur einen tatsächlich beauftragten Auftrag. Sie erfinde
 
 ```sh
 python3 scripts/factory_activity.py --project-root /pfad/zum/worktree create \
-  --role Designer --title "Beauftragtes Feature ausarbeiten" \
+  --role "Requirements Designer" --title "Beauftragtes Feature ausarbeiten" \
   --input-ref "Gesicherter Featurestand und Methodencommit" \
   --issue "https://gitlab.example.test/gruppe/projekt/-/issues/1" \
   --session "Referenz zur beauftragten Session"
@@ -131,13 +131,13 @@ python3 scripts/factory_activity.py --project-root /pfad/zum/worktree track LAUF
   --result "entwuerfe/ergebnis.md" -- PROGRAMM ARGUMENTE
 ```
 
-`PROGRAMM ARGUMENTE` ist der tatsächliche, bereits festgelegte Workeraufruf. Der Starter erfindet keine Designer-CLI und legt keine Berechtigungen fest. Die Ausführung erfolgt im mit `--project-root` benannten Worktree mit der geerbten Prozessumgebung. Der Aufruf wird als Argumentliste ohne zusätzliche Shell ausgeführt. Geheimnisse gehören weder in Auftragstexte noch in Aufrufargumente.
+`PROGRAMM ARGUMENTE` ist der tatsächliche, bereits festgelegte Workeraufruf. Der Starter erfindet keine CLI für Requirements Design und legt keine Berechtigungen fest. Die Ausführung erfolgt im mit `--project-root` benannten Worktree mit der geerbten Prozessumgebung. Der Aufruf wird als Argumentliste ohne zusätzliche Shell ausgeführt. Geheimnisse gehören weder in Auftragstexte noch in Aufrufargumente.
 
 Exitcode 0 führt zu `completed`, andere Exitcodes zu `failed`; Strg+C beendet den unmittelbaren Kindprozess und meldet `cancelled`. Das ist ein Prozessnachweis, keine Prüfung der Qualität oder Existenz des angegebenen Ergebnisses. Die beauftragende Session bleibt für die Ergebnisprüfung verantwortlich. Eine externe Rückfrage kann den Lauf auf `waiting` setzen, ohne dass Aktivmeldungen ihn wieder auf `running` setzen. Der Starter setzt bei einem tatsächlichen Prozessende einen Abschluss, sofern nicht bereits ein Endstatus vermerkt wurde. Prozessbäume oder entfernte Worker werden hiermit nicht verwaltet.
 
 ## Zusammenarbeit der Sessions
 
-- Der Analyst bleibt im Dialog, während ein Designer einen referenzierbaren Eingabestand ausarbeitet. Jeder Auftrag wird vor seiner Ausführung registriert.
+- Der Analyst bleibt im Dialog, während ein Requirements Designer einen referenzierbaren Eingabestand ausarbeitet. Jeder Auftrag wird vor seiner Ausführung registriert.
 - Die ausführende Session meldet Beginn, relevante Rückfragen, ausdrückliche Fortsetzung und Abschluss. Bei fehlender Schreibmöglichkeit benennt sie die fehlende Sichtbarkeit; sie behauptet keine erfolgreiche Registrierung.
 - Beim Warten steht am Lauf, welche Rückmeldung wo benötigt wird. Eine eingegangene Antwort startet keinen Worker; die bisherige ausdrückliche Fortsetzungsregel gilt weiter.
 - Neue Erkenntnisse zum laufenden Designauftrag werden mit ihren Auswirkungen abgeglichen. Die Übersicht führt keine Fachmodelle zusammen und verhindert keine Dateikonflikte. Getrennte Worktrees und klare Schreibzuständigkeiten bleiben nötig.
@@ -154,3 +154,7 @@ Das SQLite-Journal liegt unter `factory-activity/activity.sqlite3` im gemeinsame
 Der HTTP-Server bindet ausschließlich an `127.0.0.1`, lädt keine externen Schriften oder Skripte und bietet nur lesende Endpunkte. Statusänderungen erfolgen lokal über den Helfer. Host- und Herkunftsprüfungen begrenzen Browserzugriffe von fremden Webseiten; dies ist keine Benutzeranmeldung oder Trennung verschiedener lokaler Benutzer. Nur kurze Auftragsangaben und Referenzen speichern, keine Tokens, vollständigen Prompts oder fachlichen Gesprächsprotokolle.
 
 Nicht eingerichtet sind automatische Erkennung beliebiger Desktop-Sessions, nachträgliche Rekonstruktion fremder Läufe, ein zentraler Worker-Dispatcher, automatische GitLab-Kommentartrigger oder eine rechnerübergreifende Timeline. Die Oberfläche bleibt auch ohne registrierte Läufe nutzbar und zeigt dann ausdrücklich einen leeren Stand.
+
+## Rollen für Requirements Design und UI-Design
+
+Neue PBI-/AK-Ausarbeitungen als `Requirements Designer`, UI-Aufträge als `UI-Designer` registrieren. Die Anzeige übernimmt diese frei benennbaren Rollen bereits; historische Ereignisse und Laufbezeichnungen bleiben erhalten. Jeder Lauf referenziert den eigenen ausdrücklich beauftragten Konzeptstand und tatsächlichen Ergebnisort. Für UI-Arbeit gilt [ui-designer.md](ui-designer.md); eine Laufregistrierung oder Rückmeldung ersetzt keine Beauftragung. Parallele UI-Arbeit überschreibt nicht eigenständig die führende Issuephase.

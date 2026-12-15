@@ -19,6 +19,7 @@ nicht eine Kopie der Factory-Rollen. Bestehende führende Fundstellen verwenden.
 | Analystenaufruf | Skill use-analyst aus der lokalen Skillbereitstellung; persönliche glab-Anmeldung bleibt getrennt |
 | Aktueller Startmodus | Ausdrücklicher manueller Start; weitere Antworten nach beauftragter Wiederaufnahme |
 | Gesamtschau | ein |
+| UI-Design-Arbeitsverzeichnis | ui-design/ |
 
 ## Führende Fachgrundlagen
 
@@ -37,7 +38,7 @@ Vorhandene produktfachliche Festlegungen behalten ihre führende Fundstelle, bis
 
 Der Analyst entwickelt mit den REs zunächst den fachlichen Umfang genau eines benannten Feature-Issues. Er liest die relevanten zugänglichen Projektgrundlagen, verknüpft Aussagen, prüft Lücken und Widersprüche und bietet konkrete Alternativen auf der passenden Abstraktionsebene an. Er pflegt Beschreibung, beantwortete Fragen und die vereinbarte Gesamtschau. Annahmen erhalten die bestehenden beziehungsweise nächsten freien AN-IDs.
 
-Der konkrete Startauftrag benennt Issue und erlaubte Änderungen. Er enthält keine pauschale Beauftragung für sämtliche Issues, Designer, Integrator, Junior, Implementierung oder Veröffentlichung. Laufende Änderungen an gemeinsamen Modellen werden im autorisierten Umfang koordiniert; Konflikte werden vor dem Überschreiben abgeglichen. Der spätere Designerstart benötigt eine ausdrückliche RE-Beauftragung.
+Der konkrete Startauftrag benennt Issue und erlaubte Änderungen. Er enthält keine pauschale Beauftragung für sämtliche Issues, Requirements Designer, Integrator, Junior, Implementierung oder Veröffentlichung. Laufende Änderungen an gemeinsamen Modellen werden im autorisierten Umfang koordiniert; Konflikte werden vor dem Überschreiben abgeglichen. Der spätere Requirements-Design-Start benötigt eine ausdrückliche RE-Beauftragung.
 
 ## Zugriff und Betrieb
 
@@ -50,3 +51,7 @@ Vor dem ersten Lauf sind für die tatsächlichen RE- und Analystenzugänge zu pr
 - Issue-Abonnement und eine erfolgreich zugestellte Benachrichtigung.
 
 Ein Labelwechsel oder neuer Kommentar startet in diesem manuellen Modus keinen Worker. Die Session muss zum Lesen und Bearbeiten neuer Antworten ausdrücklich wiederaufgenommen werden. Ein kontinuierlicher Empfang wird nicht unterstellt.
+
+## Getrennte Entwurfsaufträge
+
+Die bisherige Rolle Designer heißt Requirements Designer: Sie beschreibt PBIs und AK. Der UI-Designer entwickelt ein zusammenhängendes Bedienkonzept und erhält einen eigenen ausdrücklichen Auftrag je Konzept und referenzierbarem Stand. Keine Beauftragung aus Vorlagen, Labels, Konzeptzustimmung oder dem Auftrag der anderen Rolle ableiten. Vorlagen liest er selbst aus dem genannten UI-Arbeitsverzeichnis; Originale und vorhandene Projektkonventionen erhalten. Ergebnisse getrennt pro Konzept führen. PBI-/AK-Unklarheiten gehen an den Requirements Designer, fachliche Entscheidungen an Analyst/RE; der Integrator prüft Konzept, Anforderungen und UI zusammen. Einzelheiten aus `ui-designer.md` der gebundenen Factory-Version lesen. Keine automatische Produktimplementierung oder Workerstarts. Der Analyst kann parallel weitere Konzepte klären.
