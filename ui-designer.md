@@ -8,7 +8,19 @@ Der RE beauftragt UI-Design ausdrücklich für genau ein Konzept in einem refere
 
 Der Requirements-Design-Auftrag umfasst kein UI-Design und umgekehrt. Konzeptzustimmung, ein allgemeines „weiter“, Labels, neu abgelegte Materialien oder eine frühere Beauftragung erteilen keine Dauerfreigabe. Bereits konkret beauftragte Arbeit wird ohne wiederholte Freigabefrage fortgesetzt. Weitere Konzepte und zusätzliche Ergebnisumfänge benötigen ihre eigene Beauftragung. Der Analyst bleibt parallel für weitere Konzeptarbeit verfügbar.
 
-Ein UI-Entwurf kann früh auf einem abgeglichenen Fachkonzept aufsetzen. Fehlende PBIs oder AK werden als fehlende Grundlage ausgewiesen, statt vom UI-Designer nebenbei erstellt zu werden. Die Definition der Rolle, ihre Ablage und ein formulierter Vorschlag starten noch keinen Agenten.
+Ein UI-Entwurf kann früh auf einem abgeglichenen Fachkonzept aufsetzen. Fehlende PBIs oder AK werden als fehlende Grundlage ausgewiesen, statt vom UI-Designer nebenbei erstellt zu werden. Die Definition der Rolle, ihre Ablage und ein formulierter Vorschlag starten noch keinen Agenten. Die verbindliche unmittelbare Bearbeitung abgegebener Komponentenannotationen ist dagegen Teil des ausdrücklich erteilten UI-Auftrags.
+
+### Verbindliche Annotationen in interaktiven UI-Vorschauen
+
+Jede interaktive UI-Vorschau ermöglicht Annotationen direkt an den dargestellten Komponenten. Eine Annotation hält den Komponentenbezug, die betrachtete Entwurfsfassung und die Rückmeldung nachvollziehbar fest. Der RE muss seinen Hinweis nicht zusätzlich in einem anderen Kanal wiederholen.
+
+**Mit Abgabe einer Annotation wird ihre sofortige Bearbeitung durch den UI-Designer innerhalb des beauftragten Konzepts ausgelöst.** Eine weitere Start- oder Fortsetzungsbestätigung ist dafür nicht erforderlich. Der UI-Auftrag umfasst diesen Rückmeldeweg für genau seinen Konzeptstand; daraus entsteht keine Dauerfreigabe für weitere Konzepte. Annotationen werden nicht lediglich bis zu einem späteren manuellen Sammelauftrag aufbewahrt. Läuft bereits eine Bearbeitung am selben Entwurf, wird die neue Annotation unmittelbar angenommen und sichtbar vorgemerkt; die Änderungen werden geordnet nacheinander bearbeitet, damit sie sich nicht überschreiben.
+
+Sofortige Bearbeitung bedeutet kritische Prüfung und eine passende Reaktion, keinen ungeprüften Umbau: Änderungswünsche im erlaubten UI-Umfang werden umgesetzt, Fragen beantwortet und erkennbare Widersprüche mit Gründen und einem Vorschlag zurückgemeldet. Vor der Änderung prüft der UI-Designer, ob der Komponenten- und Versionsbezug noch passt. Bei unklarer Absicht oder überholtem Bezug stellt er eine gezielte Rückfrage. Relevante Annahmen erhalten die bestehenden beziehungsweise nächsten freien AN-IDs.
+
+Neue Fachregeln, Konzeptwechsel oder Umfangserweiterungen gehen an Analyst/RE; notwendige PBI-/AK-Änderungen an den dafür beauftragten Requirements Designer. Der UI-Designer nimmt sie nicht stillschweigend selbst vor. Unabhängige UI-Korrekturen können im bestehenden Auftrag weiterlaufen. Die Annotation beauftragt weder eine andere Rolle noch Produktimplementierung.
+
+An der Rückmeldung werden Eingang, laufende beziehungsweise vorgemerkte Bearbeitung, nötige Rückfrage und Ergebnis nachvollziehbar sichtbar. Das Ergebnis verweist auf den aktualisierten Entwurf oder begründet, weshalb eine Änderung Klärung benötigt. Technischer Abschluss ersetzt keine fachliche Bestätigung oder Integratorprüfung. Bereitstellung und tatsächliche Auslösung dieses Rückmeldewegs werden bei jeder interaktiven Vorschau geprüft; eine bloß kommentierbare Datei oder ein simuliert getesteter Startweg belegt keine funktionierende unmittelbare Bearbeitung.
 
 ## Eingaben und eigener Arbeitsbereich
 
@@ -54,7 +66,7 @@ Im Ergebnisindex genügen Eingabestand/Auftragsbeleg, verlinkte Entwürfe, deren
 | PBI/AK widersprechen Konzept oder bereits bestätigter UI-Festlegung | Integrator gibt eindeutig lösbare Beschreibungskorrekturen an den Requirements Designer; offene Fachentscheidungen an Analyst/RE. |
 | Gemischter Befund | Unabhängig bearbeitbare Anteile trennen; weder ganze Arbeit unnötig stoppen noch eine Fachentscheidung als bloße Textkorrektur behandeln. |
 
-Jede Rückmeldung nennt den betroffenen Stand, den konkreten Bruch und seine Folge; wenn möglich mit Lösungsvorschlag. Sie erzeugt keinen automatischen Folgeauftrag. Innerhalb eines bestehenden unveränderten Auftrags sind eindeutige Korrekturen direkt möglich. Fehlt der passende Auftrag oder ändert sich eine tragende Grundlage, wird die nötige Beauftragung beziehungsweise Umfangsanpassung mit dem RE geklärt. Unabhängige Arbeiten dürfen weiterlaufen.
+Jede Rückmeldung nennt den betroffenen Stand, den konkreten Bruch und seine Folge; wenn möglich mit Lösungsvorschlag. Außerhalb des verbindlichen Annotationswegs erzeugt sie keinen automatischen Folgeauftrag. Komponentenannotation im bestehenden UI-Auftrag beauftragt unmittelbar dessen Bearbeitung, jedoch keine andere Rolle oder Umfangserweiterung. Innerhalb eines bestehenden unveränderten Auftrags sind eindeutige Korrekturen direkt möglich. Fehlt der passende Auftrag oder ändert sich eine tragende Grundlage, wird die nötige Beauftragung beziehungsweise Umfangsanpassung mit dem RE geklärt. Unabhängige Arbeiten dürfen weiterlaufen.
 
 Der Integrator prüft die gemeinsame Schlüssigkeit von Konzept, PBIs, AK und UI einschließlich vorhandener fachlicher Regeln, Modelle und Entscheidungen. Ein UI-Entwurf ist keine automatische neue Quelle verbindlicher Fachregeln. Der Junior-Review bleibt davon getrennt und erhält weiterhin ausschließlich sein begrenztes Feature-/PBI-/AK-Paket.
 
@@ -62,6 +74,6 @@ Der Integrator prüft die gemeinsame Schlüssigkeit von Konzept, PBIs, AK und UI
 
 Für UI-Arbeit gelten eigene auftragsbezogene Branches und Worktrees sowie benannte Schreibbereiche nach den [Branch- und Merge-Regeln](branch-und-merge-regeln.md). Der Ergebnisordner allein verhindert keine Dateikonflikte. Im Auftrag werden Konzeptreferenz, Ergebnisort und die tatsächliche Arbeitskopie festgehalten.
 
-Die [Workerübersicht](worker-uebersicht.md) führt den realen Lauf als `UI-Designer`, den PBI-/AK-Lauf als `Requirements Designer`. Bestehende historische Laufdaten werden nicht rückwirkend umbenannt. Die führende Session koordiniert Issuephasen; ein paralleler UI-Auftrag überschreibt keine Phase eigenständig. Der bestehende Phasenkatalog erhält durch die neue Rolle kein zusätzliches Label und keine automatische Startbefugnis.
+Die [Workerübersicht](worker-uebersicht.md) führt den realen Lauf als `UI-Designer`, den PBI-/AK-Lauf als `Requirements Designer`. Bestehende historische Laufdaten werden nicht rückwirkend umbenannt. Die führende Session koordiniert Issuephasen; ein paralleler UI-Auftrag überschreibt keine Phase eigenständig. Der bestehende Phasenkatalog erhält durch die neue Rolle kein zusätzliches Label und keine automatische Startbefugnis aus Labels.
 
 Visualisierungsprüfung: Der Rollengraph im [Playbook](playbook.md#requirements-design-und-ui-design) zeigt die getrennten Beauftragungen und Rückwege. Die konkrete UI-Arbeit liefert eigene zum Konzept passende Flüsse und Ansichten. Eine methodische Rollendefinition ist noch kein praktischer Wirksamkeitsnachweis.

@@ -26,7 +26,7 @@ Nach beantworteten Fragen zeigt der Assistent standardmäßig den **zusammenhän
 
 Der Assistent erkennt potenzielle **Decision Records (DR)** und fragt, ob die jeweilige Entscheidung mit Kontext, Gründen, betrachteten Alternativen und Folgen festgehalten werden soll. Neue Records entstehen nach Zustimmung oder konkretem Anlageauftrag. Ein **ADR** ist die Spezialisierung für Architekturentscheidungen. Fehlende Gründe werden erfragt; spätere Änderungen bleiben nachvollziehbar.
 
-**Getrennte Entwurfsrollen:** Der Requirements Designer beschreibt PBIs und AK; der UI-Designer gestaltet zusammenhängende Bedienabläufe. Beide brauchen je Konzeptstand einen eigenen ausdrücklichen Auftrag. Vorlagen für UI-Arbeit liegen im Fachrepository unter `ui-design/vorlagen/`, Ergebnisse getrennt je Konzept. Der Integrator prüft die gemeinsame Schlüssigkeit und gibt Befunde an die zuständige Rolle zurück.
+**Getrennte Entwurfsrollen:** Der Requirements Designer beschreibt PBIs und AK; der UI-Designer gestaltet zusammenhängende Bedienabläufe. Beide brauchen je Konzeptstand einen eigenen ausdrücklichen Auftrag. Vorlagen für UI-Arbeit liegen im Fachrepository unter `ui-design/vorlagen/`, Ergebnisse getrennt je Konzept. Der Integrator prüft die gemeinsame Schlüssigkeit und gibt Befunde an die zuständige Rolle zurück. Jede interaktive UI-Vorschau ermöglicht Komponentenannotationen; der UI-Designer bearbeitet sie sofort ohne weitere Startbestätigung innerhalb des beauftragten Konzepts und der geltenden Zuständigkeiten.
 
 Vertiefung: [Zusammenarbeit und Entwurfsdialog](playbook.md), [Arbeitsoptionen](arbeitsoptionen.md), [Decision Records](decisions/README.md).
 
