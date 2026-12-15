@@ -47,4 +47,6 @@ Die Gesamtschau wird aus dem aktuellen Stand der führenden Unterlagen abgeleite
 
 Auch bei ausgeschalteter Anzeige werden Antworten eingearbeitet und ihre Auswirkungen auf Konsistenz und Abdeckung geprüft. Relevante Widersprüche und Blocker werden weiterhin benannt. Die Option verlangt keine zusätzliche Bestätigung nach jeder Antwort; bestehende Entscheidungszuständigkeiten gelten weiter.
 
+Die [Pflicht zum begründeten Widerspruch](playbook.md#kritischer-gesprächspartner) bleibt unabhängig von Darstellung und Ausführlichkeit bestehen. Knappe Antworten dürfen weder Einwände verschweigen noch ungeprüfte Zustimmung ersetzen. Es wird keine neue Option eingeführt, die sachliche Kritik erst gesondert aktivieren müsste.
+
 Grundlage: [DEC-013](decisions/DEC-013-gesamtschau-nach-antworten.md).

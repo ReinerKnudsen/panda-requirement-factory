@@ -40,8 +40,8 @@ Ein eigenständiger gemeinsamer Factory-Dienst wäre eine mögliche spätere Lau
 
 | Rolle | Verantwortung | Rückgabe und Grenze |
 | --- | --- | --- |
-| Analyst | Mit REs Ziele und fachliche Zusammenhänge entwickeln, Lücken und Widersprüche erkennen, Lösungswege hinterfragen und Alternativen anbieten; Modelle und Entwurf fortschreiben. | Aktueller Featureentwurf mit sichtbaren Annahmen und offenen Fragen. Fachliche Konflikte und Prioritäten gehen an den benannten PO. |
-| Requirements Designer | Nach ausdrücklicher Beauftragung fachlich geschnittene PBIs, prüfbare AK, möglichst Testfälle und konkrete Abhängigkeiten entwickeln. | Änderungsentwurf mit Bezug zu geklärten Grundlagen. Neue Verpflichtungen bleiben Vorschläge; ungeklärte Fachlichkeit geht an den Analysten zurück. |
+| Analyst | Mit REs Ziele und Fachkonzepte entwickeln, Lücken und Widersprüche erkennen, Lösungswege hinterfragen und Alternativen anbieten; Modelle und Konzept fortschreiben. | Im Konzeptauftrag keine PBIs oder AK erstellen beziehungsweise überarbeiten. Nach Konzeptabgleich gezielt um einen abgegrenzten Designerauftrag bitten. Fachliche Konflikte und Prioritäten gehen an den benannten PO. |
+| Requirements Designer | Für den ausdrücklich beauftragten Konzeptstand fachlich geschnittene PBIs, prüfbare AK, möglichst Testfälle und konkrete Abhängigkeiten entwickeln. | Änderungsentwurf innerhalb dieses Auftrags. Keine Dauererlaubnis für weitere Konzepte oder spätere Erweiterungen. Neue Verpflichtungen bleiben Vorschläge; ungeklärte Fachlichkeit geht an den Analysten zurück. |
 | Integrator | Entwurf gegen vorhandene Anforderungen, Ziele, Fachmodelle, Regeln und Entscheidungen prüfen. | Formale und eindeutig aus bestätigten Regeln lösbare Befunde direkt an den Designer; fachliche Lücken oder Konflikte an den Analysten, gegebenenfalls mit RE. Keine automatische fachliche Freigabe. |
 
 Die führende Gesprächssession übernimmt im empfohlenen Zuschnitt Analystenrolle und Koordination. Ein zusätzlicher Koordinator ist für die Erprobung nicht nötig. Aktive kreative Mitarbeit, Ebenentreue und sichtbare Annahmen gelten für alle Rollen. Spezialisierung entbindet niemanden vom Mitdenken.
@@ -60,6 +60,36 @@ flowchart TD
 ```
 
 Visualisierungsprüfung: Die Übersicht trennt den aktuellen Umfangsdialog von der späteren Ausarbeitung und zeigt gezielte Rückwege.
+
+## Konzeptarbeit und einzelner Designerauftrag
+
+Bestätigte Präzisierung vom 15. Dezember 2026: Bei einem Fachkonzeptauftrag bleibt der Analyst im Analysemodus. Er entwickelt mit dem RE das fachliche Zielbild, Begriffe, Objekte, Regeln, Abläufe, Varianten, Systemgrenzen, Annahmen und offene Fragen. Konkrete fachliche Regeln und Beispiele dürfen präzise und prüfbar sein; sie werden im Konzept geführt. Der Analyst erstellt oder überarbeitet dabei keine PBIs, PBI-Zuschnitte oder Akzeptanzkriterien, auch nicht als vorläufigen Anhang oder unter anderer Bezeichnung. Er übernimmt die Designerarbeit nicht selbst. Vorhandene PBIs und AK darf er zum Kontext- und Widerspruchsabgleich lesen; nötige Änderungen merkt er als Konzeptfolgen vor.
+
+Hält der Analyst das Konzept auf der vereinbarten Ebene für schlüssig, legt er dem RE den zusammenhängenden Stand mit Umfang, Grenzen und relevanten offenen Restpunkten zum Abgleich vor. Der Abgleich und die Designerbeauftragung sind getrennte Entscheidungen. Eine Konzeptbestätigung, ein allgemeines „weiter“, ein Phasenlabel oder ein früherer Designerauftrag erteilt keine neue Designbeauftragung. Mehrere Entscheidungsfragen werden nicht so gebündelt, dass ein einzelnes „ja“ nachträglich als Zustimmung zu beidem ausgelegt wird.
+
+Nach dem Konzeptabgleich fragt der Analyst konkret, beispielsweise:
+
+> Darf ich den Designer beauftragen, genau das Fachkonzept im gerade abgeglichenen Stand <Referenz> innerhalb des benannten Umfangs in PBIs und Akzeptanzkriterien zu überführen?
+
+Der Assistent formuliert die Frage mit der tatsächlichen Konzeptreferenz und Grenze. Eine darauf bezogene eindeutige Zustimmung beauftragt diesen einen Auftrag. Liegt bereits ein ausdrücklicher konkreter Designerauftrag vor, wird dessen Freigabe nicht erneut erfragt. Eine bloße Rückgabe zur weiteren Analyse bleibt Analysearbeit.
+
+Der Auftragsnachweis hält knapp fest, welches Konzept in welchem reproduzierbaren Stand ausgearbeitet werden soll, welchen Ergebnisumfang der Designer liefern darf und wo der ausdrückliche Auftrag belegt ist. Vorhandene Issue-Kommentare, Abschnitte oder versionierte Konzeptdateien genügen; kein zusätzlicher Pflichtfragebogen, keine neue allgemeine ID-Kategorie und keine pauschale Umstellung der Ablage. Ein Feature kann mehrere Konzepte enthalten: Die Beauftragung eines Konzepts umfasst nicht automatisch das gesamte Feature oder dessen weitere Konzepte.
+
+Der Analyst kann währenddessen weitere Konzepte mit dem RE klären. Diese Arbeit bleibt Analyse; eine frühere Zustimmung öffnet keinen globalen Designmodus. Ein neuer Konzeptstand oder zusätzlicher Umfang wird nicht stillschweigend in den laufenden Designerauftrag übernommen. Relevante Änderungen am beauftragten Konzept werden gegen dessen Stand geprüft und mit dem RE im konkreten Auftrag geklärt; ein anderer Auftrag benötigt eine eigene Beauftragung. Rückfragen und Pausen innerhalb desselben unveränderten Auftrags sind keine neuen Konzepte und rechtfertigen keine routinemäßig wiederholte Freigabefrage.
+
+Skills konkretisieren den Auftrag; sie erweitern ihn nicht. Auch ein allgemein auf PBI-Erstellung ausgerichteter Skill darf im Konzeptauftrag die Rollengrenze nicht überschreiten. Vorhandene unbestellte Entwürfe werden durch diese Regel weder nachträglich bestätigt noch automatisch gelöscht. Ihre weitere Behandlung wird im jeweiligen Arbeitsbereich nachvollziehbar geklärt.
+
+```mermaid
+flowchart TD
+  A["Analyst und RE: Fachkonzept entwickeln"] --> B["Zusammenhängenden Konzeptstand abgleichen"]
+  B --> C["Analyst: Designerauftrag für genau diesen Stand erfragen"]
+  C -->|Noch kein Auftrag| A
+  C -->|RE beauftragt konkret| D["Designer: PBIs und AK innerhalb dieses Auftrags"]
+  D -.-> P["Analyst und RE: weiteres Konzept im Analysemodus"]
+  P --> B
+```
+
+Visualisierungsprüfung: Der Ablauf trennt Konzeptabgleich und Designauftrag. Die parallele Weiterarbeit am nächsten Konzept ist keine Wiederverwendung einer früheren Designererlaubnis.
 
 ## Führender Stand und Übergaben
 
