@@ -102,7 +102,12 @@ Fachlicher Featurestand und Ausführungszustand eines Designerauftrags sind zu u
 
 Im manuellen Betrieb können getrennte projektgebundene Sessions die Rollen übernehmen. Designerstart, Zugangsbereitstellung, Arbeitskopien und Ergebnisübergabe müssen dafür konkret eingerichtet werden. Ein dauerhaft laufender Designer oder automatische Verteilung auf Worker wird nicht behauptet. Die ausdrückliche Designer-Beauftragung und die bestehende menschliche Entscheidungszuständigkeit bleiben erhalten.
 
+## Gemeinsame Projektübersicht
+
+Die [bestehende Übersicht](worker-uebersicht.md#fachliche-projektübersicht) verbindet den aktuellen Fokus, laufende Ausarbeitungen, nächste menschliche Entscheidungen und neue Entdeckungen mit der Worker-Timeline. Die Pflege übernimmt der Assistent aus den führenden Projektunterlagen. Neue Entdeckungen werden kurz mit Quelle gesichert; ihre Einordnung erzeugt keinen automatischen Themenwechsel oder weiteren Workerauftrag. Teilweise geklärte Sachverhalte behalten ihren offenen Restbedarf. Der RE soll den Überblick lesen und Entscheidungen treffen können, ohne einen zusätzlichen Datenbestand selbst zu pflegen.
+
 ## Getrennter Erstlesetest
+
 
 Der [Junior Engineer](junior-review.md) ergänzt die kontextreiche Integratorprüfung. Er erhält ausschließlich ein Feature und dessen PBIs einschließlich AK, keine Modelle, weiteren Fachinformationen, Gesprächshistorie, früheren Befunde oder Memory. Jeder Lauf beginnt neu, ohne Werkzeugaufrufe und eigene Ablage. Seine einfache Erkenntnisliste wird gemeinsam gesichtet. Die frühe Umfangsbestätigung allein löst diesen Review nicht aus.
 

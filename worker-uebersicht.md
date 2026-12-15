@@ -1,6 +1,52 @@
-# Workerübersicht und Timeline
+# Projektübersicht, Worker und Timeline
 
 Stand: 14. Dezember 2026. Beauftragt ist eine gemeinsame Sicht darauf, welcher Worker woran arbeitet, auf Rückmeldung wartet oder fertig ist, während der RE mit dem Analysten weiterarbeitet. Eine erste lokale Umsetzung ist vorhanden: [Starter und Journal](scripts/factory_activity.py), [Browseransicht](scripts/factory_activity.html). Die Übersicht ist von Featurephasen und fachlichen Freigaben getrennt.
+
+## Fachliche Projektübersicht
+
+Der Nutzer beauftragt zusätzlich vier Bereiche in derselben Ansicht. Ihre Pflege übernimmt der Assistent, nicht der RE:
+
+| Bereich | Inhalt und Pflege |
+| --- | --- |
+| Aktueller Fokus | Ein gemeinsam vereinbartes Arbeitsziel mit aktueller Grenze und Quellenverweis. Ein Themenfund allein wechselt den Fokus nicht. |
+| Laufende Ausarbeitungen | Automatisch aus tatsächlich gestarteten oder wartenden Workeraufträgen; registrierte, noch nicht gestartete Aufträge werden gesondert kenntlich gemacht. Veraltete Aktivmeldung bleibt sichtbar. |
+| Meine nächsten Entscheidungen | Konkreter offener Entscheidungsbedarf, Anlass und Quelle; bei ausreichender Grundlage eine erkennbare Empfehlung. Teilklärungen werden erhalten und nicht pauschal als vollständige Antwort behandelt. |
+| Neue Entdeckungen | Kurze Idee mit ihrem Anlass und Rückverweis, etwa auf das auslösende PBI. Die Einordnung als Feature, Umfangslücke, gemeinsame Fähigkeit oder spätere Erweiterung bleibt bei Bedarf offen. |
+
+Die Projektübersicht ist eine vom Assistenten gepflegte Lesesicht. Führend bleiben Issue, referenzierbare Question beziehungsweise andere vereinbarte Projektunterlagen. Eine erstmals im Dialog entdeckte Idee erhält dort eine Fundstelle, auf die die Zusammenfassung verweist. Keine zweite unabhängig gültige Featurebeschreibung und kein vom RE auszufüllendes Formular einführen. Eine Entdeckung startet keinen Worker und ist keine Umfangsbestätigung. Der Assistent hält das aktuelle Thema weiter zusammen und begründet einen nötigen Themenwechsel.
+
+Der Analyst gleicht diese Lesesicht nach einer verarbeiteten Antwortrunde, vor einer Rückfragepause und bei Übergabe ab. Neue Erkenntnisse werden kurz gesichert; beantwortete Punkte werden erst nach Übernahme in die führenden Unterlagen mit Ergebnisverweis abgeschlossen. Bewusst spätere Inhalte erhalten einen Weiterführungsverweis. Der Integrator kann Korrekturbedarf melden; eine Session koordiniert Änderungen an demselben Eintrag. Der Junior pflegt auch diese Übersicht nicht.
+
+Bei mehr als drei offenen Entscheidungen beziehungsweise Entdeckungen bleiben weitere Einträge ausklappbar erhalten. Der Workerfilter beschränkt die fachliche Übersicht nicht. Ein leerer Bereich bedeutet lediglich, dass dort nichts hinterlegt wurde; daraus folgt kein Nachweis vollständiger Klärung. Die Anzeige nennt Quelle und Fortschreibungszeit. Aus dem Schließen oder Beenden eines Workerlaufs werden keine fachlichen Entscheidungen abgeleitet.
+
+### Pflege durch die Session
+
+Der Helfer speichert kurze Zusammenfassungen im vorhandenen gemeinsamen Journal. Er liest GitLab nicht selbstständig und interpretiert keine Antworten. Die fachliche Auswertung und Rückpflege übernimmt der beauftragte Assistent mit seinen bereits zulässigen Projektzugriffen. Für jeden Eintrag wird eine stabile Referenz verwendet; vorhandene Q-/AN-IDs bleiben erhalten. Neue Einträge benötigen `expected_version: 0`, Änderungen die zuletzt gelesene Version aus `list`. Versionskonflikte werden ohne Überschreiben zurückgewiesen.
+
+Beispiel für eine vom Assistenten angelegte temporäre JSON-Datei, nicht für ein Eingabeformular des RE:
+
+```json
+{
+  "id": "focus-current",
+  "kind": "focus",
+  "title": "Fachlichen Umfang klären",
+  "summary": "Ziel und Grenzen des beauftragten Features gemeinsam festlegen.",
+  "source": "https://gitlab.example.test/gruppe/projekt/-/issues/1#note_1",
+  "expected_version": 0
+}
+```
+
+`kind` ist `focus`, `decision` oder `discovery`. `recommendation` kann einen ausdrücklich als Vorschlag angezeigten Lösungsweg ergänzen. Es gibt höchstens einen offenen Fokus. Bei einem neuen Arbeitsziel den bisherigen Fokus begründet abschließen; beim Präzisieren desselben Ziels dessen Eintrag fortschreiben. Vollständige Gesprächsverläufe und Zugangsdaten gehören nicht in die Übersicht.
+
+```sh
+python3 scripts/factory_activity.py --project-root /pfad/zum/worktree overview-put --body-file /pfad/zur/zusammenfassung.json
+python3 scripts/factory_activity.py --project-root /pfad/zum/worktree list
+python3 scripts/factory_activity.py --project-root /pfad/zum/worktree overview-close focus-current --expected-version 1 --outcome "Ergebnis im Arbeits-Issue festgehalten; neuer Fokus dort vereinbart"
+```
+
+Jede Änderung bleibt im ergänzten Ereignisjournal nachvollziehbar. Abgeschlossene Einträge verschwinden aus den vier aktuellen Bereichen, bleiben aber in `list` und im Journal erhalten. Eine neue Bearbeitung erhält eine neue Referenz; abgeschlossene Einträge werden nicht stillschweigend neu geöffnet. Vorhandene Worker- und Timelineereignisse bleiben bei der automatischen Schemaergänzung unverändert. Ein bereits laufender Server benötigt für die neue Ansicht einen kontrollierten Neustart mit dem neuen, nachvollziehbaren Laufzeitstand. Die ursprüngliche lokale Ablage- und Rechnergrenze bleibt bestehen.
+
+Visualisierungsprüfung: Die vier direkt nebeneinander angeordneten Bereiche verbinden Arbeitsziel, parallele Ausarbeitung, menschliche Entscheidungen und Entdeckungen. Die darunter erhaltene Timeline zeigt die Ausführung. Ein weiteres Diagramm ist dafür nicht nötig.
 
 ## Was sichtbar wird
 

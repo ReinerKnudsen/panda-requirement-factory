@@ -25,3 +25,11 @@ Als möglicher zusätzlicher Prüfhinweis bleibt offen: **Ist beim Übernehmen e
 Berichtet ist eine dokumentarische Unterscheidung bestätigter und weiterhin vorgeschlagener Anteile. Daraus folgen kein Vollständigkeitsnachweis, keine Aussage über spätere Gültigkeit und keine Umsetzungsreife. Produktinhalte und konkrete Beispiele werden hier nicht übernommen.
 
 Visualisierungsprüfung: Die kurze Gegenüberstellung von Teilbestätigung und begrenzter Bestätigung genügt für den allgemeinen Hinweis. Eine zusätzliche Grafik würde keine weitere Beziehung erklären.
+
+## Ergänzung aus FB-029: Verantwortlichkeit, Ergebnisbedarf und Definitionstiefe
+
+FB-029 ist ein weiterer Anwendungsfall derselben Regel: Eine Antwort kann klären, wer verantwortlich ist und welches fachliche Ergebnis benötigt wird, während die Ausgestaltung dieses Ergebnisses offenbleibt. Weder ein allgemeiner Definitionsmechanismus noch eine vorgeschlagene Einschränkung wird dadurch mitbestätigt.
+
+Als Vorgehenshinweis die tatsächlich angesprochenen Aspekte getrennt auswerten. Bestätigte Anteile im belegten Geltungsbereich übernehmen; offene Ausgestaltung durch einen konkreten Vorschlag und gegebenenfalls eine Alternative auf derselben Abstraktionsebene weiterentwickeln. Werden dafür Annahmen in den Arbeitsentwurf eingebracht, gelten die bestehenden stabilen AN-IDs. Eine neue Annahme wird nicht allein durch eine bestätigte Zuständigkeit zum Fakt.
+
+Die Dreiteilung ist ein beispielhafter Prüfhinweis, kein zusätzliches Pflichtschema für jede Antwort. Die Rückmeldung belegt eine dokumentarische Unterscheidung; eine allgemeine Wirksamkeit oder Vollständigkeit ist nicht nachgewiesen. Keine neue verbindliche Methodenregel abgeleitet. Die vorhandene Gegenüberstellung genügt weiterhin als Darstellung.

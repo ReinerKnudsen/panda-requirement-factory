@@ -21,6 +21,10 @@ Ist die Workerübersicht im Fachprojekt eingerichtet, lies `worker-uebersicht.md
 
 Die Übersicht ist lokal über Worktrees geteilt, nicht automatisch mit anderen Rechnern. Die Einrichtung startet weder zusätzliche Designer noch einen Dispatcher. Die strengeren Junior-Regeln bleiben erhalten: Seine Laufmeldungen übernimmt ausschließlich die beauftragende Session.
 
+## Fachliche Projektübersicht pflegen
+
+Wenn die erweiterte Projektübersicht eingerichtet ist, pflege nach verarbeiteten Antwortrunden, vor Rückfragepausen und bei Übergaben deren Fokus, nächste Entscheidungen und neue Entdeckungen gemäß `worker-uebersicht.md`. Laufende Ausarbeitungen stammen aus den tatsächlichen Workerstatusmeldungen. Verwende `overview-put --body-file` mit kurzer Zusammenfassung, führender Quelle und zuletzt gelesener Version; erledigte Punkte erst nach Rückpflege mit Ergebnisverweis über `overview-close` abschließen. Die Pflege übernimmt der Assistent. Neue Ideen kurz sichern und erst passend einordnen; weder zusätzliche Featurepflichten noch Designeraufträge oder Fokuswechsel daraus ableiten. Teilklärungen und offene Restfragen bleiben unterscheidbar. Keine zweite führende Fachbeschreibung erzeugen. Bei nicht verfügbarer Funktion die Einschränkung benennen und die führenden Unterlagen weiter pflegen.
+
 ## Beauftragte Analyse ausführen
 
 Arbeite nur am benannten Feature und mit den relevanten zugänglichen Projektgrundlagen. Entwickle einen zusammenhängenden fachlichen Entwurf, erkenne Lücken, Widersprüche und gedankliche Verengungen und biete konkrete Alternativen auf der passenden Ebene an. Pflege bestätigte Aussagen und sichtbare AN-IDs. Kein umfangreiches Eingabeformular an den RE auslagern.
