@@ -131,10 +131,13 @@ flowchart TD
   S -->|Klärungsbedarf| A
   S --> B["RE: Umfang am konkreten Stand bestätigen"]
   B -->|Umfang ändert sich| A
-  B -.-> D["Später: Designer ausdrücklich beauftragen"]
+  B -.->|Designer ausdrücklich beauftragen| D["Designer: RE-Design"]
+  D -.->|Prüfung beauftragt und begonnen| Q["Integrator: RE-QS"]
+  Q -->|Koordinierte Rückgabe zur Korrektur| D
+  Q -->|Fachliche Klärung beauftragt| A
 ```
 
-Visualisierungsprüfung: Der Ablauf zeigt den aktuellen Gegenstand und die Grenze zur späteren PBI-Ausarbeitung. Er beschreibt keine PBI-Abhängigkeiten.
+Visualisierungsprüfung: Der Ablauf zeigt die Phasenübergänge und die ausdrücklich beauftragten Übergaben zur Ausarbeitung und Konsistenzprüfung. Rückgaben verändern die führende Bearbeitungsphase; sie sind keine PBI-Abhängigkeiten oder automatische Workerstarts.
 
 ## Zusammenarbeit und Benachrichtigung
 

@@ -54,7 +54,7 @@ flowchart TD
   A <--> M["Gemeinsame Fachmodelle und Regeln"]
   A --> U["RE bestätigt den konkreten Umfang"]
   U -.->|Später ausdrücklich beauftragen| D["Requirements Designer"]
-  D --> I["Integrator"]
+  D --> I["Integrator: RE-QS bei Prüfungsbeginn"]
   I -->|Formale / bereits eindeutig geregelte Korrekturen| D
   I -->|Fachliche Klärung| A
 ```
