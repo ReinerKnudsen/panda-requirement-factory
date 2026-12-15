@@ -61,6 +61,17 @@ class DispatchTests(unittest.TestCase):
             self.bot.issue['labels']=['RE-Eingang',phase]
             self.assertEqual(list(d.candidates(self.bot,self.start)),[])
 
+    def test_issue_and_work_item_routes_have_same_identity(self):
+        base=self.bot.project['web_url']
+        for route in ('issues','work_items'):
+            self.assertTrue(d.same_issue(base+f'/-/{route}/1',base,1))
+            self.assertTrue(d.same_issue(base+f'/-/{route}/1/?view=details#note_3',base,1))
+
+    def test_other_project_host_or_iid_not_the_same_issue(self):
+        base=self.bot.project['web_url']
+        for url in (base+'/-/issues/2',base+'other/-/issues/1','https://other.invalid/g/p/-/issues/1','http://[invalid'):
+            self.assertFalse(d.same_issue(url,base,1))
+
     def test_foreign_project_rejected(self):
         self.bot.issue['project_id']=8
         with self.assertRaises(ValueError):list(d.candidates(self.bot,self.start))

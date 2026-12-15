@@ -23,6 +23,8 @@ Liegt der bereits eingerichtete Botzugang in einem getrennten Checkout desselben
 
 Die Triggerprüfung nutzt die von GitLab gelieferten [Labelereignisse](https://docs.gitlab.com/api/resource_label_events/) mit Aktion, Verfasser und Zeitpunkt; ein `updated_at` allein ist kein neuer Auftrag. Die [Issues API](https://docs.gitlab.com/api/issues/) begrenzt die Auswahl auf offene Eingangs-Issues. Eine erneute Zustandsprüfung vor dem Prozessstart verringert Änderungen zwischen Erkennung und Ausführung; dies ist keine atomare GitLab-Sperre.
 
+Bei der Prüfung vorhandener Aufträge werden die GitLab-Routen `/-/issues/<iid>` und `/-/work_items/<iid>` innerhalb desselben Projekts als dieselbe Issueidentität behandelt. Ein Wechsel der URL-Darstellung darf keinen zusätzlichen Analystenstart ermöglichen.
+
 ## Ausführung und Grenzen
 
 Der Starter reserviert den Auftrag dauerhaft im gemeinsamen lokalen Git-Journal und erstellt einen eigenen `codex/re-feature-…`-Branch und Worktree vom frisch abgerufenen Main. Er startet einen neuen `codex exec --approve-for-me`-Prozess mit begrenztem Analystenauftrag und ohne Umgehung von Berechtigungsprüfungen. Die lokale Codex-Anmeldung und die erforderlichen Projektzugriffe müssen vorhanden sein. Er startet weder Junior noch Designer.

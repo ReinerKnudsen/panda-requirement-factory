@@ -75,7 +75,7 @@ Eine Antwort allein schließt die Question noch nicht: Zuerst Antwort und Geltun
 
 Wird ein irrtümlich getrenntes Frage-Issue in seinen richtigen Feature-/PBI-Kontext zurückgeführt, kann es mit Weiterführungsverweis geschlossen werden. Die Frage bleibt dort offen; das Schließen wegen Rückführung bedeutet keine fachliche Beantwortung.
 
-`RE-Frage` wäre ein Typ-Label für Frage-Issues und keine weitere Featurephase. Die normale Open-/Closed-Führung genügt zunächst; zusätzliche Statuskataloge sind nicht vorgeschlagen. Ein Frage-Issue erhält nicht automatisch einen neuen Feature-Analyseauftrag. Das Label ist noch nicht Teil der vier Initialisierungslabels; eine Aufnahme in Einrichtung und späteres Routing setzt die Übernahme dieses Vorschlags voraus.
+`RE-Frage` wäre ein Typ-Label für Frage-Issues und keine weitere Featurephase. Die normale Open-/Closed-Führung genügt zunächst; zusätzliche Statuskataloge sind nicht vorgeschlagen. Ein Frage-Issue erhält nicht automatisch einen neuen Feature-Analyseauftrag. Das Label ist nicht Teil des Phasenkatalogs; eine Aufnahme in Einrichtung und späteres Routing setzt die Übernahme dieses Vorschlags voraus.
 
 Die Tabelle stellt Ort und Beziehung der Klärungen ausreichend dar; eine zusätzliche Grafik bringt für diese einfache Zuordnung keinen weiteren Nutzen.
 

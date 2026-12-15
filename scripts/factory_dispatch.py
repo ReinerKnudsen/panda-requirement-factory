@@ -12,7 +12,7 @@ from pathlib import Path
 import subprocess
 import sys
 import threading
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 import factory_activity as activity
 
@@ -67,6 +67,17 @@ def reserve(path,iid,event):
     with activity.database(path) as con:
         return con.execute('INSERT OR IGNORE INTO dispatch_jobs VALUES (?,?,?, ?,?)',
                            (iid,event,'reserved','',activity.now())).rowcount==1
+
+
+def same_issue(reference,project_url,iid):
+    try:
+        value,project=urlsplit(reference),urlsplit(project_url)
+        prefix=project.path.rstrip('/')
+        return (value.scheme==project.scheme and value.netloc.lower()==project.netloc.lower()
+                and value.path.rstrip('/') in {
+                    f'{prefix}/-/issues/{iid}',f'{prefix}/-/work_items/{iid}'})
+    except (ValueError,TypeError):
+        return False
 
 
 def job_state(path,iid,state,run_id):
@@ -195,8 +206,7 @@ def main(argv=None):
                 try:
                     health(path)
                     for iid,event in list(candidates(bot,config['enabled_at'])):
-                        url=bot.project['web_url']+f'/-/issues/{iid}'
-                        if any(r['issue']==url and r['status'] in {'queued','running','waiting'}
+                        if any(same_issue(r['issue'],bot.project['web_url'],iid) and r['status'] in {'queued','running','waiting'}
                                for r in activity.snapshot(path)['runs']):
                             continue
                         if reserve(path,iid,event):launch(path,bot,iid,event,root,args.analyst_helper.resolve(),args.worktrees_root,credential_root)
