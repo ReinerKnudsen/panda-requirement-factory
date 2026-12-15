@@ -11,7 +11,7 @@ import subprocess
 import sys
 import tempfile
 
-from initialize_project import apply, checked_url, git, safe_target, table_value
+from initialize_project import apply, checked_url, git, safe_target, table_value, plan_ui_workspace
 
 TEMPLATE = '.gitlab/issue_templates/Feature.md'
 CANDIDATES = (TEMPLATE, '.gitlab/issue_templates/Feature-Factory.md')
@@ -99,12 +99,18 @@ def plan_update(project: Path, factory: Path, revision: str, url: str) -> dict:
     access = table_value(updated_config, access_key)
     if previous_commit != target_commit and access and previous_commit in access:
         updated_config = replace_row(updated_config, access_key, access.replace(previous_commit, target_commit))
+    ui_sources = git(factory, 'ls-tree', '-r', '--name-only', target_commit, '--', 'templates/ui-design/').strip()
+    if ui_sources and table_value(updated_config, 'UI-Design-Arbeitsverzeichnis') is None:
+        updated_config = replace_row(updated_config, 'UI-Design-Arbeitsverzeichnis', 'ui-design/', insert_after=COMMIT_KEY)
     changes = {}
     if current != merged:
         changes[active] = merged
     if config != updated_config:
         changes['factory.md'] = updated_config
+    ui_preserved = []
+    plan_ui_workspace(project, factory, target_commit, updated_config, changes, ui_preserved)
     watched = {'factory.md': config_path, **paths}
+    watched.update({name: safe_target(project, name) for name in (*ui_preserved, *changes)})
     return {'project': str(project), 'previous_factory_commit': previous_commit,
             'factory_commit': target_commit, 'template': active, 'changes': changes,
             'preserved': [name for name, path in watched.items() if path.exists() and name not in changes],

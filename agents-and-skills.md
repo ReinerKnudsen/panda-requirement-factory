@@ -15,6 +15,10 @@ Die Skills liegen unter `.agents/skills/`; die für Codex angepasste Agentendefi
 
 Beispielaufträge sind „Nutze $plan-work für diesen neuen Umfang“, „Überarbeite diese PBIs mit $groom-backlog“ und „Prüfe dieses PBI mit $check-readiness“. Für den Junior Engineer werden ausschließlich ein Feature als Kontext sowie dessen PBIs und AK als fachliche Inhalte übergeben. Zusätzliche Fachinformationen oder Parameter und Memory sind ausgeschlossen. Jeder Lauf beginnt neu. Mensch und beauftragende Session entscheiden gemeinsam über den Nutzen der Befunde; siehe [Einsatz und Auftragsvorlage](junior-review.md). Eine Definition oder ein Skill-Aufruf belegt noch keinen durchgeführten unabhängigen Review.
 
+## Entwurfsrollen der Factory
+
+Der bisherige Designer heißt **Requirements Designer** und beschreibt die Anforderungen in PBIs und AK. Der zusätzliche [UI-Designer](ui-designer.md) gestaltet vollständige Bedienabläufe, Ansichten und Zustände. Beide sind getrennte, je Konzept ausdrücklich beauftragte Rollen. Die Definitionen in `requirement-factory.md` und der UI-Auftragsvorlage sind der Arbeitsrahmen; daraus entstehen keine automatisch laufenden Agenten. Für den UI-Designer wird im Fachrepository `ui-design/` mit Vorlagen- und Entwurfsbereich eingerichtet. Er erhält die zum Auftrag gehörenden vorhandenen Entwürfe und Fachgrundlagen; die streng begrenzte Kontextregel des Junior Engineers bleibt ausschließlich dessen Review vorbehalten.
+
 ## Eigener Initialisierungsskill
 
 Zusätzlich zu den übernommenen Webinar-Vorlagen ist [initialize-factory](.agents/skills/initialize-factory/SKILL.md) für den Auftrag „Initialisiere die Factory“ ausgearbeitet. Er richtet im ausdrücklich bestimmten Fachprojekt die Vorlagen, kleine Projektanbindung und fehlenden RE-Labels ein und aktiviert sie über einen begrenzten Einrichtungs-MR, soweit die Projektregeln dies zulassen. Er startet keine fachliche Analyse oder weiteren Worker und verändert keine Mitglieder oder Schutzregeln. Das lokale Hilfsskript ist ohne Netzwerkzugriff mit temporären Git-Repositories geprüft; die tatsächliche GitLab-Einrichtung im Fachprojekt bleibt ein eigener Anwendungslauf.

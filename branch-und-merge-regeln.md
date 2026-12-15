@@ -10,14 +10,14 @@ Vor Beginn prüft der Assistent Git-Status, Remotes, aktuellen Main und vorhande
 
 ## Entwürfe in Main
 
-Ein Entwurf nennt seinen Status direkt am Inhalt, den betrachteten Umfang, offene Fragen und gegebenenfalls stabile AN-IDs. Bestätigte Anteile und offene Ausgestaltung bleiben unterscheidbar. Ein Merge bestätigt weder fachlichen Umfang noch Implementierungsreife und startet keinen Designer, Junior oder Implementierungsauftrag. Eine spätere Änderung prüft den dann aktuellen Main erneut.
+Ein Entwurf nennt seinen Status direkt am Inhalt, den betrachteten Umfang, offene Fragen und gegebenenfalls stabile AN-IDs. Bestätigte Anteile und offene Ausgestaltung bleiben unterscheidbar. Ein Merge bestätigt weder fachlichen Umfang noch Implementierungsreife und startet keinen Requirements Designer, Junior oder Implementierungsauftrag. Eine spätere Änderung prüft den dann aktuellen Main erneut.
 
 ## Zusammenführung durch den Assistenten
 
 1. Vor dem MR zusammengehörige Änderungen gezielt prüfen und committen. Keine pauschale Aufnahme fremder Dateien, Geheimnisse oder Laufdaten.
 2. Vor dem Merge den aktuellen Main abrufen und gegen Ausgangsstand sowie Entwurf abgleichen. Bereits gemeinsame Commits nicht durch unnötiges Umschreiben veröffentlichter Historie ersetzen. Kein Force-Push, Reset oder Verwerfen fremder Änderungen als routinemäßige Konfliktlösung.
 3. Sowohl Git-Konflikte als auch fachliche Überschneidungen prüfen: Begriffe, Zustände, Rollen, Regeln, Geltungsbereiche, Questions, Annahmen, Abdeckung und Abhängigkeiten. Ein konfliktfreier Git-Merge belegt keine fachliche Konsistenz. Relevante inzwischen geänderte Issue-Inhalte ebenfalls berücksichtigen.
-4. Formale und aus bestätigten Vorgaben eindeutig lösbare Konflikte selbst auflösen; bereits getroffene Entscheidungen erhalten. Der Integrator gibt solche Befunde direkt an den Designer. Bei echter fachlicher Mehrdeutigkeit die betroffenen Aussagen, Quellen, Folgen und einen Lösungsvorschlag dem Analysten mit RE vorlegen. Nicht auflösbare fachliche Konflikte und Prioritätsentscheidungen gehen an den PO. Nur betroffene Teile zurückstellen.
+4. Formale und aus bestätigten Vorgaben eindeutig lösbare Konflikte selbst auflösen; bereits getroffene Entscheidungen erhalten. Der Integrator gibt solche Befunde direkt an den Requirements Designer. Bei echter fachlicher Mehrdeutigkeit die betroffenen Aussagen, Quellen, Folgen und einen Lösungsvorschlag dem Analysten mit RE vorlegen. Nicht auflösbare fachliche Konflikte und Prioritätsentscheidungen gehen an den PO. Nur betroffene Teile zurückstellen.
 5. Den aufgelösten Gesamtstand mit angemessenen Prüfungen validieren. Im MR Entwurfsstatus, relevante Querschnittsänderungen, Konfliktlösung und verbleibende Grenzen benennen. CI-, Review-, Berechtigungs- und Schutzregeln einhalten. Konkrete Merge-Aufträge selbst ausführen; aus diesen Arbeitsregeln keine pauschale Freigabe jedes neuen MRs ableiten.
 6. Nach dem Merge den tatsächlichen Main und relevante führende Fundstellen rückprüfen. Arbeitsauftrag und Übersicht fortschreiben. Neue Aufträge beginnen vom aktuellen gemeinsamen Stand. Branches und Worktrees nur aufgabenbezogen und ohne Verlust noch benötigter Arbeit aufräumen.
 
