@@ -1,4 +1,0 @@
-interface:
-  display_name: "Factory initialisieren"
-  short_description: "Factory-Anbindung im Fachprojekt automatisch einrichten"
-  default_prompt: "Nutze $initialize-factory und initialisiere die Factory in diesem Fachprojekt."
