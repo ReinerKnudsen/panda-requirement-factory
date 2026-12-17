@@ -26,13 +26,15 @@ Nach beantworteten Fragen zeigt der Assistent standardmäßig den **zusammenhän
 
 Der Assistent erkennt potenzielle **Decision Records (DR)** und fragt, ob die jeweilige Entscheidung mit Kontext, Gründen, betrachteten Alternativen und Folgen festgehalten werden soll. Neue Records entstehen nach Zustimmung oder konkretem Anlageauftrag. Ein **ADR** ist die Spezialisierung für Architekturentscheidungen. Fehlende Gründe werden erfragt; spätere Änderungen bleiben nachvollziehbar.
 
+**Getrennte Entwurfsrollen:** Der Requirements Designer beschreibt PBIs und AK; der UI-Designer gestaltet zusammenhängende Bedienabläufe. Beide brauchen je Konzeptstand einen eigenen ausdrücklichen Auftrag. Vorlagen für UI-Arbeit liegen im Fachrepository unter `ui-design/vorlagen/`, Ergebnisse getrennt je Konzept. Der Integrator prüft die gemeinsame Schlüssigkeit und gibt Befunde an die zuständige Rolle zurück. Jede interaktive UI-Vorschau ermöglicht Komponentenannotationen; der UI-Designer bearbeitet sie sofort ohne weitere Startbestätigung innerhalb des beauftragten Konzepts und der geltenden Zuständigkeiten.
+
 Vertiefung: [Zusammenarbeit und Entwurfsdialog](playbook.md), [Arbeitsoptionen](arbeitsoptionen.md), [Decision Records](decisions/README.md).
 
 \newpage
 
 ## 2. Vom Gesamtbild ins Detail
 
-**Grundprinzip: erst den fachlichen Zusammenhang verstehen, dann einen sinnvollen Ausschnitt vertiefen.** Modelle, Abläufe und Backlog wachsen gemeinsam. Bei neuen Erkenntnissen gehen wir gezielt zurück. Eine frühe PBI-Skizze ist erlaubt und bleibt als Entwurf erkennbar. Das konkrete Ebenenmodell und die genaue Ausgestaltung des frühen Mindestbilds sind noch Vorschläge.
+**Grundprinzip: erst den fachlichen Zusammenhang verstehen, dann einen sinnvollen Ausschnitt vertiefen.** Modelle, Abläufe und Backlog wachsen gemeinsam. Bei neuen Erkenntnissen gehen wir gezielt zurück. Eine frühe PBI-Skizze ist im dafür beauftragten Requirements Design erlaubt und bleibt als Entwurf erkennbar. Im Fachkonzeptauftrag bleibt der Analyst bei Konzept und Modellen. Das konkrete Ebenenmodell und die genaue Ausgestaltung des frühen Mindestbilds sind noch Vorschläge.
 
 ### Zuerst Orientierung schaffen
 

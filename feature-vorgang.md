@@ -42,7 +42,7 @@ Vorgeschlagener expliziter Auftrag im Issue:
 
 Optional ergänzt der RE etwa, welche Fragen bewusst offenbleiben. Auch ohne diesen Zusatz bleiben nicht beantwortete Fragen offen. Der Analyst verarbeitet nach dem Auftrag die vorliegenden Antworten, benennt den berücksichtigten Stand, aktualisiert Entwurf und Modelle und zeigt gemäß Arbeitsoption eine gemeinsame Gesamtschau. Anschließend stellt er bei Bedarf die nächste fokussierte Fragerunde. Später eingehende Antworten werden bei der nächsten Fortsetzung berücksichtigt.
 
-„Weiter“ bestätigt keine fehlenden Antworten, verwirft keine Questions und beauftragt weder Designer noch Umsetzung. Unabhängige Ausarbeitung geht voran; nur tatsächlich von einer fehlenden Antwort abhängige Teile bleiben zurückgestellt. Vorschläge oder begründete Annahmen bleiben deutlich gekennzeichnet und erhalten bei Übernahme in den Entwurf die vorgesehenen AN-IDs.
+„Weiter“ bestätigt keine fehlenden Antworten, verwirft keine Questions und beauftragt weder Requirements Designer noch Umsetzung. Unabhängige Ausarbeitung geht voran; nur tatsächlich von einer fehlenden Antwort abhängige Teile bleiben zurückgestellt. Vorschläge oder begründete Annahmen bleiben deutlich gekennzeichnet und erhalten bei Übernahme in den Entwurf die vorgesehenen AN-IDs.
 
 ```mermaid
 flowchart LR
@@ -97,15 +97,19 @@ Eine Frage, die Zugehörigkeit, Ergebnis oder tragende Bedingungen des Features 
 
 ## 4. Umfang bestätigen
 
-Für die vorausgehende Konzeptarbeit gilt die [Rollengrenze zwischen Analyst und Designer](requirement-factory.md#konzeptarbeit-und-einzelner-designerauftrag): Konzept und Modelle mit dem RE abgleichen, keine PBI-/AK-Ausarbeitung durch den Analysten. Nach dem Abgleich gezielt um den Designerauftrag für genau den benannten Konzeptstand bitten. Eine Beauftragung gilt weder für sämtliche Konzepte im Feature noch für spätere Konzepte. Bei mehreren Konzepten im selben Feature ersetzen dessen Phasenlabels nicht die einzelnen Auftragsbezüge; parallele Arbeit bleibt über Konzeptreferenzen und konkrete Läufe nachvollziehbar.
+Für die vorausgehende Konzeptarbeit gilt die [Rollengrenze zwischen Analyst und Requirements Designer](requirement-factory.md#konzeptarbeit-und-einzelner-designerauftrag): Konzept und Modelle mit dem RE abgleichen, keine PBI-/AK-Ausarbeitung durch den Analysten. Nach dem Abgleich gezielt um den Requirements-Design-Auftrag für genau den benannten Konzeptstand bitten. Eine Beauftragung gilt weder für sämtliche Konzepte im Feature noch für spätere Konzepte. Bei mehreren Konzepten im selben Feature ersetzen dessen Phasenlabels nicht die einzelnen Auftragsbezüge; parallele Arbeit bleibt über Konzeptreferenzen und konkrete Läufe nachvollziehbar.
 
 Der RE bestätigt ausdrücklich den beschriebenen Umfang; erforderliche fachliche Entscheidungen bleiben beim PO. Der Analyst hält Verfasser, Datum und den konkreten Stand fest. Für eine reproduzierbare Bestätigung wird eine Fassung der Beschreibung im Bestätigungskommentar oder einer versionierten Datei gesichert und verlinkt; Datum oder Label allein sind kein Inhaltsnachweis.
 
-**Umfang bestätigt** bedeutet: Die fachliche Grenze des Features ist für den benannten Stand gemeinsam verstanden. Es bedeutet weder vollständige PBI-Beschreibung noch Implementierungsreife, Designer-Beauftragung oder Junior-Start.
+**Umfang bestätigt** bedeutet: Die fachliche Grenze des Features ist für den benannten Stand gemeinsam verstanden. Es bedeutet weder vollständige PBI-Beschreibung noch Implementierungsreife, Beauftragung des Requirements Designers oder Junior-Start.
 
 Das Issue bleibt bei der Umfangsbestätigung offen, solange es den weiterführenden Featureauftrag trägt. Schließen wird nicht als Umsetzung oder Abnahme interpretiert. Ein zurückgezogener oder doppelter Auftrag kann mit Begründung und gegebenenfalls Zielverweis geschlossen werden; eine Wiederaufnahme berücksichtigt den vorhandenen Verlauf.
 
 Eine spätere umfangsrelevante Änderung wird mit ihren Auswirkungen sichtbar gemacht und erneut zur Bestätigung vorgelegt. Unbetroffene Festlegungen bleiben erhalten. Redaktionelle Korrekturen erfordern keine erneute Umfangsentscheidung.
+
+### UI-Design gesondert beauftragen
+
+Für einen abgeglichenen Konzeptstand kann der RE einen eigenen UI-Design-Auftrag erteilen, auch vor der vollständigen PBI-Ausarbeitung. Der Requirements-Design-Auftrag umfasst ihn nicht. Eingaben liegen in `ui-design/vorlagen/`, Ergebnisse getrennt je Konzept in `ui-design/entwuerfe/`. Es gelten [Rollen, Auftragsgrenzen und Rückmeldungen](ui-designer.md). Der Analyst kann weitere Konzepte klären. UI-Rückmeldungen ändern keine Fachvorgaben automatisch und starten keine weiteren Worker. Die vorhandenen Phasenlabels bleiben erhalten; ein paralleler UI-Auftrag wird mit eigener Rolle in der Timeline geführt und überschreibt die führende Issuephase nicht unkoordiniert.
 
 ## Labels und Zuständigkeit
 
@@ -117,7 +121,7 @@ Normale Projektlabels genügen; lizenzabhängige Labelgruppen werden nicht vorau
 | `RE-Analyse` | Analyst und RE klären den fachlichen Umfang | Analyst beim tatsächlichen Beginn eines beauftragten Laufs oder nach begründeter Rückgabe in die Klärung |
 | `RE-Umfang-zur-Sichtung` | Zusammenhängender Entwurf zur Umfangsprüfung vorgelegt | Analyst |
 | `RE-Umfang-bestaetigt` | RE hat den referenzierten Umfang bestätigt | RE; Analyst dokumentiert die Bestätigung |
-| `RE-Design` | Feature nach ausdrücklichem Auftrag an den Designer übergeben | Führende Session bei tatsächlicher Übergabe; Umfangsbestätigung allein genügt nicht |
+| `RE-Design` | Feature nach ausdrücklichem Auftrag an den Requirements Designer übergeben | Führende Session bei tatsächlicher Übergabe; Umfangsbestätigung allein genügt nicht |
 | `RE-QS` | Integrator führt die Konsistenzprüfung durch | Führende Session bei Beginn der beauftragten Prüfung |
 
 RE-QS bezeichnet ausdrücklich die Prüfung durch den Integrator, keine allgemeine Koordination und keine bestandene QS oder Freigabe. Die Issuephase beschreibt die führende Bearbeitungsverantwortung. Parallele Unteraufträge verändern sie nicht unkoordiniert; deren Aktivität bleibt in der Timeline sichtbar. Eine Rückgabe zur Korrektur wechselt bei entsprechender Übergabe zurück zu RE-Design, fachlicher Klärungsbedarf bei beauftragter Wiederaufnahme zu RE-Analyse. Ein Befund allein startet weder einen weiteren Worker noch eine Fragerunde.
@@ -133,7 +137,7 @@ flowchart TD
   S -->|Klärungsbedarf| A
   S --> B["RE: Umfang am konkreten Stand bestätigen"]
   B -->|Umfang ändert sich| A
-  B -.->|Designer ausdrücklich beauftragen| D["Designer: RE-Design"]
+  B -.->|Requirements Designer ausdrücklich beauftragen| D["Requirements Designer: RE-Design"]
   D -.->|Prüfung beauftragt und begonnen| Q["Integrator: RE-QS"]
   Q -->|Koordinierte Rückgabe zur Korrektur| D
   Q -->|Fachliche Klärung beauftragt| A
@@ -149,9 +153,9 @@ Die tatsächlichen Projekt- und geerbten Gruppenrechte müssen den RE-Dialog sch
 
 ## Später: PBIs und Veröffentlichung
 
-Erst nach ausdrücklichem Auftrag arbeitet der Designer PBIs und AK aus. Ein möglicher späterer GitLab-Task kann ein **PBI als Werkzeugobjekt** abbilden. Er wäre damit begrifflich kein Implementierungs-Task des Azure-Modells. Diese Zuordnung bleibt offen; jetzt werden weder Child Items noch PBI-Templates angelegt. GitLab unterstützt Tasks unter Issues; die konkrete Oberfläche hängt vom installierten Stand ab. Siehe [GitLab Tasks](https://docs.gitlab.com/user/tasks/).
+Erst nach ausdrücklichem Auftrag arbeitet der Requirements Designer PBIs und AK aus. Ein möglicher späterer GitLab-Task kann ein **PBI als Werkzeugobjekt** abbilden. Er wäre damit begrifflich kein Implementierungs-Task des Azure-Modells. Diese Zuordnung bleibt offen; jetzt werden weder Child Items noch PBI-Templates angelegt. GitLab unterstützt Tasks unter Issues; die konkrete Oberfläche hängt vom installierten Stand ab. Siehe [GitLab Tasks](https://docs.gitlab.com/user/tasks/).
 
-Der Integrator meldet formale oder aus bestätigten Regeln lösbare Befunde direkt an den Designer; fachlichen Entscheidungsbedarf an den Analysten und gegebenenfalls den RE. Der bestehende [Junior-Review](junior-review.md) startet erst bei einem durch den RE vollständig definiert benannten Feature mit PBIs und AK; sein begrenzter Input und sein fehlendes Memory bleiben unverändert.
+Der Integrator meldet formale oder aus bestätigten Regeln lösbare Befunde direkt an den Requirements Designer; fachlichen Entscheidungsbedarf an den Analysten und gegebenenfalls den RE. Der bestehende [Junior-Review](junior-review.md) startet erst bei einem durch den RE vollständig definiert benannten Feature mit PBIs und AK; sein begrenzter Input und sein fehlendes Memory bleiben unverändert.
 
 Nur freigegebene Ergebnisse werden später nach DevOps veröffentlicht. Interne Kommentare werden nicht mitkopiert. Veröffentlichung und Übernahme späterer Änderungen benötigen einen eigenen nachvollziehbaren Auftrag; eine Synchronisation ist nicht eingerichtet.
 
