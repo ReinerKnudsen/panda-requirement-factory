@@ -1,4 +1,0 @@
-interface:
-  display_name: "Factory aktualisieren"
-  short_description: "Factory-Version und Projektvorlage kontrolliert aktualisieren"
-  default_prompt: "Nutze $update-factory und aktualisiere die Factory in diesem Fachprojekt."

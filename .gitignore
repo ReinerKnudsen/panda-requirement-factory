@@ -1,4 +1,21 @@
+# Betriebssystem
 .DS_Store
+Thumbs.db
+
+# Python
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Editor
+.idea/
+.vscode/
+
+# Lokale Zugangsdaten (z. B. .env.analyst)
+.env
+.env.*
+
+# Arbeits- und Zwischenstände
 /tmp/
