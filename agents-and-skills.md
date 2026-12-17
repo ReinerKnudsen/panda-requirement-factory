@@ -29,6 +29,12 @@ Für die Erkennung in neuen Fachprojekt-Sessions wird der Skill einmalig auf dem
 
 [update-factory](.agents/skills/update-factory/SKILL.md) ergänzt die Erstinitialisierung um den ausdrücklichen Auftrag „Aktualisiere die Factory“. Er bindet das Fachprojekt an den gewählten neuen Methodencommit, führt bestehende Feature-Vorlagen per Dreiwegevergleich mit lokalen Anpassungen zusammen und aktiviert den begrenzten Update-MR gemäß Projektregeln. Vorhandene Issues, fachliche Bestände und Labelmetadaten bleiben erhalten. Ein bereits aktueller Stand erzeugt keine erneute Änderung. Beide Factory-Skills werden gemeinsam bereitgestellt und nutzen den lokalen Dateihelfer im Initialisierungsskill. Die bestehenden Planungs-, Grooming- und Reviewrollen bleiben davon getrennt.
 
+## Ergänzende lokal installierte Skills
+
+PDF-Erstellung und reMarkable-Export nutzen zusätzlich Skills, die zunächst nur lokal vorlagen. Weitergebbare Kopien ihrer Anweisungen liegen unter [skills-share](skills-share/README.md). Der PDF-Skill stammt aus dem OpenAI Codex PDF-Paket; der reMarkable-Skill wurde für projektunabhängige Weitergabe von persönlichen Namen bereinigt und enthält die erforderlichen lokalen CSS- und Shell-Dateien. Diese Ablage installiert keine Laufzeitwerkzeuge und enthält keine rmapi-Anmeldung.
+
+Die persönliche `engineer-requirements`-Skill ist ein älterer Entwurf und passt nicht vollständig zu den aktuellen Rollengrenzen und Anforderungen des Playbooks; sie wird daher nicht mitgeliefert. OpenSpec bleibt eine optionale, noch nicht integrierte Methode; die lokale Vorlagensammlung wird nicht als aktive Skilldefinition ausgegeben.
+
 ## Analystenzugang und Arbeitsplatzbereitstellung
 
 [use-analyst](.agents/skills/use-analyst/SKILL.md) verbindet die beauftragte Featureanalyse mit einem lokalen Projektbotzugang aus `.env.analyst`. Der Helfer akzeptiert nur einen geprüften Projektbot für das Zielprojekt, verwendet die HTTPS-API direkt und verändert keine persönliche GitLab-Anmeldung. Der [Installer](scripts/install_factory_skills.py) stellt standardmäßig nur diesen Skill auf einem weiteren Arbeitsplatz bereit; Initialisierung und Update werden mit `--with-maintenance` ausdrücklich ergänzt. Die [Onboarding-Anleitung](onboarding-re.md) trennt Softwareeinrichtung, lokale Geheimnisbereitstellung, Verbindungsprüfung und den ersten echten RE-Durchlauf.

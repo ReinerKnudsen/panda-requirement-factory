@@ -1,0 +1,171 @@
+{
+  "stand": "2026-12-15",
+  "pdf": "output/pdf/Agentic-Requirements-Engineering-Playbook-2026-12-15.pdf",
+  "pdf_sha256": "0b7f62d301a7271ee35da4d94b2b9455a0c115cd35ffa6840493f9fe9562e692",
+  "pages": 28,
+  "layout": {
+    "id": "remarkable-3x4-monochrome-v1",
+    "page_width_pt": 444.96,
+    "page_height_pt": 592.08,
+    "margin_left_pt": 28.5,
+    "margin_right_pt": 28.5,
+    "margin_top_pt": 32,
+    "margin_bottom_pt": 30,
+    "font_family": "DejaVu Sans",
+    "body_font_pt": 10.5,
+    "body_leading_pt": 14,
+    "heading_1_pt": 20,
+    "heading_2_pt": 14,
+    "heading_3_pt": 11.5,
+    "table_font_pt": 9,
+    "code_font_pt": 8.8,
+    "footer_font_pt": 6.5,
+    "ink": "#000000",
+    "paper": "#ffffff",
+    "table_header": "#eeeeee",
+    "section_rules": "#000000",
+    "flow_sections": true,
+    "diagrams": "monochrome; render actual graph, preserve meaning and labels",
+    "upload": "dated document; preserve earlier annotated editions"
+  },
+  "git_commit": "c42346c73b978a60733f8daddb18e41b1e04b60f",
+  "sources": [
+    {
+      "path": "playbook.md",
+      "sha256": "d09119a19d2c83d6718fe17bcff48efba47d17dd79349f543f82af36b6a0061e",
+      "bytes": 52626,
+      "prefix": "doc-01",
+      "title": "Playbook für Agentic Requirements Engineering",
+      "group": "P",
+      "number": 1
+    }
+  ],
+  "source_start_pages": {
+    "playbook.md": 1
+  },
+  "headings": [
+    {
+      "title": "Playbook für Agentic Requirements Engineering",
+      "page": 1,
+      "key": "doc-01"
+    },
+    {
+      "title": "Zusammenarbeit mit dem Assistenten",
+      "page": 1,
+      "key": "doc-01-zusammenarbeit-mit-dem-assistenten"
+    },
+    {
+      "title": "Kritischer Gesprächspartner",
+      "page": 3,
+      "key": "doc-01-kritischer-gesprächspartner"
+    },
+    {
+      "title": "Parallele Arbeit und Zusammenführung",
+      "page": 4,
+      "key": "doc-01-parallele-arbeit-und-zusammenführung"
+    },
+    {
+      "title": "Kreativer Entwurfsdialog",
+      "page": 5,
+      "key": "doc-01-kreativer-entwurfsdialog"
+    },
+    {
+      "title": "Lücken auf derselben Abstraktionsebene bearbeiten",
+      "page": 7,
+      "key": "doc-01-lücken-auf-derselben-abstraktionsebene-bearbeiten"
+    },
+    {
+      "title": "Annahmen eindeutig referenzieren",
+      "page": 9,
+      "key": "doc-01-annahmen-eindeutig-referenzieren"
+    },
+    {
+      "title": "Wesentliche Lösungswege hinterfragen und Alternativen anbieten",
+      "page": 10,
+      "key": "doc-01-wesentliche-lösungswege-hinterfragen-und-alternativen-anbieten"
+    },
+    {
+      "title": "Gesamtschau nach beantworteten Fragen",
+      "page": 12,
+      "key": "doc-01-gesamtschau-nach-beantworteten-fragen"
+    },
+    {
+      "title": "Domänenmodell und Objektmodell fortlaufend führen",
+      "page": 12,
+      "key": "doc-01-domänenmodell-und-objektmodell-fortlaufend-führen"
+    },
+    {
+      "title": "Grundlagen aus dem Workshop",
+      "page": 13,
+      "key": "doc-01-grundlagen-aus-dem-workshop"
+    },
+    {
+      "title": "Arbeitsablauf von der Idee zur Implementierungsvorgabe",
+      "page": 14,
+      "key": "doc-01-arbeitsablauf-von-der-idee-zur-implementierungsvorgabe"
+    },
+    {
+      "title": "Qualitätsprofil und Beschreibung der PBIs",
+      "page": 16,
+      "key": "doc-01-qualitätsprofil-und-beschreibung-der-pbis"
+    },
+    {
+      "title": "Mindestinhalt der Arbeitsobjekte",
+      "page": 17,
+      "key": "doc-01-mindestinhalt-der-arbeitsobjekte"
+    },
+    {
+      "title": "Wesentliche Entscheidungen und ihre Gründe festhalten",
+      "page": 19,
+      "key": "doc-01-wesentliche-entscheidungen-und-ihre-gründe-festhalten"
+    },
+    {
+      "title": "Akzeptanzkriterien formulieren",
+      "page": 20,
+      "key": "doc-01-akzeptanzkriterien-formulieren"
+    },
+    {
+      "title": "Definition of Ready für ein PBI",
+      "page": 21,
+      "key": "doc-01-definition-of-ready-für-ein-pbi"
+    },
+    {
+      "title": "PBI Abhängigkeiten explizit führen",
+      "page": 22,
+      "key": "doc-01-pbi-abhängigkeiten-explizit-führen"
+    },
+    {
+      "title": "Lücken und Überschneidungen im Gesamtumfang prüfen",
+      "page": 23,
+      "key": "doc-01-lücken-und-überschneidungen-im-gesamtumfang-prüfen"
+    },
+    {
+      "title": "Übergabe und spätere Änderungen",
+      "page": 24,
+      "key": "doc-01-übergabe-und-spätere-änderungen"
+    },
+    {
+      "title": "Skills und Agentenrollen schrittweise entwickeln",
+      "page": 25,
+      "key": "doc-01-skills-und-agentenrollen-schrittweise-entwickeln"
+    },
+    {
+      "title": "Erprobungsvariante: Feature-Dialog in GitLab",
+      "page": 27,
+      "key": "doc-01-erprobungsvariante-feature-dialog-in-gitlab"
+    },
+    {
+      "title": "Optionale Anbindung an OpenSpec",
+      "page": 27,
+      "key": "doc-01-optionale-anbindung-an-openspec"
+    },
+    {
+      "title": "Methodik und Produkterprobung getrennt führen",
+      "page": 28,
+      "key": "doc-01-methodik-und-produkterprobung-getrennt-führen"
+    }
+  ],
+  "diagrams": [],
+  "unsupported_ast": {},
+  "link_fallbacks": []
+}
