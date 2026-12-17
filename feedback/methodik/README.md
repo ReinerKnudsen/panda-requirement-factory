@@ -15,7 +15,7 @@ Explizite Nutzervorgabe vom 10. Dezember 2026 für die Rückrichtung: Die Produk
 
 ## Erkenntnisse und Vorgehenshinweise
 
-Die folgenden Bewertungen enthalten vorgeschlagene Präzisierungen. Eine verbindliche Übernahme in die Methode ist jeweils gesondert kenntlich zu machen.
+Die folgenden Bewertungen unterscheiden vorgeschlagene Präzisierungen und ausdrücklich übernommene Regeln. Der jeweilige Bestätigungsstand ist in der Bewertung gekennzeichnet.
 
 | Referenz | Methodisches Thema |
 | --- | --- |
@@ -45,5 +45,7 @@ Die folgenden Bewertungen enthalten vorgeschlagene Präzisierungen. Eine verbind
 | [FB-026](FB-026-bewertung.md) | Detailfragen nach Umfangsentscheidungen auf Relevanz und tatsächliche Abhängigkeit prüfen |
 | [FB-027](FB-027-bewertung.md) | Spezifische Umfangspunkte beim Übergang in passende PBI-Kontexte erhalten |
 | [FB-029](FB-022-023-bewertung.md#ergänzung-aus-fb-029-verantwortlichkeit-ergebnisbedarf-und-definitionstiefe) | Teilbestätigung von Verantwortlichkeit und Ergebnisbedarf gegenüber offener Definitionstiefe unterscheiden; Ergänzung zur bestehenden Bewertung |
+
+| [UI-Annotationen](ui-annotationen-bewertung.md) | Verbindlich übernommen: Komponentenannotationen in jeder interaktiven UI-Vorschau und sofortige Bearbeitung im beauftragten Konzept |
 
 Visualisierungsprüfung: Die Tabelle reicht als Themenübersicht. Die vorhandenen allgemeinen Beziehungsdiagramme bleiben in den verlinkten Bewertungen als bearbeitbarer Mermaid-Quelltext erhalten.

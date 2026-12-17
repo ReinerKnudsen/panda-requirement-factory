@@ -68,6 +68,33 @@ def safe_target(root: Path, relative: str) -> Path:
     return target
 
 
+UI_FILES = ('README.md', 'vorlagen/README.md', 'entwuerfe/README.md')
+
+
+def plan_ui_workspace(project: Path, factory: Path, commit: str,
+                      config: str, changes: dict, preserved: list) -> None:
+    """Install missing scaffolding only; preserve all existing project material."""
+    prefix = 'templates/ui-design/'
+    available = git(factory, 'ls-tree', '-r', '--name-only', commit, '--', prefix).splitlines()
+    if not available:
+        return  # Historical pinned versions have no UI workspace definition.
+    raw = table_value(config, 'UI-Design-Arbeitsverzeichnis')
+    directory = raw.strip() if raw else 'ui-design/'
+    root = Path(directory)
+    if root.is_absolute() or '..' in root.parts or not root.parts or any(part.startswith('.') for part in root.parts):
+        raise ValueError('UI-Arbeitsverzeichnis muss ein relativer Projektpfad sein.')
+    for name in UI_FILES:
+        source = prefix + name
+        if source not in available:
+            raise ValueError('UI-Arbeitsbereichsvorlage ist unvollständig.')
+        relative = (root / name).as_posix()
+        target = safe_target(project, relative)
+        if target.exists():
+            preserved.append(relative)
+        else:
+            changes[relative] = git(factory, 'show', f'{commit}:{source}') + '\n'
+
+
 def plan(project: Path, factory: Path, revision: str, url: str, context: dict) -> dict:
     project, factory = project.resolve(), factory.resolve()
     if project == factory:
@@ -148,6 +175,7 @@ def plan(project: Path, factory: Path, revision: str, url: str, context: dict) -
                 preserved.append('AGENTS.md')
     else:
         changes['AGENTS.md'] = existing.rstrip() + ('\n\n' if existing.strip() else '') + BLOCK
+    plan_ui_workspace(project, factory, commit, config_path.read_text() if config_path.exists() else config, changes, preserved)
     return {'project': str(project), 'factory_commit': commit, 'template': template_name,
             'changes': changes, 'preserved': preserved, 'conflicts': conflicts,
             'expected': {name: hashlib.sha256((project / name).read_bytes()).hexdigest()
