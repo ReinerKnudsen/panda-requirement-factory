@@ -1,0 +1,1127 @@
+{
+  "stand": "2026-12-12",
+  "pdf": "output/pdf/Agentic-Requirements-Engineering-Playbook-2026-12-12.pdf",
+  "pdf_sha256": "6c621f443031f65180fcbcce0fb9d2e66a3d23de43f4520e0e84160f043b67ee",
+  "pages": 143,
+  "sources": [
+    {
+      "path": "kurzfassung.md",
+      "sha256": "e1f7a322efd5f1508fb30f0f1a63d617884eb2f855b176141dbc8643bb40d5f7",
+      "bytes": 11148,
+      "prefix": "doc-01",
+      "title": "Das Playbook auf drei Seiten",
+      "group": "S",
+      "number": 1,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/kurzfassung.pdf",
+      "individual_pages": 3,
+      "individual_sha256": "430f94b3d826ac55b737ca75abab50bd0685ab0419c0fe4d0be1d0bf19497547"
+    },
+    {
+      "path": "README.md",
+      "sha256": "e51fbb99a529e18cd403905a00aefc37f90ee487ae15ee6105a492cf295545da",
+      "bytes": 9766,
+      "prefix": "doc-02",
+      "title": "Agentic Requirements Engineering Playbook",
+      "group": "A",
+      "number": 2,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/README-Playbook.pdf",
+      "individual_pages": 3,
+      "individual_sha256": "faaf52734e19deb85b86a53db4445de91da181b9959aedf119ec41b1d09ce3bf"
+    },
+    {
+      "path": "playbook.md",
+      "sha256": "496c66d11225746e7970ae079e6cded5ecd5246af930a18af547728ee2e32fa5",
+      "bytes": 47561,
+      "prefix": "doc-03",
+      "title": "Playbook für Agentic Requirements Engineering",
+      "group": "A",
+      "number": 3,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/playbook.pdf",
+      "individual_pages": 12,
+      "individual_sha256": "8eb2a23806fa5e0b42025ff40d8ed55b29dc5425fafcc1692a03c052ef410ae9"
+    },
+    {
+      "path": "arbeitsoptionen.md",
+      "sha256": "8f177f7cf130ffc22b14b7c8ab5b15d689f563e87fe95bc90fbe8342a499c30e",
+      "bytes": 5480,
+      "prefix": "doc-04",
+      "title": "Arbeitsoptionen für die Zusammenarbeit",
+      "group": "A",
+      "number": 4,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/arbeitsoptionen.pdf",
+      "individual_pages": 2,
+      "individual_sha256": "18fb41086ac28dba4fc053c9657d5806e715889b94685a6549d184d40e1290e7"
+    },
+    {
+      "path": "vertiefung.md",
+      "sha256": "0f7681b9f606fc3e872968f1430bada01aed3bdc8c093e1ba9074243dedc3119",
+      "bytes": 9578,
+      "prefix": "doc-05",
+      "title": "Vom Gesamtbild zu prüfbaren Anforderungen",
+      "group": "A",
+      "number": 5,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/vertiefung.pdf",
+      "individual_pages": 3,
+      "individual_sha256": "6b5c2615aa767813661f88ad4a509fcbb4bb6a77bfe9665e0547a54faa92c53b"
+    },
+    {
+      "path": "fachliches-gesamtbild.md",
+      "sha256": "b4af523000db985648be073eab00f54b65c1f8a75be160d8b0a2ff37ffe85248",
+      "bytes": 10883,
+      "prefix": "doc-06",
+      "title": "Fachliches Gesamtbild vor der Vertiefung",
+      "group": "A",
+      "number": 6,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/fachliches-gesamtbild.pdf",
+      "individual_pages": 4,
+      "individual_sha256": "35545a48f701f3f63152dc90c6222d43c9d7a8b15788105617a7a240c75e8dfa"
+    },
+    {
+      "path": "domain-model.md",
+      "sha256": "da6781e181782717544712964b803b9d8f9edad42439154fa36b09da64ba1299",
+      "bytes": 8451,
+      "prefix": "doc-07",
+      "title": "Begriffsmodell für Agentic Requirements Engineering",
+      "group": "A",
+      "number": 7,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/domain-model.pdf",
+      "individual_pages": 3,
+      "individual_sha256": "3cc7ce565ec73bb23c7923ce027f614d474116d8034dba2db0232c181e1bbbbd"
+    },
+    {
+      "path": "fachmodelle.md",
+      "sha256": "a2e5e97aaecd29493f6043f8f5457fbdeee40b50624bc07146b5ac7e0ef53f88",
+      "bytes": 14470,
+      "prefix": "doc-08",
+      "title": "Fachmodelle und Geschäftsvorfälle fortlaufend pflegen",
+      "group": "A",
+      "number": 8,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/fachmodelle.pdf",
+      "individual_pages": 4,
+      "individual_sha256": "fb85cf2e535f3abf56e271521d73da82632616213106d12aced4768b82802ebd"
+    },
+    {
+      "path": "pbi-qualitaet.md",
+      "sha256": "5f4021b8e24dd02cf6ea9524ef4676e0a1892ab6f11720c0308605fde617eb89",
+      "bytes": 14617,
+      "prefix": "doc-09",
+      "title": "Qualitätsprofil für Akzeptanzkriterien und PBI Beschreibung",
+      "group": "A",
+      "number": 9,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/pbi-qualitaet.pdf",
+      "individual_pages": 5,
+      "individual_sha256": "470447f372fac48912112967e4a9f487a780ae19a07a3109282de7b721dadc02"
+    },
+    {
+      "path": "pbi-abhaengigkeiten.md",
+      "sha256": "4db12907f82b7635a0d0c4d5d6086c69fa2192fde1703d5cb957d46c3f93af33",
+      "bytes": 7135,
+      "prefix": "doc-10",
+      "title": "Abhängigkeiten zwischen PBIs erfassen und sichtbar machen",
+      "group": "A",
+      "number": 10,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/pbi-abhaengigkeiten.pdf",
+      "individual_pages": 3,
+      "individual_sha256": "90b0f7ff6f10a16ffcd52021867279c5ed441b1cae28693014a3bf58713fd049"
+    },
+    {
+      "path": "decisions/README.md",
+      "sha256": "5f679c9a22090110302d3154b3ebd6470aadffcbad7daf1f5885660473bd5faf",
+      "bytes": 10041,
+      "prefix": "doc-11",
+      "title": "Decision Records für das Requirements Engineering Playbook",
+      "group": "B",
+      "number": 11,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/Entscheidungsverzeichnis.pdf",
+      "individual_pages": 4,
+      "individual_sha256": "0e7e73d878184d28987dbe58b8b53c567d5ec75af1275592cc5ca74dccac6a13"
+    },
+    {
+      "path": "decisions/DEC-001-repository-als-fuehrende-ablage.md",
+      "sha256": "6b727f05f3893067d7714c88d7fa414b519b650fe9e15637244eebdbe36145d8",
+      "bytes": 2094,
+      "prefix": "doc-12",
+      "title": "DEC-001 Repository zunächst als führende Ablage",
+      "group": "B",
+      "number": 12,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/DEC-001-repository-als-fuehrende-ablage.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "7ac36801a92a4fabbe1dafafee6cece9b0bae7c2610b44a1b9dd5857d719c10a"
+    },
+    {
+      "path": "decisions/DEC-003-fachmodelle-fortschreiben.md",
+      "sha256": "8c64728f52209bbf565ae6c94b186b5c31e0083c13f315329c76dba479dc2536",
+      "bytes": 2131,
+      "prefix": "doc-13",
+      "title": "DEC-003 Domänenmodell und Objektmodell gemeinsam fortschreiben",
+      "group": "B",
+      "number": 13,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/DEC-003-fachmodelle-fortschreiben.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "703998ae73aa5e7fc2bc2ccf26de67f73bb608319f653f80a4725f9b61fc761d"
+    },
+    {
+      "path": "decisions/DEC-007-product-owner-benennen.md",
+      "sha256": "5b338346a6a9705d9eb84bccc60d488b8cdf2b9a6b1d561be93acca4db4a71f8",
+      "bytes": 2144,
+      "prefix": "doc-14",
+      "title": "DEC-007 Für jedes Vorhaben einen Product Owner benennen",
+      "group": "B",
+      "number": 14,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/DEC-007-product-owner-benennen.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "4f3caf8badd3062ce24019c62a935ed52a6286a6a9a871a7a73d475c4fa35cd4"
+    },
+    {
+      "path": "decisions/DEC-009-decision-records-fuehren.md",
+      "sha256": "c6e538336e67a38be46a477fcdef87132b591a496dc0ffcc26df97cac4dd6512",
+      "bytes": 2757,
+      "prefix": "doc-15",
+      "title": "DEC-009 Wesentliche Entscheidungen als Decision Records führen",
+      "group": "B",
+      "number": 15,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/DEC-009-decision-records-fuehren.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "62f18e9b3f2301edb758688a7d47f3729a9c7fa911bf380a11cb30695d35a67d"
+    },
+    {
+      "path": "decisions/DEC-010-pbi-qualitaet-und-abhaengigkeiten.md",
+      "sha256": "73f8ee38ae6cd8790e7339ffbec3a0ba2aa407e38a130dd374a2ddacb4985f9d",
+      "bytes": 2660,
+      "prefix": "doc-16",
+      "title": "DEC-010 Qualitätsprofil und sichtbare PBI Abhängigkeiten führen",
+      "group": "B",
+      "number": 16,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/DEC-010-pbi-qualitaet-und-abhaengigkeiten.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "67fee17f7762a62828b8ca706300495af261998a9724aa07ff2e1f9131161682"
+    },
+    {
+      "path": "decisions/DEC-011-sollzustaende-und-testfaelle.md",
+      "sha256": "bfd614bab6020f8734b0d72695815196e04225d19131ba092b882bc8f42ec148",
+      "bytes": 2392,
+      "prefix": "doc-17",
+      "title": "DEC-011 Sollzustände und Testfälle für Akzeptanzkriterien beschreiben",
+      "group": "B",
+      "number": 17,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/DEC-011-sollzustaende-und-testfaelle.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "828a5e68e11c238ad6037455325596e7100122ae14c01c223d15fbf984a3a770"
+    },
+    {
+      "path": "decisions/DEC-012-methodik-und-produkt-trennen.md",
+      "sha256": "600000f0f27abeb2054d8f516acfe7ebb4072ff0341698c3406ead1648c9108c",
+      "bytes": 2190,
+      "prefix": "doc-18",
+      "title": "DEC-012 Methodik und Produktergebnisse getrennt führen",
+      "group": "B",
+      "number": 18,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/DEC-012-methodik-und-produkt-trennen.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "ac6bd5d4f89183580b47de487571fe27468a2a801dffccb6282b7238a240cd16"
+    },
+    {
+      "path": "decisions/DEC-013-gesamtschau-nach-antworten.md",
+      "sha256": "9efae8793dd0e20ed5405a0aa3a4cdb5a48b656e625d8382d48b452928bc2e9d",
+      "bytes": 2521,
+      "prefix": "doc-19",
+      "title": "DEC-013 Abschaltbare Gesamtschau nach beantworteten Fragen",
+      "group": "B",
+      "number": 19,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/DEC-013-gesamtschau-nach-antworten.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "e582ab5a96a6c921738330c6afbe770a1b22e5b6ee01c13b75f48d4d68e8c3e9"
+    },
+    {
+      "path": "decisions/DEC-014-vom-groben-zum-detail.md",
+      "sha256": "c3990a7ddf78f506a01e360b6a57e16bca85a796edf22c82dd6c16c227de5cd4",
+      "bytes": 3366,
+      "prefix": "doc-20",
+      "title": "DEC-014 Schichtweise vom Groben zum Detail arbeiten",
+      "group": "B",
+      "number": 20,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/DEC-014-vom-groben-zum-detail.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "7defec980e250a810b5ad87b5bb2e148915cfcc7f27341fe6511f3c3afbbfe0a"
+    },
+    {
+      "path": "decisions/DEC-015-loesungswege-hinterfragen.md",
+      "sha256": "d86ce10efe27e50784a762b7ef1b4ebcf7a9c48d41c6f97fb8772394190ad51d",
+      "bytes": 6456,
+      "prefix": "doc-21",
+      "title": "DEC-015 Lösungswege aktiv hinterfragen und Alternativen anbieten",
+      "group": "B",
+      "number": 21,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/DEC-015-loesungswege-hinterfragen.pdf",
+      "individual_pages": 2,
+      "individual_sha256": "b98041a8d00d4f930bcdf666ab25c25c7be79da79b896d9a01e7f2bbec647fb4"
+    },
+    {
+      "path": "decisions/DEC-016-fachliches-mindestbild.md",
+      "sha256": "9ad84dbe9bac4de99771111e15c5eea9d0976ea04d45a44bb179f8027644616b",
+      "bytes": 3169,
+      "prefix": "doc-22",
+      "title": "DEC-016 Fachliches Mindestbild vor der Vertiefung",
+      "group": "B",
+      "number": 22,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/DEC-016-fachliches-mindestbild.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "c175a44a8960d588b9b7f91d63fae377a38c9f5a33e11e92f514a1c5213777f0"
+    },
+    {
+      "path": "decisions/DEC-017-produktunabhaengiges-playbook.md",
+      "sha256": "f661d21501a9f1a5fa2d220ce9d2201c1285a0d8aa1de0c953428798d42f8fb0",
+      "bytes": 2361,
+      "prefix": "doc-23",
+      "title": "DEC-017 Das Playbook vollständig produktunabhängig führen",
+      "group": "B",
+      "number": 23,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/DEC-017-produktunabhaengiges-playbook.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "71743ccda957400a64bdb4f9d511f408d873a5865ef5b36153e8b129b905afad"
+    },
+    {
+      "path": "templates/pbi.md",
+      "sha256": "8b2432b76984e1c464f3f56e5248f51234d12f2d85b2fe5c32651703685c9e38",
+      "bytes": 2020,
+      "prefix": "doc-24",
+      "title": "PBI ID und Titel",
+      "group": "C",
+      "number": 24,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/Vorlage-PBI.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "ea458a8f8b42d8c576d2a622d27d0650af834ab47ac7a482c5fb09ec8eb696c7"
+    },
+    {
+      "path": "templates/pbi-abhaengigkeit.md",
+      "sha256": "ee6ab4c2aff6bbcc6797d493c609f3c8d0391574ec7d0ea5ece0ee131b14c00d",
+      "bytes": 733,
+      "prefix": "doc-25",
+      "title": "DEP ID und Gegenstand der Vorleistung",
+      "group": "C",
+      "number": 25,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/Vorlage-PBI-Abhaengigkeit.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "0ab05a2ad900253a932a42069da15d8532c6580339c50f251f931461ac1414d8"
+    },
+    {
+      "path": "decisions/template.md",
+      "sha256": "f053421d5159aad89c18f03bf545a34d1d9c190367cc82ee4f7d288acce7ce3e",
+      "bytes": 1535,
+      "prefix": "doc-26",
+      "title": "ID und Gegenstand der Entscheidung",
+      "group": "C",
+      "number": 26,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/Vorlage-Decision-Record.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "cdacc4bb8d343b796935d3d87168e4649d0ea85e80f3445c1a67874ac440cd66"
+    },
+    {
+      "path": "junior-review.md",
+      "sha256": "208db557b19053aa6f1a9dad87939976e72dcdea50a904f5cad63a91050d95a7",
+      "bytes": 16500,
+      "prefix": "doc-27",
+      "title": "Junior Engineer: PBIs mit Feature-Kontext unvoreingenommen prüfen",
+      "group": "C",
+      "number": 27,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/junior-review.pdf",
+      "individual_pages": 5,
+      "individual_sha256": "2c97dd98e45da1401cd5c3c183c751441b109b7cf96fd8271bbf5fece9e0931c"
+    },
+    {
+      "path": "templates/junior-reviewauftrag.md",
+      "sha256": "0695305fef7f67b8061d1610b98de71f4644815f4df107a87a504e78b80f4086",
+      "bytes": 3028,
+      "prefix": "doc-28",
+      "title": "Auftrag für den Junior Engineer",
+      "group": "C",
+      "number": 28,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/Vorlage-Junior-Reviewauftrag.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "a6aa643e61cb8717bfe09c8c04cdf66115b99a1d904fac07e3ff41ae1071d55e"
+    },
+    {
+      "path": "agents-and-skills.md",
+      "sha256": "d50e4a089ecf5aed892837d41442b82ad7f6b371e6f38dcf3b108b4c9aa8c4da",
+      "bytes": 10272,
+      "prefix": "doc-29",
+      "title": "Auswahl und Anpassung der Webinar Agents und Skills",
+      "group": "C",
+      "number": 29,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/agents-and-skills.pdf",
+      "individual_pages": 4,
+      "individual_sha256": "10c10ba7f70478b5868519b9937b06055927167a6bb71c2af8300cde57db2240"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "1371fb4e956fe04c07e7bd28370b68c5454131e3303b751342c7438c8b657e6e",
+      "bytes": 13782,
+      "prefix": "doc-30",
+      "title": "Arbeitsregeln für das Requirements Engineering Playbook",
+      "group": "C",
+      "number": 30,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/AGENTS.pdf",
+      "individual_pages": 4,
+      "individual_sha256": "819865afe702d9bf216dc5fd81b283f3b663ef1f6d166bbe4c60c86a38a7025a"
+    },
+    {
+      "path": ".agents/skills/plan-work/SKILL.md",
+      "sha256": "2cd335212ccf9c95e1d03d88c536d734bcf1027eba56dc0af5ba67a64471c449",
+      "bytes": 4870,
+      "prefix": "doc-31",
+      "title": "Requirements Arbeit planen",
+      "group": "C",
+      "number": 31,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/Skill-plan-work.pdf",
+      "individual_pages": 2,
+      "individual_sha256": "34ac8178063ce765e04913d28487619af7b59cba5bc4756cd429e6d3ef7d8af3"
+    },
+    {
+      "path": ".agents/skills/groom-backlog/SKILL.md",
+      "sha256": "74afce3f4dcfd4983369e81f0aa4d6bd376abab6f562ba2f379bf80db1645ee2",
+      "bytes": 5713,
+      "prefix": "doc-32",
+      "title": "Bestehende PBIs klären und überarbeiten",
+      "group": "C",
+      "number": 32,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/Skill-groom-backlog.pdf",
+      "individual_pages": 2,
+      "individual_sha256": "c1d4db32452a20a4bf9b05fff5b3c714288882ea5f004fd916532d409b771e26"
+    },
+    {
+      "path": ".agents/skills/check-readiness/SKILL.md",
+      "sha256": "2e1d059db366fe3973b116a4fee3c62afc833e6683bff83cbc30c8d68d68a91b",
+      "bytes": 5575,
+      "prefix": "doc-33",
+      "title": "Umsetzungsreife prüfen",
+      "group": "C",
+      "number": 33,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/Skill-check-readiness.pdf",
+      "individual_pages": 2,
+      "individual_sha256": "b85c748e0d853e9e438c4fd3f0029e293da91ca2cf2b772168413a98be619c17"
+    },
+    {
+      "path": ".codex/agents/junior-engineer.toml",
+      "sha256": "a7217c76716f313a558c1cb8cc5cfb15934898824faba1674c6eacaf54d30e7a",
+      "bytes": 6409,
+      "prefix": "doc-34",
+      "title": "Agentendefinition: Junior Engineer",
+      "group": "C",
+      "number": 34,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/junior-engineer.pdf",
+      "individual_pages": 2,
+      "individual_sha256": "c4e7734400b28caa56d3f0c4ef1537a1a54dbf544a7e2dd1b57f6faaaa144277"
+    },
+    {
+      "path": "feedback/methodik/README.md",
+      "sha256": "37a60f5366e76c29baaa86c3fe263185f03932cb2ec637df8d66ed1d394d335a",
+      "bytes": 4964,
+      "prefix": "doc-35",
+      "title": "Methodische Rückkopplung aus der Erprobung",
+      "group": "D",
+      "number": 35,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/Methodenfeedback-Verzeichnis.pdf",
+      "individual_pages": 2,
+      "individual_sha256": "ef122f706a6399ab83fff3cdef23b87e46d28c5fb3a3fbc6a97b0042aef4ab98"
+    },
+    {
+      "path": "feedback/methodik/FB-001-bewertung.md",
+      "sha256": "7c30588a09dce173bef2a86f183e2d42beb2726d1566cd2084e08811d828d2f5",
+      "bytes": 5274,
+      "prefix": "doc-36",
+      "title": "Bewertung der Quellenübernahme bei einer Neudefinition",
+      "group": "D",
+      "number": 36,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-001-bewertung.pdf",
+      "individual_pages": 2,
+      "individual_sha256": "63a893128d14431c55a1ef1f8eab43f426fe7746d08b21095d7a5ac2e2bcf336"
+    },
+    {
+      "path": "feedback/methodik/FB-002-bewertung.md",
+      "sha256": "cf1179c8729b460d425764892848f6665c8dd6a488b1e33cd8267abe09266ca5",
+      "bytes": 4367,
+      "prefix": "doc-37",
+      "title": "Bewertung von Fachbegriffen und ihrem Systembezug",
+      "group": "D",
+      "number": 37,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-002-bewertung.pdf",
+      "individual_pages": 2,
+      "individual_sha256": "ad84c2019b23b54facb137c560e2912a7644ba1675f6591ac63bbd99de46e429"
+    },
+    {
+      "path": "feedback/methodik/FB-003-bewertung.md",
+      "sha256": "1363cfa7502774abedd3f64b4b6f56b89c6884a82cfa44d1824d2a10bb91cea2",
+      "bytes": 6534,
+      "prefix": "doc-38",
+      "title": "Bewertung der frühen Quellensicherung",
+      "group": "D",
+      "number": 38,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-003-bewertung.pdf",
+      "individual_pages": 2,
+      "individual_sha256": "57a46feaea37ee17f7ddfc888e0c30afd665fd184cbf658e15ae5743dfb2afed"
+    },
+    {
+      "path": "feedback/methodik/FB-004-bewertung.md",
+      "sha256": "42a471fd82ff553bb7e79a8afb40f06f0660096383120b9545e4088b1c3863d8",
+      "bytes": 6552,
+      "prefix": "doc-39",
+      "title": "Bewertung mehrdeutiger Aufgaben und Rollen an der Systemgrenze",
+      "group": "D",
+      "number": 39,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-004-bewertung.pdf",
+      "individual_pages": 3,
+      "individual_sha256": "1dcfe1caa97861f1d7fabeba9bae7dfdf867dfda2209ddcc4859abd3d26d4667"
+    },
+    {
+      "path": "feedback/methodik/FB-005-bewertung.md",
+      "sha256": "2d060542c583585f715123f010110e39b50baf0bb888a526b2d7d14d87733b9d",
+      "bytes": 7344,
+      "prefix": "doc-40",
+      "title": "Bewertung der Trennung von Fachverhalten und Architektur",
+      "group": "D",
+      "number": 40,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-005-bewertung.pdf",
+      "individual_pages": 3,
+      "individual_sha256": "50887255a8596dca5cda4c5db936d45fdc82df02b04efce8392e0b24d16d087f"
+    },
+    {
+      "path": "feedback/methodik/FB-006-bewertung.md",
+      "sha256": "808efefb34b25e3913d0661fb1f3cc9104a6e2efb5af753122f57f7ca2a9a2d0",
+      "bytes": 5861,
+      "prefix": "doc-41",
+      "title": "Bewertung der Voraussetzungen einer Pilotempfehlung",
+      "group": "D",
+      "number": 41,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-006-bewertung.pdf",
+      "individual_pages": 2,
+      "individual_sha256": "dc9530348884f35ce81c6fb9048378211cb7622ae6368180c352c2df2b2198bf"
+    },
+    {
+      "path": "feedback/methodik/FB-007-bewertung.md",
+      "sha256": "6c1f2fd2739c55ab2a0bf74756ff9a3eb39859567875e956580e5f6fba610785",
+      "bytes": 8837,
+      "prefix": "doc-42",
+      "title": "Bewertung von Fähigkeit Nutzungspflicht und Lieferumfang",
+      "group": "D",
+      "number": 42,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-007-bewertung.pdf",
+      "individual_pages": 3,
+      "individual_sha256": "e811da74176f36aacd5d24d441fcf281fa1acb72a2a2ede79db7f3672397b454"
+    },
+    {
+      "path": "feedback/methodik/FB-008-bewertung.md",
+      "sha256": "0d9b34d3816da6a3fe69ec0f575be31b79ae55f046e9decc59af470efc98e3c8",
+      "bytes": 3403,
+      "prefix": "doc-43",
+      "title": "Bewertung konkreter Rollen in Fragen Szenarien und Kriterien",
+      "group": "D",
+      "number": 43,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-008-bewertung.pdf",
+      "individual_pages": 2,
+      "individual_sha256": "9b42c05aa0dcda685225bdddb1c13628a384a7e8be985fc0fa560b8fc7d2007e"
+    },
+    {
+      "path": "feedback/methodik/FB-009-bewertung.md",
+      "sha256": "6f7dd0acd34ba70eaa32e547315151a478ec051802b2ef25113262c2c2135bc3",
+      "bytes": 4402,
+      "prefix": "doc-44",
+      "title": "Neue Ergebnisanforderungen gegen den bisherigen Umfang prüfen",
+      "group": "D",
+      "number": 44,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-009-bewertung.pdf",
+      "individual_pages": 2,
+      "individual_sha256": "ea015cdfd5319175ab1627e88626933bdf9736c16556214b8578714e0836a245"
+    },
+    {
+      "path": "feedback/methodik/FB-010-bewertung.md",
+      "sha256": "388f6e125e5fe7f64b9505381fea468eaee6f513bbd4c7562d5553f71fc5c64e",
+      "bytes": 3276,
+      "prefix": "doc-45",
+      "title": "Bestätigungsstatus und Geltungsbereich getrennt führen",
+      "group": "D",
+      "number": 45,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-010-bewertung.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "90b0fa96939dfd0aa1a1bb08636dd7e8731a88334d44278470637e65ca047b1b"
+    },
+    {
+      "path": "feedback/methodik/FB-011-bewertung.md",
+      "sha256": "3bf6b80b272035bd0524837fa0d72d5db84d96bc5dd3925f512e7d0a9a3b9a01",
+      "bytes": 3202,
+      "prefix": "doc-46",
+      "title": "Aktives Lösungsdenken und angemessenen Systembeitrag erproben",
+      "group": "D",
+      "number": 46,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-011-bewertung.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "7c13e89b2ba36a9759b63970eaa67bb73bb3a86b5c5d07057b703b79a7d4a88f"
+    },
+    {
+      "path": "feedback/methodik/FB-012-bewertung.md",
+      "sha256": "067c9af3498d78faccc176ae76d00965a2a3fcbe4e5b2f2f9292c6fb132bf679",
+      "bytes": 2841,
+      "prefix": "doc-47",
+      "title": "Bestätigten Kern und annahmenabhängigen Entwurf getrennt ausarbeiten",
+      "group": "D",
+      "number": 47,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-012-bewertung.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "0f1c265d94a56a8142c299b5a7b94b53bc0d9d9e5d368aea5eac977715446f4f"
+    },
+    {
+      "path": "feedback/methodik/FB-013-bewertung.md",
+      "sha256": "f487ef42c429327f17a8ad9997426bc91e042758f5b19061f83aeb942e4b9afd",
+      "bytes": 4202,
+      "prefix": "doc-48",
+      "title": "Akzeptanzgegenstand und tatsächliche Vorleistungen schärfen",
+      "group": "D",
+      "number": 48,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-013-bewertung.pdf",
+      "individual_pages": 2,
+      "individual_sha256": "702630fd091452325b2de6129f84c19b97b8269d58c640b79124abe4d7c32853"
+    },
+    {
+      "path": "feedback/methodik/FB-014-bewertung.md",
+      "sha256": "9d006db26640102258ec818f7c9ea4da16af30721320b6cb4a1c8cf336f18790",
+      "bytes": 3770,
+      "prefix": "doc-49",
+      "title": "Kürze, Lesbarkeit und Folgen einer Zusammenführung prüfen",
+      "group": "D",
+      "number": 49,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-014-bewertung.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "b25119b74b0838eb9a28ca6aeec1e312dd830c091718c398f5e15aeeeb361aad"
+    },
+    {
+      "path": "feedback/methodik/FB-015-bewertung.md",
+      "sha256": "789e6c25d40d7d7fbffe49d4c8ecb6a5f15e741243c93ec40ea85cd91f59cd58",
+      "bytes": 2665,
+      "prefix": "doc-50",
+      "title": "Fachliche Identität und redaktionelle Reihenfolge unterscheiden",
+      "group": "D",
+      "number": 50,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-015-bewertung.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "99fbbe8a6e1f4933d86374507538de66efc651cdb6920a62cc5ae947670ddb02"
+    },
+    {
+      "path": "feedback/methodik/FB-016-bewertung.md",
+      "sha256": "30ea5f6b5f070ef6dbcdba2917faf006f2cd39902fe61fbb37a8dcaf06a62647",
+      "bytes": 3221,
+      "prefix": "doc-51",
+      "title": "Bewusst grobe Fähigkeitsbeschreibungen als Entwurf führen",
+      "group": "D",
+      "number": 51,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-016-bewertung.pdf",
+      "individual_pages": 1,
+      "individual_sha256": "7bd104e7aa959c13993b2ae0f5396ae09fd77aed19176d9cb45c36640dee2bbe"
+    },
+    {
+      "path": "feedback/methodik/FB-017-bewertung.md",
+      "sha256": "0b0d171597e290a0793d3ff1e1e02bbdddbe7b0cbce315b91e624030ae31f89d",
+      "bytes": 5723,
+      "prefix": "doc-52",
+      "title": "Reviewer-Eingaben, Werkzeugangebot und tatsächliche Zugriffe unterscheiden",
+      "group": "D",
+      "number": 52,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-017-bewertung.pdf",
+      "individual_pages": 2,
+      "individual_sha256": "dda34ac4db7140835966d37e573a5742243fdddc4f8998c4febc15835db46c04"
+    },
+    {
+      "path": "feedback/methodik/FB-018-bewertung.md",
+      "sha256": "7476d8a8cf6e58f7c66b4c12dea3e0be17c9cf2da8c38966b009d71ba84771ad",
+      "bytes": 4628,
+      "prefix": "doc-53",
+      "title": "Unterstützte Operation, erforderlichen Zustand und Durchsetzungszeitpunkt trennen",
+      "group": "D",
+      "number": 53,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-018-bewertung.pdf",
+      "individual_pages": 2,
+      "individual_sha256": "af2e853ff04c4751990fd5717e79d43c5d7d103e96e823dc46be434b499e96e7"
+    },
+    {
+      "path": "feedback/methodik/FB-019-bewertung.md",
+      "sha256": "df442409b7bf124320b1b1ceaf04cb43274624f7f86766525438760606635866",
+      "bytes": 4437,
+      "prefix": "doc-54",
+      "title": "Folgen neuer Varianten auf Fallregeln, Defaults und Ergebnisse prüfen",
+      "group": "D",
+      "number": 54,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/FB-019-bewertung.pdf",
+      "individual_pages": 2,
+      "individual_sha256": "a89dda10a5ec19944820d742cfd38cde89ea27454ee8d276cd514c13dfe70df0"
+    },
+    {
+      "path": "memory.md",
+      "sha256": "28fbe4b43f7e037649bb9f256921b38a09b09b580e96031d4cd886a8686b5b9b",
+      "bytes": 31895,
+      "prefix": "doc-55",
+      "title": "Projektgedächtnis für das Requirements Engineering Playbook",
+      "group": "E",
+      "number": 55,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/memory.pdf",
+      "individual_pages": 8,
+      "individual_sha256": "d9e805c1a40d1fc86f08d450045065f1c6312f5c1e958e7af9394305f4439701"
+    },
+    {
+      "path": "agentic_engineering_workshop_factual_transcript_en.md",
+      "sha256": "6e28e762f70b84e6e220b2220aa1da9d0d10e80841912b5adf5a23f2ef28551d",
+      "bytes": 26223,
+      "prefix": "doc-56",
+      "title": "The Agentic Engineering Playbook - Condensed Factual Transcript",
+      "group": "F",
+      "number": 56,
+      "individual_pdf": "output/pdf/Agentic-RE-2026-12-12/Workshop-Transkript-EN.pdf",
+      "individual_pages": 8,
+      "individual_sha256": "eee789955a22441b14954207995f3a615361e913edbad4da7383732596a286a2"
+    }
+  ],
+  "source_start_pages": {
+    "kurzfassung.md": 2,
+    "README.md": 8,
+    "playbook.md": 11,
+    "arbeitsoptionen.md": 23,
+    "vertiefung.md": 25,
+    "fachliches-gesamtbild.md": 28,
+    "domain-model.md": 32,
+    "fachmodelle.md": 35,
+    "pbi-qualitaet.md": 39,
+    "pbi-abhaengigkeiten.md": 44,
+    "decisions/README.md": 47,
+    "decisions/DEC-001-repository-als-fuehrende-ablage.md": 51,
+    "decisions/DEC-003-fachmodelle-fortschreiben.md": 52,
+    "decisions/DEC-007-product-owner-benennen.md": 53,
+    "decisions/DEC-009-decision-records-fuehren.md": 54,
+    "decisions/DEC-010-pbi-qualitaet-und-abhaengigkeiten.md": 55,
+    "decisions/DEC-011-sollzustaende-und-testfaelle.md": 56,
+    "decisions/DEC-012-methodik-und-produkt-trennen.md": 57,
+    "decisions/DEC-013-gesamtschau-nach-antworten.md": 58,
+    "decisions/DEC-014-vom-groben-zum-detail.md": 59,
+    "decisions/DEC-015-loesungswege-hinterfragen.md": 60,
+    "decisions/DEC-016-fachliches-mindestbild.md": 62,
+    "decisions/DEC-017-produktunabhaengiges-playbook.md": 63,
+    "templates/pbi.md": 64,
+    "templates/pbi-abhaengigkeit.md": 65,
+    "decisions/template.md": 66,
+    "junior-review.md": 67,
+    "templates/junior-reviewauftrag.md": 72,
+    "agents-and-skills.md": 73,
+    "AGENTS.md": 77,
+    ".agents/skills/plan-work/SKILL.md": 81,
+    ".agents/skills/groom-backlog/SKILL.md": 83,
+    ".agents/skills/check-readiness/SKILL.md": 85,
+    ".codex/agents/junior-engineer.toml": 87,
+    "feedback/methodik/README.md": 89,
+    "feedback/methodik/FB-001-bewertung.md": 91,
+    "feedback/methodik/FB-002-bewertung.md": 93,
+    "feedback/methodik/FB-003-bewertung.md": 95,
+    "feedback/methodik/FB-004-bewertung.md": 97,
+    "feedback/methodik/FB-005-bewertung.md": 100,
+    "feedback/methodik/FB-006-bewertung.md": 103,
+    "feedback/methodik/FB-007-bewertung.md": 105,
+    "feedback/methodik/FB-008-bewertung.md": 108,
+    "feedback/methodik/FB-009-bewertung.md": 110,
+    "feedback/methodik/FB-010-bewertung.md": 112,
+    "feedback/methodik/FB-011-bewertung.md": 113,
+    "feedback/methodik/FB-012-bewertung.md": 114,
+    "feedback/methodik/FB-013-bewertung.md": 115,
+    "feedback/methodik/FB-014-bewertung.md": 117,
+    "feedback/methodik/FB-015-bewertung.md": 118,
+    "feedback/methodik/FB-016-bewertung.md": 119,
+    "feedback/methodik/FB-017-bewertung.md": 120,
+    "feedback/methodik/FB-018-bewertung.md": 122,
+    "feedback/methodik/FB-019-bewertung.md": 124,
+    "memory.md": 126,
+    "agentic_engineering_workshop_factual_transcript_en.md": 134
+  },
+  "headings": [
+    {
+      "title": "Das Playbook auf drei Seiten",
+      "page": 2,
+      "key": "doc-01"
+    },
+    {
+      "title": "TEIL A · Arbeitsmodell und fachliche Orientierung",
+      "page": 8,
+      "key": "part-A"
+    },
+    {
+      "title": "2. Agentic Requirements Engineering Playbook",
+      "page": 8,
+      "key": "doc-02"
+    },
+    {
+      "title": "3. Playbook für Agentic Requirements Engineering",
+      "page": 11,
+      "key": "doc-03"
+    },
+    {
+      "title": "4. Arbeitsoptionen für die Zusammenarbeit",
+      "page": 23,
+      "key": "doc-04"
+    },
+    {
+      "title": "5. Vom Gesamtbild zu prüfbaren Anforderungen",
+      "page": 25,
+      "key": "doc-05"
+    },
+    {
+      "title": "6. Fachliches Gesamtbild vor der Vertiefung",
+      "page": 28,
+      "key": "doc-06"
+    },
+    {
+      "title": "7. Begriffsmodell für Agentic Requirements Engineering",
+      "page": 32,
+      "key": "doc-07"
+    },
+    {
+      "title": "8. Fachmodelle und Geschäftsvorfälle fortlaufend pflegen",
+      "page": 35,
+      "key": "doc-08"
+    },
+    {
+      "title": "9. Qualitätsprofil für Akzeptanzkriterien und PBI Beschreibung",
+      "page": 39,
+      "key": "doc-09"
+    },
+    {
+      "title": "10. Abhängigkeiten zwischen PBIs erfassen und sichtbar machen",
+      "page": 44,
+      "key": "doc-10"
+    },
+    {
+      "title": "TEIL B · Entscheidungen zur Methode",
+      "page": 47,
+      "key": "part-B"
+    },
+    {
+      "title": "11. Decision Records für das Requirements Engineering Playbook",
+      "page": 47,
+      "key": "doc-11"
+    },
+    {
+      "title": "12. DEC-001 Repository zunächst als führende Ablage",
+      "page": 51,
+      "key": "doc-12"
+    },
+    {
+      "title": "13. DEC-003 Domänenmodell und Objektmodell gemeinsam fortschreiben",
+      "page": 52,
+      "key": "doc-13"
+    },
+    {
+      "title": "14. DEC-007 Für jedes Vorhaben einen Product Owner benennen",
+      "page": 53,
+      "key": "doc-14"
+    },
+    {
+      "title": "15. DEC-009 Wesentliche Entscheidungen als Decision Records führen",
+      "page": 54,
+      "key": "doc-15"
+    },
+    {
+      "title": "16. DEC-010 Qualitätsprofil und sichtbare PBI Abhängigkeiten führen",
+      "page": 55,
+      "key": "doc-16"
+    },
+    {
+      "title": "17. DEC-011 Sollzustände und Testfälle für Akzeptanzkriterien beschreiben",
+      "page": 56,
+      "key": "doc-17"
+    },
+    {
+      "title": "18. DEC-012 Methodik und Produktergebnisse getrennt führen",
+      "page": 57,
+      "key": "doc-18"
+    },
+    {
+      "title": "19. DEC-013 Abschaltbare Gesamtschau nach beantworteten Fragen",
+      "page": 58,
+      "key": "doc-19"
+    },
+    {
+      "title": "20. DEC-014 Schichtweise vom Groben zum Detail arbeiten",
+      "page": 59,
+      "key": "doc-20"
+    },
+    {
+      "title": "21. DEC-015 Lösungswege aktiv hinterfragen und Alternativen anbieten",
+      "page": 60,
+      "key": "doc-21"
+    },
+    {
+      "title": "22. DEC-016 Fachliches Mindestbild vor der Vertiefung",
+      "page": 62,
+      "key": "doc-22"
+    },
+    {
+      "title": "23. DEC-017 Das Playbook vollständig produktunabhängig führen",
+      "page": 63,
+      "key": "doc-23"
+    },
+    {
+      "title": "TEIL C · Vorlagen, Arbeitsregeln und wiederverwendbare Rollen",
+      "page": 64,
+      "key": "part-C"
+    },
+    {
+      "title": "24. PBI ID und Titel",
+      "page": 64,
+      "key": "doc-24"
+    },
+    {
+      "title": "25. DEP ID und Gegenstand der Vorleistung",
+      "page": 65,
+      "key": "doc-25"
+    },
+    {
+      "title": "26. ID und Gegenstand der Entscheidung",
+      "page": 66,
+      "key": "doc-26"
+    },
+    {
+      "title": "27. Junior Engineer: PBIs mit Feature-Kontext unvoreingenommen prüfen",
+      "page": 67,
+      "key": "doc-27"
+    },
+    {
+      "title": "28. Auftrag für den Junior Engineer",
+      "page": 72,
+      "key": "doc-28"
+    },
+    {
+      "title": "29. Auswahl und Anpassung der Webinar Agents und Skills",
+      "page": 73,
+      "key": "doc-29"
+    },
+    {
+      "title": "30. Arbeitsregeln für das Requirements Engineering Playbook",
+      "page": 77,
+      "key": "doc-30"
+    },
+    {
+      "title": "31. Requirements Arbeit planen",
+      "page": 81,
+      "key": "doc-31"
+    },
+    {
+      "title": "32. Bestehende PBIs klären und überarbeiten",
+      "page": 83,
+      "key": "doc-32"
+    },
+    {
+      "title": "33. Umsetzungsreife prüfen",
+      "page": 85,
+      "key": "doc-33"
+    },
+    {
+      "title": "34. Agentendefinition: Junior Engineer",
+      "page": 87,
+      "key": "doc-34"
+    },
+    {
+      "title": "TEIL D · Methodische Erkenntnisse aus der Erprobung",
+      "page": 89,
+      "key": "part-D"
+    },
+    {
+      "title": "35. Methodische Rückkopplung aus der Erprobung",
+      "page": 89,
+      "key": "doc-35"
+    },
+    {
+      "title": "36. Bewertung der Quellenübernahme bei einer Neudefinition",
+      "page": 91,
+      "key": "doc-36"
+    },
+    {
+      "title": "37. Bewertung von Fachbegriffen und ihrem Systembezug",
+      "page": 93,
+      "key": "doc-37"
+    },
+    {
+      "title": "38. Bewertung der frühen Quellensicherung",
+      "page": 95,
+      "key": "doc-38"
+    },
+    {
+      "title": "39. Bewertung mehrdeutiger Aufgaben und Rollen an der Systemgrenze",
+      "page": 97,
+      "key": "doc-39"
+    },
+    {
+      "title": "40. Bewertung der Trennung von Fachverhalten und Architektur",
+      "page": 100,
+      "key": "doc-40"
+    },
+    {
+      "title": "41. Bewertung der Voraussetzungen einer Pilotempfehlung",
+      "page": 103,
+      "key": "doc-41"
+    },
+    {
+      "title": "42. Bewertung von Fähigkeit Nutzungspflicht und Lieferumfang",
+      "page": 105,
+      "key": "doc-42"
+    },
+    {
+      "title": "43. Bewertung konkreter Rollen in Fragen Szenarien und Kriterien",
+      "page": 108,
+      "key": "doc-43"
+    },
+    {
+      "title": "44. Neue Ergebnisanforderungen gegen den bisherigen Umfang prüfen",
+      "page": 110,
+      "key": "doc-44"
+    },
+    {
+      "title": "45. Bestätigungsstatus und Geltungsbereich getrennt führen",
+      "page": 112,
+      "key": "doc-45"
+    },
+    {
+      "title": "46. Aktives Lösungsdenken und angemessenen Systembeitrag erproben",
+      "page": 113,
+      "key": "doc-46"
+    },
+    {
+      "title": "47. Bestätigten Kern und annahmenabhängigen Entwurf getrennt ausarbeiten",
+      "page": 114,
+      "key": "doc-47"
+    },
+    {
+      "title": "48. Akzeptanzgegenstand und tatsächliche Vorleistungen schärfen",
+      "page": 115,
+      "key": "doc-48"
+    },
+    {
+      "title": "49. Kürze, Lesbarkeit und Folgen einer Zusammenführung prüfen",
+      "page": 117,
+      "key": "doc-49"
+    },
+    {
+      "title": "50. Fachliche Identität und redaktionelle Reihenfolge unterscheiden",
+      "page": 118,
+      "key": "doc-50"
+    },
+    {
+      "title": "51. Bewusst grobe Fähigkeitsbeschreibungen als Entwurf führen",
+      "page": 119,
+      "key": "doc-51"
+    },
+    {
+      "title": "52. Reviewer-Eingaben, Werkzeugangebot und tatsächliche Zugriffe unterscheiden",
+      "page": 120,
+      "key": "doc-52"
+    },
+    {
+      "title": "53. Unterstützte Operation, erforderlichen Zustand und Durchsetzungszeitpunkt trennen",
+      "page": 122,
+      "key": "doc-53"
+    },
+    {
+      "title": "54. Folgen neuer Varianten auf Fallregeln, Defaults und Ergebnisse prüfen",
+      "page": 124,
+      "key": "doc-54"
+    },
+    {
+      "title": "TEIL E · Projektgedächtnis und offener Klärungsstand",
+      "page": 126,
+      "key": "part-E"
+    },
+    {
+      "title": "55. Projektgedächtnis für das Requirements Engineering Playbook",
+      "page": 126,
+      "key": "doc-55"
+    },
+    {
+      "title": "TEIL F · Grundlagenanhang: Workshop-Mitschrift",
+      "page": 134,
+      "key": "part-F"
+    },
+    {
+      "title": "56. The Agentic Engineering Playbook - Condensed Factual Transcript",
+      "page": 134,
+      "key": "doc-56"
+    },
+    {
+      "title": "Quellenverzeichnis und Dateistand",
+      "page": 142,
+      "key": "sources"
+    }
+  ],
+  "diagrams": [
+    {
+      "file": "vertiefung.md",
+      "index": 0,
+      "code": "flowchart TD\n  A[\"1 Ziel und Systemkontext\"] -->|gibt Richtung und Grenze| B[\"2 Fachliches Gesamtbild\"]\n  B -->|verortet den Ausschnitt| C[\"3 End-to-End-Ablauf\"]\n  C -->|begründet Teilergebnisse| D[\"4 Features und PBI-Ergebnisse\"]\n  D -->|wird prüfbar durch| E[\"5 Kriterien und Testfälle\"]\n  E -->|gemeinsam abgleichen| F[\"6 Gesamtabdeckung und Übergabe\"]\n  F -.->|Lücken oder Widersprüche zurückführen| B\n  E -.->|neues Funktionsziel zurückführen| C",
+      "id": "diagram-01"
+    },
+    {
+      "file": "pbi-abhaengigkeiten.md",
+      "index": 0,
+      "code": "flowchart TD\n  A[\"EX-PBI-01: liefert Ergebnis X\"] -->|EX-DEP-01: für Integration, offen| C[\"EX-PBI-03: nutzt X und Y\"]\n  B[\"EX-PBI-02: liefert Ergebnis Y\"] -->|EX-DEP-02: für Abnahme, offen| C",
+      "id": "diagram-02"
+    },
+    {
+      "file": "domain-model.md",
+      "index": 0,
+      "code": "flowchart TD\n  E[Epic] -->|bündelt| F[Feature]\n  F -->|bündelt| P[PBI]\n  P -->|wird umgesetzt durch| T[Task]\n  P -->|wird abgenommen anhand von| A[Akzeptanzkriterien]\n  S[Quellen und Fachmodelle] -->|begründen| R[Anforderungen und Regeln]\n  R -->|werden abgedeckt durch| P\n  Q[Questions] -.->|klären oder blockieren| R\n  D[\"Decision Records einschließlich ADRs\"] -.->|begründen Vorgaben für| P",
+      "id": "diagram-03"
+    },
+    {
+      "file": "fachliches-gesamtbild.md",
+      "index": 0,
+      "code": "flowchart TD\n  Z[\"Ziel, Nutzen und Umfang\"] -->|geben Richtung und Grenze| K[\"Systemkontext und Fähigkeiten\"]\n  K -->|fachliche Gegenstände| O[\"Objektlandkarte\"]\n  K -->|Nutzenpfade und Beteiligte| A[\"Grobe Ablaufübersicht\"]\n  O -->|Objekte und Beziehungen abgleichen| P[\"Gemeinsame Plausibilitätsprüfung\"]\n  A -->|Ergebnisse und Übergaben abgleichen| P\n  P -->|ausreichender Zusammenhang| V[\"Ausgewählten Ablauf vertiefen\"]\n  P -.->|fehlende Grundlagen zurückführen| Z",
+      "id": "diagram-04"
+    },
+    {
+      "file": "agents-and-skills.md",
+      "index": 0,
+      "code": "flowchart TD\n  P[\"plan-work: neue Arbeit planen\"] -->|liefert Entwürfe für| G[\"groom-backlog: Anforderungen überarbeiten\"]\n  G -->|lässt prüfen| C[\"check-readiness: nur prüfen\"]\n  C -->|liefert Befunde an| G\n  G -->|Feature mit PBIs und AK| J[\"junior-engineer: neuer Review ohne Memory\"]\n  J -->|Befundbericht| M[\"Mensch und beauftragende Session\"]\n  M -->|gemeinsam beauftragte Klärungen| G",
+      "id": "diagram-05"
+    },
+    {
+      "file": "decisions/README.md",
+      "index": 0,
+      "code": "flowchart TD\n  Q[\"Question, Kontext und getroffene Entscheidung\"] -->|Assistent erkennt| C[\"DR-Kandidat\"]\n  C -->|Aufnahmefrage| B[\"Zustimmung zur Dokumentation\"]\n  B -->|anlegen| D[\"Decision Record\"]\n  X[\"Konkreter Anlageauftrag\"] -->|direkt umsetzen| D\n  A[\"ADR\"] -.->|Spezialfall Architektur| D\n  D -->|begründet Vorgaben für| P[\"Modelle, Regeln und PBIs\"]\n  D -->|bei neuer Entscheidung und beauftragter Dokumentation| N[\"Nachfolgenden Record\"]",
+      "id": "diagram-06"
+    },
+    {
+      "file": "feedback/methodik/FB-004-bewertung.md",
+      "index": 0,
+      "code": "flowchart TD\n  S[\"Text und visuelle Quellen\"] -->|je Aussage prüfen| P[\"Aussage einordnen\"]\n  P -->|Reichweite| G[\"Geltungsbereich und Bedingungen\"]\n  P -->|Evidenz und Entscheidung| B[\"Beleg und Bestätigungsstatus\"]\n  G -->|begrenzt| V[\"Zulässige Verwendung mit Quellenbezug\"]\n  B -->|begründet| V\n  P -->|Unklarheiten| Q[\"Question und gegebenenfalls Entscheidung\"]",
+      "id": "diagram-07"
+    },
+    {
+      "file": "feedback/methodik/FB-007-bewertung.md",
+      "index": 0,
+      "code": "flowchart TD\n  A[\"Aussage zu einer Fähigkeit\"] -->|Systemverhalten| F[\"Was muss möglich sein?\"]\n  A -->|fachliche Vorbedingung| N[\"Was muss in welcher Phase getan werden?\"]\n  A -->|Lieferentscheidung| L[\"Welcher Lieferumfang und Nutzenabschluss?\"]",
+      "id": "diagram-08"
+    },
+    {
+      "file": "feedback/methodik/FB-006-bewertung.md",
+      "index": 0,
+      "code": "flowchart TD\n  E[\"Pilotempfehlung\"] -->|begründet durch| N[\"Bestätigter Nutzenabschluss\"]\n  E -->|berücksichtigt| V[\"Benötigte Voraussetzungen\"]\n  E -->|berücksichtigt| R[\"Feedbackzugang und sichtbarer Nutzen\"]\n  V -->|für die Fachklärung| F[\"Fachlich abgestimmte Beispiele\"]\n  V -->|für die spätere Ausführung| T[\"Lauffähige Daten und Vorleistungen\"]\n  F -->|darauf prüfen| A[\"Verfügbarkeit und Vorbereitungsaufwand\"]\n  T -->|darauf prüfen| A",
+      "id": "diagram-09"
+    }
+  ],
+  "unsupported_ast": {},
+  "link_fallbacks": [],
+  "checked_text_fragments": 4266,
+  "layout_check": {
+    "documents": 57,
+    "pages_checked": 280,
+    "summary_pages": [
+      2,
+      3,
+      4
+    ],
+    "rendered_diagrams_per_edition": 9,
+    "issues": [],
+    "contact_sheets": 11
+  },
+  "zip": "output/pdf/Agentic-RE-2026-12-12-PDFs.zip"
+}
