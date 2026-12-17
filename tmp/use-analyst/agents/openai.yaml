@@ -1,0 +1,4 @@
+interface:
+  display_name: "Analysten nutzen"
+  short_description: "Projektgebundenen GitLab-Analysten über Botzugang verwenden"
+  default_prompt: "Nutze $use-analyst und verbinde den Analysten über die lokale .env.analyst dieses Fachprojekts."

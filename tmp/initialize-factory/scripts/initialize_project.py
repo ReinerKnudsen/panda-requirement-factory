@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Plan/apply the local, non-destructive part of a Factory initialization."""
+from __future__ import annotations
+
+import argparse
+import json
+import hashlib
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+from urllib.parse import urlsplit
+
+BEGIN = '<!-- requirement-factory:start -->'
+END = '<!-- requirement-factory:end -->'
+BLOCK = f'''{BEGIN}
+## Requirement Factory
+
+Bei „Initialisiere die Factory“ den verfügbaren Skill `initialize-factory` nutzen.
+Für Requirements-Arbeit zuerst `factory.md` lesen und die dort gebundene
+Methodenversion verwenden. Fachwissen bleibt in diesem Projekt. Der konkrete
+Auftrag benennt Issue und erlaubte Änderungen; die Initialisierung startet
+weder Featureanalyse noch weitere Worker oder Implementierung.
+{END}
+'''
+
+
+def git(root: Path, *args: str) -> str:
+    return subprocess.check_output(
+        ['git', '-C', str(root), *args], text=True, stderr=subprocess.PIPE
+    ).strip()
+
+
+def checked_url(value: str) -> str:
+    parsed = urlsplit(value)
+    if parsed.scheme not in ('https', 'http', 'ssh') or not parsed.hostname:
+        raise ValueError('Projekt-URL muss eine vollständige GitLab-URL sein.')
+    if parsed.password or (parsed.username and parsed.scheme != 'ssh'):
+        raise ValueError('Keine Zugangsdaten in der Projekt-URL hinterlegen.')
+    if parsed.query or parsed.fragment:
+        raise ValueError('Projekt-URL ohne Query oder Fragment angeben.')
+    return value.rstrip('/')
+
+
+def cell(value: str) -> str:
+    return str(value).replace('|', r'\|').replace('\n', ' ').replace('\r', ' ')
+
+
+def table_value(text: str, key: str) -> str | None:
+    for line in text.splitlines():
+        columns = line.split('|')
+        if len(columns) >= 4 and columns[1].strip() == key:
+            return columns[2].strip()
+    return None
+
+
+def safe_target(root: Path, relative: str) -> Path:
+    target = root / relative
+    for part in (target, *target.parents):
+        if part == root:
+            break
+        if part.is_symlink():
+            raise ValueError(f'Zielpfad enthält einen symbolischen Link: {relative}')
+    if target.exists() and not target.is_file():
+        raise ValueError(f'Ziel ist keine reguläre Datei: {relative}')
+    return target
+
+
+def plan(project: Path, factory: Path, revision: str, url: str, context: dict) -> dict:
+    project, factory = project.resolve(), factory.resolve()
+    if project == factory:
+        raise ValueError('Initialisierung nur im Fachprojekt, nicht im Methodenrepository.')
+    if Path(git(project, 'rev-parse', '--show-toplevel')).resolve() != project:
+        raise ValueError('Als Projektpfad die Wurzel des Git-Checkouts verwenden.')
+    if revision.startswith('-'):
+        raise ValueError('Ungültige Factory-Referenz.')
+    commit = git(factory, 'rev-parse', '--verify', f'{revision}^{{commit}}')
+    url = checked_url(url)
+    factory_url = git(factory, 'remote', 'get-url', 'origin')
+    # Reject credential-bearing URLs rather than recording them in a project file.
+    if '://' in factory_url:
+        checked_url(factory_url)
+    template = git(factory, 'show', f'{commit}:.gitlab/issue_templates/Feature.md') + '\n'
+    config = git(factory, 'show', f'{commit}:templates/factory-projekt.md') + '\n'
+    values = {
+        '<URL des Methodenrepositorys>': factory_url,
+        '<vollständige Commit-ID; bei Änderung bewusst aktualisieren>': commit,
+        '<Ablage mit genau diesem Stand>': f'{factory}; versioniert lesen mit git show {commit}:PFAD',
+        '<Projekt-URL>': url,
+        '<Personen und @Kennungen>': context.get('res', 'Offen – im Fachprojekt zu benennen'),
+        '<benannte Person und Kontakt>': context.get('po', 'Offen – im Fachprojekt zu benennen'),
+        '<Session-Zuordnung und tatsächlicher GitLab-Verfasser>': context.get('analyst', 'Offen – beim ersten Lauf zuordnen'),
+        '<vorhandene Fundstelle oder offen>': context.get('overview', 'Offen'),
+        '<vorhandene Datei, z. B. domain-model.md, oder anzulegende Fundstelle>': context.get('domain_model', 'Offen – vorhandene Fundstelle zuerst prüfen'),
+        '<vorhandene Datei, z. B. object-model.md, oder anzulegende Fundstelle>': context.get('object_model', 'Offen – vorhandene Fundstelle zuerst prüfen'),
+        '<vorhandenes Register oder festgelegte führende Abschnitte; IDs vor Vergabe prüfen>': context.get('questions', 'Offen – vorhandene Register zuerst prüfen'),
+        '<vorhandene Verzeichnisse beziehungsweise Index oder offen>': context.get('decisions_sources', 'Offen'),
+    }
+    for key, value in values.items():
+        if key not in config:
+            raise ValueError(f'Projektvorlage unterstützt erwartetes Feld nicht: {key}')
+        config = config.replace(key, cell(value))
+    changes, conflicts, preserved = {}, [], []
+    config_path = safe_target(project, 'factory.md')
+    if config_path.exists():
+        current = config_path.read_text()
+        if table_value(current, 'Verwendeter Factory-Commit') != commit or table_value(current, 'GitLab-Arbeitsprojekt') != url or table_value(current, 'Factory-Repository') != factory_url:
+            conflicts.append('factory.md: vorhandene Bindung zuerst prüfen; kein automatischer Versionswechsel')
+        else:
+            preserved.append('factory.md')
+    else:
+        changes['factory.md'] = config
+    template_name = '.gitlab/issue_templates/Feature.md'
+    target = safe_target(project, template_name)
+    if target.exists() and target.read_text().rstrip() != template.rstrip():
+        template_name = '.gitlab/issue_templates/Feature-Factory.md'
+        target = safe_target(project, template_name)
+    if target.exists():
+        if target.read_text().rstrip() != template.rstrip():
+            conflicts.append(f'{template_name}: bestehende abweichende Vorlage bleibt erhalten')
+        else:
+            preserved.append(template_name)
+    else:
+        changes[template_name] = template
+    agents = safe_target(project, 'AGENTS.md')
+    existing = agents.read_text() if agents.exists() else ''
+    if BEGIN in existing or END in existing:
+        if existing.count(BEGIN) != 1 or existing.count(END) != 1:
+            conflicts.append('AGENTS.md: uneindeutige Factory-Markierungen')
+        else:
+            block = re.search(re.escape(BEGIN) + r'.*?' + re.escape(END), existing, re.S)
+            if not block or block.group().strip() != BLOCK.strip():
+                conflicts.append('AGENTS.md: vorhandenen Factory-Einstieg zuerst abgleichen')
+            else:
+                preserved.append('AGENTS.md')
+    else:
+        changes['AGENTS.md'] = existing.rstrip() + ('\n\n' if existing.strip() else '') + BLOCK
+    return {'project': str(project), 'factory_commit': commit, 'template': template_name,
+            'changes': changes, 'preserved': preserved, 'conflicts': conflicts,
+            'expected': {name: hashlib.sha256((project / name).read_bytes()).hexdigest()
+                         if (project / name).exists() else None for name in changes}}
+
+
+def apply(result: dict) -> None:
+    if result['conflicts']:
+        raise ValueError('Lokale Konflikte vor Änderungen auflösen.')
+    root = Path(result['project'])
+    for relative, expected in result['expected'].items():
+        target = safe_target(root, relative)
+        actual = hashlib.sha256(target.read_bytes()).hexdigest() if target.exists() else None
+        if actual != expected:
+            raise ValueError(f'Zwischenzeitliche Änderung erhalten: {relative}')
+    for relative, content in result['changes'].items():
+        target = safe_target(root, relative)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=target.parent, delete=False) as out:
+            out.write(content)
+            temporary = Path(out.name)
+        os.chmod(temporary, (target.stat().st_mode & 0o777) if target.exists() else 0o644)
+        temporary.replace(target)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--project-root', required=True, type=Path)
+    parser.add_argument('--project-url', required=True)
+    parser.add_argument('--factory-root', required=True, type=Path)
+    parser.add_argument('--factory-ref', required=True)
+    parser.add_argument('--context-json', type=Path)
+    parser.add_argument('--apply', action='store_true')
+    args = parser.parse_args()
+    try:
+        context = json.loads(args.context_json.read_text()) if args.context_json else {}
+        if not isinstance(context, dict):
+            raise ValueError('Kontext muss ein JSON-Objekt sein.')
+        result = plan(args.project_root, args.factory_root, args.factory_ref, args.project_url, context)
+        if args.apply:
+            apply(result)
+        report = {k: v for k, v in result.items() if k != 'expected'}
+        report.update({'changes': list(result['changes']), 'applied': args.apply and not result['conflicts']})
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 2 if result['conflicts'] else 0
+    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+        # Do not print commands or subprocess stderr, which could contain remote credentials.
+        print(json.dumps({'error': str(error) if isinstance(error, ValueError) else type(error).__name__}, ensure_ascii=False))
+        return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main())

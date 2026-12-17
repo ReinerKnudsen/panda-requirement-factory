@@ -1,0 +1,34 @@
+---
+name: use-analyst
+description: Verbindet und nutzt den projektgebundenen Requirements-Analysten mit einem vorhandenen Bot-Token in der lokalen .env.analyst. Bei „Verbinde den Analysten“, „Nutze den Analysten“ oder ausdrücklich beauftragter Featureanalyse über den Bot verwenden. Erhält die persönliche GitLab-Anmeldung und richtet keinen dauerhaften Lauf ein.
+---
+
+# Projektgebundenen Analysten verwenden
+
+Lies lokale Arbeitsregeln und `factory.md`. Ermittle das eindeutig beauftragte Fachprojekt, den gebundenen Methodenstand und gegebenenfalls das benannte Feature-Issue. Die Rollen- und Dialogregeln aus `requirement-factory.md`, `feature-vorgang.md` und `arbeitsoptionen.md` gelten. Produktwissen bleibt im Fachprojekt. Die Definition allein startet keinen zusätzlichen Agenten.
+
+## Lokalen Zugang verbinden
+
+- Verwende ausschließlich `GITLAB_ANALYST_TOKEN` aus der projektlokalen `.env.analyst` für die Analysten-API. Die Datei weder mit `cat`/Ausgabewerkzeugen anzeigen noch als Shellskript sourcen, importieren oder an einen Kommentar anhängen. Keine persönlichen Tokens oder Passwortmanager als Ersatz verwenden.
+- Prüfe ohne Inhaltsausgabe, dass die Datei nicht versioniert und tatsächlich ignoriert ist. Ergänze bei Bedarf den exakten Eintrag `.env.analyst` in `.gitignore`, ohne vorhandene Regeln zu ersetzen. Wenn die Datei bereits versioniert wurde, vor weiterem Zugriff den konkreten Befund und die nötige Behandlung melden. Auf POSIX-Systemen darf die Session im Verbindungsauftrag die lokalen Dateirechte auf `0600` begrenzen; unter Windows passende Benutzer-ACLs verwenden.
+- Führe `python3 scripts/analyst_gitlab.py --project-root <checkout> --project-url <kanonische-projekt-url> check` relativ zu diesem Skill aus. Der Helfer liest den Token programmgesteuert und nutzt ihn ausschließlich im HTTPS-Header an GitLab. Er verwendet weder `glab auth login` noch die persönliche Standardanmeldung und folgt keinen Weiterleitungen.
+- Die Prüfung muss einen Projektbot genau dieses Projekts zeigen. Kein Rückfall auf menschliche Identität bei Fehlern. Das Ergebnis belegt Identität und Lesezugriff, noch keinen erfolgreichen Schreibzugriff. Kein Testkommentar ohne entsprechenden Auftrag.
+- Bei erfolgreicher Verbindung darf der ausdrückliche Verbindungsauftrag in `factory.md` den tatsächlichen Botnamen, seine numerische Benutzer-ID und die nicht geheime Zugangsreferenz `.env.analyst / GITLAB_ANALYST_TOKEN` ergänzen. Keine Geheimnisse, absoluten privaten Pfade oder andere Produktdateien committen. Falls Dateien geändert werden, einen begrenzten MR nach den vorhandenen Projektregeln vorbereiten und aktivieren; aus dem bloßen Zugangstest keine pauschale Merge-Erlaubnis ableiten.
+
+## Beauftragte Analyse ausführen
+
+Arbeite nur am benannten Feature und mit den relevanten zugänglichen Projektgrundlagen. Entwickle einen zusammenhängenden fachlichen Entwurf, erkenne Lücken, Widersprüche und gedankliche Verengungen und biete konkrete Alternativen auf der passenden Ebene an. Pflege bestätigte Aussagen und sichtbare AN-IDs. Kein umfangreiches Eingabeformular an den RE auslagern.
+
+Für alle GitLab-Issue-Zugriffe als Analyst den Helfer verwenden; kein gewöhnlicher Connector mit persönlicher Identität als Schreibersatz. Die Befehle nach den globalen Parametern sind:
+
+- `show <iid>`: Beschreibung und `updated_at` lesen.
+- `comments <iid> --page <n>`: Kommentare lesen; bei `may_have_more` die nächste Seite prüfen.
+- `comment <iid> --body-file <textdatei>`: beauftragten Kommentar unter der geprüften Botidentität senden.
+- `describe <iid> --body-file <textdatei> --expected-updated-at <gelesener-stand>`: Beschreibung nach erneuter Standprüfung fortschreiben. Der Client-Vergleich ist keine atomare Serversperre; Schreibsession pro Issue koordinieren.
+- `labels <iid> --add <name> --remove <name>`: nur beauftragte Phasenwechsel; andere Labels erhalten.
+
+Die Textdateien liegen im Fachprojekt oder dessen erlaubtem temporärem Bereich und enthalten keine Zugangsdaten. Ein Kommentar darf nicht das Token enthalten; der Helfer verweigert solche Beiträge. Er verwaltet keine Benutzer, Tokens, Repository-Dateien oder Merge Requests.
+
+Mehrere Fragen dürfen als fokussierte Runde gestellt werden. Warte vor der nächsten Verarbeitung auf den ausdrücklichen RE-Fortsetzungsauftrag, auch bei unvollständigen Antworten. Das Feature bleibt in `RE-Analyse`. Designerstart, Implementierung und automatische Kommentarüberwachung sind keine Folge dieses Zugangsauftrags.
+
+Melde knapp, ob Verbindung und gegebenenfalls der tatsächlich beauftragte Beitrag erfolgreich waren. Keine fachlichen Ergebnisse an eine reine Methodensession übertragen; dorthin nur die methodische Rückmeldung zur Funktionsfähigkeit und zu verbleibenden technischen Grenzen geben.

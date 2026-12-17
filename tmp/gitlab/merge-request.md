@@ -1,0 +1,5 @@
+Dieser Merge Request führt das produktunabhängige Agentic Requirements Engineering Playbook ein: von einer Idee oder bestehenden Dokumenten zu Epics, Features, PBIs, prüfbaren Akzeptanzkriterien und möglichst fachlichen Testfällen.
+
+Enthalten sind die dreiseitige Kurzfassung, das schrittweise Vorgehen vom Gesamtbild ins Detail, Regeln für aktive kreative Zusammenarbeit, Fachmodelle und Visualisierungen, Decision Records, Annahmen, PBI-Abhängigkeiten sowie Vorlagen, lokale Skills und das unabhängige Junior-Engineer-Review. Bestätigte Festlegungen und Methodenvorschläge bleiben unterscheidbar. Die vorhandenen PDF-Lesefassungen einschließlich Gesamtfassung sind enthalten; temporäre Arbeitsdateien werden nicht versioniert.
+
+Validierung: 113 Quellen- und PDF-Prüfsummen ohne Abweichung, Agentendefinition als TOML erfolgreich gelesen und Git-Whitespace-Prüfung unter Berücksichtigung absichtlicher Markdown-Zeilenumbrüche bestanden. Dokumentprüfungen sind kein Ausführungs- oder Wirksamkeitsnachweis der Methode.

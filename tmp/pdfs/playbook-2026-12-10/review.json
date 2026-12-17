@@ -1,0 +1,47 @@
+{
+  "pages": 128,
+  "source_documents": 51,
+  "diagrams": [
+    {
+      "page": 25,
+      "count": 1
+    },
+    {
+      "page": 29,
+      "count": 1
+    },
+    {
+      "page": 33,
+      "count": 1
+    },
+    {
+      "page": 44,
+      "count": 1
+    },
+    {
+      "page": 48,
+      "count": 1
+    },
+    {
+      "page": 67,
+      "count": 1
+    },
+    {
+      "page": 89,
+      "count": 1
+    },
+    {
+      "page": 95,
+      "count": 1
+    },
+    {
+      "page": 97,
+      "count": 1
+    }
+  ],
+  "short_pages": [],
+  "layout_issues": [],
+  "pdf_bytes": 1495054,
+  "outline_entries": 14,
+  "text_characters": 363016
+}
