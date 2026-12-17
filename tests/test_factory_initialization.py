@@ -142,6 +142,54 @@ class InitializationTests(unittest.TestCase):
         repeated = json.loads(subprocess.check_output([*command, '--apply'], text=True))
         self.assertEqual(repeated['changes'], [])
 
+    def add_ui_version(self):
+        for name in module.UI_FILES:
+            source = ROOT / 'templates/ui-design' / name
+            target = self.factory / 'templates/ui-design' / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(source.read_bytes())
+        git(self.factory, 'add', '.')
+        git(self.factory, 'commit', '-m', 'UI workspace')
+        self.commit = git(self.factory, 'rev-parse', 'HEAD')
+
+    def test_ui_workspace_is_pinned_additive_and_idempotent(self):
+        self.add_ui_version()
+        original = self.project / 'ui-design/vorlagen/README.md'
+        original.parent.mkdir(parents=True)
+        original.write_text('Eigene Vorlagenhinweise\n')
+        asset = original.with_name('skizze.txt')
+        asset.write_text('Idee des RE\n')
+        (self.factory/'templates/ui-design/README.md').write_text('Uncommitted replacement')
+        result = self.plan()
+        self.assertIn('ui-design/README.md', result['changes'])
+        self.assertNotIn('Uncommitted replacement', result['changes']['ui-design/README.md'])
+        module.apply(result)
+        self.assertEqual(original.read_text(), 'Eigene Vorlagenhinweise\n')
+        self.assertEqual(asset.read_text(), 'Idee des RE\n')
+        self.assertTrue((self.project/'ui-design/entwuerfe/README.md').is_file())
+        self.assertEqual(self.plan()['changes'], {})
+
+    def test_ui_symlink_is_rejected_before_any_write(self):
+        self.add_ui_version()
+        outside = self.base/'outside'
+        outside.mkdir()
+        (self.project/'ui-design').symlink_to(outside, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            self.plan()
+        self.assertFalse((self.project/'factory.md').exists())
+        self.assertEqual(list(outside.iterdir()), [])
+
+    def test_concurrent_ui_file_creation_prevents_partial_apply(self):
+        self.add_ui_version()
+        result = self.plan()
+        target = self.project/'ui-design/README.md'
+        target.parent.mkdir()
+        target.write_text('Parallel entstandener Stand\n')
+        with self.assertRaises(ValueError):
+            module.apply(result)
+        self.assertEqual(target.read_text(), 'Parallel entstandener Stand\n')
+        self.assertFalse((self.project/'factory.md').exists())
+
 
 if __name__ == '__main__':
     unittest.main()
