@@ -43,7 +43,7 @@ def git_check(root, *args):
     return subprocess.run(['git', '-C', str(root), *args], capture_output=True, text=True)
 
 
-def local_token(root):
+def local_token(root, key=TOKEN_KEY):
     root = Path(root).resolve()
     top = git_check(root, 'rev-parse', '--show-toplevel')
     if top.returncode or Path(top.stdout.strip()).resolve() != root:
@@ -61,7 +61,7 @@ def local_token(root):
         raise AccessError('Unerwartet große .env.analyst; Inhalt lokal prüfen.')
     values = []
     for line in secret.read_text(encoding='utf-8-sig').splitlines():
-        match = re.fullmatch(r'\s*(?:export\s+)?' + TOKEN_KEY + r'\s*=\s*(.*?)\s*', line)
+        match = re.fullmatch(r'\s*(?:export\s+)?' + re.escape(key) + r'\s*=\s*(.*?)\s*', line)
         if match:
             value = match[1]
             if value.startswith(('"', "'")):
@@ -70,7 +70,7 @@ def local_token(root):
                 value = value[1:-1]
             values.append(value)
     if len(values) != 1 or not values[0] or any(c.isspace() for c in values[0]):
-        raise AccessError('Genau einen nichtleeren GITLAB_ANALYST_TOKEN ohne Leerzeichen hinterlegen.')
+        raise AccessError(f'Genau einen nichtleeren {key} ohne Leerzeichen hinterlegen.')
     return values[0]
 
 

@@ -8,6 +8,7 @@ Stand: 14. Dezember 2026. „Requirement Factory“ ist die vom Nutzer gewählte
 - [Vorgangsdefinition](feature-vorgang.md): Dialog, Umfangsprüfung, Bestätigung, Labels und spätere Übergabe.
 - [Fachprojekt starten](factory-start.md): automatische Einrichtung mit „Initialisiere die Factory“, Projektanbindung und erster Analystenauftrag.
 - [Factory aktualisieren](factory-start.md#bestehende-anbindung-aktualisieren): eigener Auftrag für Versionswechsel und Vorlagenmigration.
+- [Linear als Feature-Quelle](linear-anbindung.md): eigene Projekte können Features und Diskussion statt in GitLab in Linear führen.
 
 DevOps erhält später ausschließlich freigegebene Ergebnisse. Eine DevOps-Auftragssteuerung oder Webhook-Lösung ist kein Bestandteil dieses Arbeitsmodells.
 
