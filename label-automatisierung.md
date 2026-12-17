@@ -2,6 +2,8 @@
 
 Bestätigtes Ziel vom 15. Dezember 2026: Ein menschlich gesetztes `RE-Eingang` startet die initiale Analystenarbeit automatisch. Weitere Phasenlabels pflegt der Analyst. Antworten auf Fragerunden bleiben gesammelt, bis der RE ausdrücklich die Fortsetzung beauftragt. Eine Umfangsbestätigung startet weiterhin keinen Designer.
 
+Für Fachprojekte mit Linear statt GitLab gilt derselbe Ablauf; Abweichungen in Zugang, Ereignisquelle und Aufruf stehen in [linear-anbindung.md](linear-anbindung.md).
+
 ## Erste lokale Umsetzung
 
 [factory_dispatch.py](scripts/factory_dispatch.py) fragt GitLab standardmäßig alle 30 Sekunden über ausgehendes HTTPS ab. Ein öffentlich erreichbarer Webhook ist nicht erforderlich. Der Dienst läuft nur bei geöffnetem Prozess auf einem verfügbaren Arbeitsplatz. Eine Systeminstallation mit automatischem Rechnerstart ist nicht enthalten.

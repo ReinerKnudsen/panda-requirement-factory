@@ -84,7 +84,7 @@ Diese Arbeitsentscheidungen gelten für die Methode.
 | Q-006 | Welche Sicht ist mit dem Objektmodell gemeint? | Mensch; durch DEC-004 geklärt und in der Modellierungsanleitung eingearbeitet. | Geschlossen |
 | Q-007 | Soll ein schlanker Katalog von Geschäftsvorfällen und Use Cases ergänzend geführt werden? | Mensch und Playbook-Session; konkreter Vorschlag mit Ziel, Auslöser, Rollen, Schritten, Übergaben, Ergebnis und Modell-/PBI-Verweisen. Aufnahme auf Nutzerwunsch zur Entscheidung gestellt; Antwort steht aus. | Offen; gestellt |
 | Q-008 | Wer entscheidet verbindlich bei widersprüchlichen Anforderungen fachlich zuständiger Stakeholder? | Mensch; durch DEC-007 als Rolle geklärt und in Playbook und Arbeitsregeln eingearbeitet. Die konkrete Person wird je Vorhaben benannt. | Geschlossen hinsichtlich der Rolle |
-| Q-009 | Ist Linear für den beabsichtigten Einsatz intern zulässig? | Nutzer präzisiert am 14. Dezember 2026: Linear ist nicht zugelassen; Azure DevOps ist nutzbar. Die konkrete Auftragssteuerung bleibt Q-020. | Hinsichtlich des aktuellen Einsatzes geschlossen |
+| Q-009 | Ist Linear für den beabsichtigten Einsatz intern zulässig? | Nutzer präzisiert am 14. Dezember 2026: Linear ist nicht zugelassen; Azure DevOps ist nutzbar. Am 17. Dezember 2026 entscheidet der Nutzer: Linear wird für eigene Projekte als zusätzliche Feature-Quelle neben GitLab angebunden; siehe [linear-anbindung.md](linear-anbindung.md). Die Einschränkung vom 14. Dezember bleibt für den damaligen Einsatzrahmen bestehen. Die konkrete Auftragssteuerung bleibt Q-020. | Für eigene Projekte geklärt |
 | Q-010 | Was war bei der ursprünglichen Wahl des Repositorys als führender Ablage ausschlaggebend? | Nutzer; neutrale Nachfrage für den rückwirkenden Record DEC-001. Die Entscheidung bleibt angenommen, ihre ursprüngliche Begründung ist bisher nicht dokumentiert. | Offen; gestellt |
 | Q-011 | Welcher Detailgrad soll für Akzeptanzkriterien gelten? | Nutzer bestätigte fachlich prüfbare Ergebnisse mit Beispielen und relevanten Grenzen, nach Möglichkeit GWT und keine technischen Vorgaben. In DEC-010 und Qualitätsprofil eingearbeitet. | Geschlossen |
 | Q-012 | Was war mit „PBI sollten entschieden sein“ gemeint? | Nutzer korrigierte zu „beschrieben“. Der Auftrag definiert keine zusätzliche PBI-Entscheidungsstufe; Beschreibung und Zuschnitt werden im Qualitätsprofil geführt. | Geschlossen |
@@ -249,6 +249,8 @@ DEC-006 und DEC-007 sind in Playbook, AGENTS.md und den lokalen Definitionen ber
 Validierung: Alle drei Skills bestehen den offiziellen Skill-Creator-Validator. Die Agentendefinition ist gültiges TOML mit den dokumentierten Pflichtfeldern. Lokale Datei- und Abschnittsverweise sind geprüft; alle 13 Originaldateien sind anhand ihrer Prüfsummen unverändert. Eine Visualisierung erklärt das Zusammenspiel in agents-and-skills.md. Es wurde für die Übernahme kein zusätzlicher Agentenlauf gestartet und keine fremde App konfiguriert.
 
 ## Offene Toolpräferenz Linear
+
+Stand vom 17. Dezember 2026: Der Nutzer wählt Linear als zusätzliche Quelle für Features und Diskussionen in eigenen Projekten, neben GitLab. Jedes Fachprojekt nutzt genau eine Quelle. Einrichtung und Grenzen stehen in [linear-anbindung.md](linear-anbindung.md). Der folgende Stand vom 14. Dezember gilt weiter für Einsätze, in denen Linear nicht zugelassen ist.
 
 Aktueller Stand vom 14. Dezember 2026: Der Nutzer bezeichnet Linear als nicht zugelassen und Azure DevOps als nutzbar. Linear wird daher für die geplante Auftragssteuerung nicht vorgeschlagen.
 

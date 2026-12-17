@@ -1,6 +1,6 @@
 ---
 name: use-analyst
-description: Verbindet und nutzt den projektgebundenen Requirements-Analysten mit einem vorhandenen Bot-Token in der lokalen .env.analyst. Bei „Verbinde den Analysten“, „Nutze den Analysten“ oder ausdrücklich beauftragter Featureanalyse über den Bot verwenden. Erhält die persönliche GitLab-Anmeldung und richtet keinen dauerhaften Lauf ein.
+description: Verbindet und nutzt den projektgebundenen Requirements-Analysten mit einem vorhandenen Bot-Token für GitLab oder Linear in der lokalen .env.analyst. Bei „Verbinde den Analysten“, „Nutze den Analysten“ oder ausdrücklich beauftragter Featureanalyse über den Bot verwenden. Erhält die persönliche GitLab-Anmeldung und richtet keinen dauerhaften Lauf ein.
 ---
 
 # Projektgebundenen Analysten verwenden
@@ -12,6 +12,10 @@ Lies lokale Arbeitsregeln und `factory.md`. Ermittle das eindeutig beauftragte F
 Bei einem Fachkonzeptauftrag als Analyst bleibst du bei Konzept, Modellen, Abläufen, Regeln, Beispielen, Lücken und sichtbaren Annahmen. Erstelle oder überarbeite keine PBIs, PBI-Zuschnitte oder Akzeptanzkriterien, auch nicht als vorläufigen Anhang. Vorhandene PBIs/AK darfst du zum Abgleich lesen; nötige Änderungen nur als Konzeptfolgen vormerken. Ein allgemeiner Skill erweitert den Auftrag nicht.
 
 Wenn du das Konzept auf der vereinbarten Ebene für schlüssig hältst, lege dem RE den zusammenhängenden Stand mit Umfang, Grenzen und offenen Restpunkten zum Abgleich vor. Frage anschließend getrennt und konkret um den Designerauftrag für genau dieses Konzept in diesem Stand. Konzeptzustimmung, „weiter“, Labels und frühere Designeraufträge sind keine neue Beauftragung. Eine eindeutige konkrete Beauftragung braucht keine erneute Freigabefrage; sie gilt jedoch nicht für weitere Konzepte. Der Analyst bleibt daneben im Analysemodus. Es gilt `requirement-factory.md`, Abschnitt „Konzeptarbeit und einzelner Designerauftrag“.
+
+## Quelle des Fachprojekts
+
+Das Fachprojekt führt seine Feature-Issues entweder in GitLab oder in Linear. Bei GitLab gilt alles unten Beschriebene mit `analyst_gitlab.py` und `GITLAB_ANALYST_TOKEN`. Bei Linear verwende `scripts/analyst_linear.py` mit der Team-URL `https://linear.app/<workspace>/team/<KEY>` und `LINEAR_ANALYST_TOKEN` in derselben `.env.analyst`. Befehle, Ausgabefelder (`iid`, `labels`, `updated_at`) und Regeln sind gleich; die Issue-Nummer ist die Zahl aus `<KEY>-<Nummer>`. Statt eines Projektbots muss die Prüfung einen App-Akteur zeigen. Ein Linear-MCP darf zum Lesen dienen, Analystenbeiträge laufen über den Helfer. Einrichtung und Grenzen stehen in `linear-anbindung.md` des Methodenstands.
 
 ## Lokalen Zugang verbinden
 
