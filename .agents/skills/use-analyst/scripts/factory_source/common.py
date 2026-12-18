@@ -10,6 +10,15 @@ from urllib.request import HTTPRedirectHandler, build_opener
 ENV_NAME = '.env.analyst'
 ENTRY = 'RE-Eingang'
 PHASES = ('RE-Eingang', 'RE-Analyse', 'RE-Umfang-zur-Sichtung', 'RE-Umfang-bestaetigt', 'RE-Design', 'RE-QS')
+# Colour (hex, no '#') and description for newly created phase labels; existing labels stay as they are.
+PHASE_LABELS = {
+    'RE-Eingang': ('6B7280', 'Featureidee aufgenommen'),
+    'RE-Analyse': ('1D4ED8', 'Fachlichen Featureumfang gemeinsam klären'),
+    'RE-Umfang-zur-Sichtung': ('D97706', 'Umfangsentwurf zur RE-Sichtung vorgelegt'),
+    'RE-Umfang-bestaetigt': ('15803D', 'RE hat den referenzierten Featureumfang bestätigt'),
+    'RE-Design': ('7C3AED', 'Feature nach ausdrücklichem Auftrag an Requirements Designer übergeben'),
+    'RE-QS': ('0891B2', 'Konsistenzprüfung durch Integrator'),
+}
 
 
 class AccessError(Exception):
