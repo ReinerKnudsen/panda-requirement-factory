@@ -56,7 +56,8 @@ class Transport:
                 raw = response.read()
                 return json.loads(raw) if raw else {}
         except HTTPError as error:
-            raise AccessError(f'GitHub-Zugriff fehlgeschlagen (HTTP {error.code}); Token, Rechte und Repository prüfen.') from None
+            raise AccessError(f'GitHub-Zugriff fehlgeschlagen (HTTP {error.code} bei {method} {endpoint.split("?")[0]}); '
+                              'Token, Rechte und Repository prüfen.') from None
         except (URLError, TimeoutError, ValueError, OSError):
             raise AccessError('GitHub-Antwort nicht erreichbar oder nicht auswertbar; TLS und Verbindung prüfen.') from None
 
@@ -158,8 +159,10 @@ class GitHubConnector(Connector):
 
     def actor(self, user):
         user = user or {}
-        kind = BOT if user.get('type') == 'Bot' else HUMAN
-        return Actor(id=str(user.get('id', '')), name=user.get('login') or '', kind=kind, is_self=self.is_self(user))
+        is_self = self.is_self(user)
+        # A machine account is type "User" on GitHub; its own posts still count as the bot's.
+        kind = BOT if user.get('type') == 'Bot' or is_self else HUMAN
+        return Actor(id=str(user.get('id', '')), name=user.get('login') or '', kind=kind, is_self=is_self)
 
     def contributions(self, iid):
         self._raw_issue(iid)

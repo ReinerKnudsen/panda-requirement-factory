@@ -136,6 +136,7 @@ class GitHubTests(unittest.TestCase):
         dialog = self.bot.contributions(12)
         self.assertEqual([c.question_ids for c in dialog], [['F1.1'], ['F1.1', 'F1.2']])
         self.assertTrue(dialog[0].author.is_self)
+        self.assertEqual(dialog[0].author.kind, 'bot')  # machine account is type User on GitHub
         self.assertEqual(dialog[1].author.kind, 'human')
 
     def test_phase_switch_keeps_foreign_labels(self):
