@@ -17,7 +17,7 @@ Vorgang, Rollen, Phasenlabels und Startregeln aus [feature-vorgang.md](feature-v
 ## Einrichtung
 
 1. **Labels:** Im Team eine Label-Gruppe `RE-Phase` mit den sechs Labels `RE-Eingang`, `RE-Analyse`, `RE-Umfang-zur-Sichtung`, `RE-Umfang-bestaetigt`, `RE-Design` und `RE-QS` anlegen. Linear erlaubt je Gruppe nur ein Label am Issue; das passt zur Regel „genau ein Phasenlabel“. Workspace-Labels gleichen Namens werden ebenfalls erkannt; Teamlabels haben Vorrang.
-2. **App-Akteur:** In Linear unter Settings → API eine OAuth-App anlegen und Client-Credentials-Tokens aktivieren. Ein Token mit `grant_type=client_credentials` und `scope=read,write` gilt 30 Tage und handelt als App, nicht als Person; siehe [Linear OAuth](https://linear.app/developers/oauth-2-0-authentication). Ein persönlicher API-Key wird abgelehnt, wie beim GitLab-Projektbot.
+2. **App-Akteur:** In Linear in den Workspace-Einstellungen (nicht im Team) unter API eine OAuth-App anlegen: nur „Application name“ (z. B. `RE-Analyst`) ausfüllen und „Client credentials“ einschalten; Redirect URIs, GitHub username, Public und Webhooks bleiben leer beziehungsweise aus. Ein Token mit `grant_type=client_credentials` und `scope=read,write` gilt 30 Tage und handelt als App, nicht als Person; siehe [Linear OAuth](https://linear.app/developers/oauth-2-0-authentication). Ein persönlicher API-Key wird abgelehnt, wie beim GitLab-Projektbot.
 3. **Token ablegen:** `LINEAR_ANALYST_TOKEN=<token>` in die ignorierte `.env.analyst` des Fachprojekts schreiben, Rechte `600`. Nach 30 Tagen erneuern.
 4. **Prüfen:** `python3 analyst_linear.py --project-root <checkout> --project-url https://linear.app/<workspace>/team/<KEY> check`.
 
