@@ -108,6 +108,15 @@ class LinearHelperTests(unittest.TestCase):
             self.fake.history=[dict(self.fake.history[0],**change)]
             self.assertEqual(list(self.bot.candidates('2026-12-17T08:00:00+00:00')),[])
 
+    def test_label_set_at_creation_counts_as_entry_event(self):
+        # Linear writes no history entry for labels given when the issue is created.
+        self.fake.history=[]
+        self.fake.issue.update(createdAt='2026-12-17T09:00:00.000Z',creator={'id':'human','app':False})
+        self.assertEqual(list(self.bot.candidates('2026-12-17T08:00:00+00:00')),[(12,'uuid-12')])
+        self.assertEqual(list(self.bot.candidates('2026-12-17T10:00:00+00:00')),[])
+        self.fake.issue['creator']={'id':'app-user','app':True}
+        self.assertEqual(list(self.bot.candidates('2026-12-17T08:00:00+00:00')),[])
+
     def test_conflicting_phases_are_not_guessed(self):
         self.fake.issue['labels']['nodes'].append({'id':'l-qs','name':'RE-QS'})
         self.assertEqual(list(self.bot.candidates('2026-12-17T08:00:00+00:00')),[])
