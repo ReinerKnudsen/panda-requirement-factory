@@ -60,7 +60,7 @@ class Transport:
         return answer['data']
 
 
-ISSUE_FIELDS = '''id identifier number title description url updatedAt
+ISSUE_FIELDS = '''id identifier number title description url createdAt updatedAt creator { id app }
   completedAt canceledAt archivedAt team { key } labels(first: 100) { nodes { id name } }'''
 
 IDENTITY = '''query($key: String!) {
@@ -298,10 +298,17 @@ class LinearConnector(Connector):
                     entry_id = self.label_ids([ENTRY])[ENTRY]
                 relevant = [h for h in self.history(issue['iid'])
                             if entry_id in (h.get('addedLabelIds') or []) + (h.get('removedLabelIds') or [])]
-                if not relevant:
+                if relevant:
+                    event = max(relevant, key=lambda h: h['createdAt'])
+                    actor = event.get('actor') or {}
+                else:
+                    # Linear writes no history entry for labels set while creating the issue:
+                    # then the creation itself is the RE-Eingang event.
+                    event = {'id': raw['id'], 'createdAt': raw.get('createdAt') or '',
+                             'addedLabelIds': [entry_id]}
+                    actor = raw.get('creator') or {}
+                if not event['createdAt']:
                     continue
-                event = max(relevant, key=lambda h: h['createdAt'])
-                actor = event.get('actor') or {}
                 if (entry_id in (event.get('addedLabelIds') or []) and actor.get('id')
                         and actor['id'] != self.user['id'] and actor.get('app') is not True
                         and not event.get('botActor')

@@ -34,7 +34,9 @@ def merge_draft(body, draft):
     body, draft = body or '', draft.strip('\n')
     if START in draft or END in draft:
         raise AccessError('Der Entwurf darf die Abschnittsmarkierungen nicht selbst enthalten.')
-    block = f'{START}\n{draft}\n{END}'
+    # Blank line before the end marker: Markdown sources (Linear) would otherwise pull it
+    # into a trailing list item.
+    block = f'{START}\n{draft}\n\n{END}'
     if body.count(START) > 1 or body.count(END) > 1:
         raise AccessError('Mehrere Factory-Abschnitte in der Beschreibung; bitte von Hand bereinigen.')
     if START not in body:
