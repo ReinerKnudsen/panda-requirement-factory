@@ -41,7 +41,7 @@ Die Initialisierung schreibt außerdem `.env.analyst.example` mit dem leeren Var
 | --- | --- | --- |
 | GitLab | Projektbot | Projekt → Settings → Access tokens, Name `RE-Analyst`, Scope `api` ([factory-start.md](factory-start.md)) |
 | Linear | App-Akteur | OAuth-App mit Client Credentials ([linear-anbindung.md](linear-anbindung.md)) |
-| GitHub | Maschinenkonto oder GitHub App | Repository in einer Organisation, Maschinenkonto ist Mitglied mit Rolle Write. Fine-grained Token des Maschinenkontos mit Resource owner = Organisation, nur dieses Repository, Berechtigung Issues: Read and write. Klassische Tokens (`ghp_…`) lehnt der Helfer ab. Ein App-Installationstoken (`ghs_…`) gilt eine Stunde und muss außerhalb erneuert werden. |
+| GitHub | Maschinenkonto oder GitHub App | Repository in einer Organisation, Maschinenkonto ist Mitglied mit Rolle Write. Fine-grained Token des Maschinenkontos mit Resource owner = Organisation, nur dieses Repository, Berechtigungen Contents, Issues und Pull requests jeweils Read and write (Contents für den Push des Analysten-Branches). Ein Org-Owner gibt das Token unter Organization settings → Personal access tokens → Pending requests frei; jede spätere Änderung der Rechte ebenso. Klassische Tokens (`ghp_…`) lehnt der Helfer ab. Ein App-Installationstoken (`ghs_…`) gilt eine Stunde und muss außerhalb erneuert werden. |
 
 Der Helfer kann bei GitHub ein Maschinenkonto technisch nicht von einer Person unterscheiden. Deshalb: ein eigenes Konto nur für den Analysten, kein persönlicher Token.
 

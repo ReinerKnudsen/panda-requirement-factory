@@ -125,6 +125,22 @@ class GitHubTests(unittest.TestCase):
         self.fake = FakeGitHub()
         self.bot = github.GitHubConnector(REPO, TOKEN, self.fake)
 
+    def test_setup_labels_creates_only_missing_phase_labels(self):
+        fake = self.fake
+        original = fake.__call__
+        def call(method, endpoint, payload=None):
+            if endpoint.startswith('repos/acme/webshop/labels?'):
+                fake.calls.append((method, endpoint, payload))
+                return [{'name': 'RE-Eingang', 'color': 'ff0000'}, {'name': 'bug'}]
+            return original(method, endpoint, payload)
+        self.bot.call = call
+        result = self.bot.setup_labels()
+        self.assertEqual(result['existing'], ['RE-Eingang'])
+        self.assertEqual(len(result['created']), 5)
+        posts = [c for c in fake.calls if c[0] == 'POST' and c[1].endswith('/labels')]
+        self.assertEqual([p[2]['name'] for p in posts], result['created'])
+        self.assertEqual(posts[0][2]['color'], '1D4ED8')
+
     def test_only_repository_urls_and_no_classic_tokens(self):
         for url in ('https://github.com/acme', 'https://github.com/acme/webshop/issues', 'http://github.com/a/b',
                     'https://user:pw@github.com/a/b', 'https://gitlab.com/a/b'):

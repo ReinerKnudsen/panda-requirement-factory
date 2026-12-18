@@ -83,7 +83,7 @@ cd requirement-factory
 py -3 scripts/install_factory_skills.py --factory-ref HEAD
 ```
 
-Standardmäßig wird ausschließlich `use-analyst` unter `~/.codex/skills/` eingerichtet. Der Installer verwendet nur versionierte Skill-Dateien, merkt sich den lokalen Methodenort und erhält eigene Anpassungen bei Wiederholung. Eine neue Session öffnen oder den Skill ausdrücklich über seinen Pfad laden. Die im Fachprojekt gebundene Methodenversion bleibt maßgeblich; der lokale Werkzeugstand überschreibt sie nicht.
+Standardmäßig wird ausschließlich `use-analyst` unter `~/.codex/skills/` eingerichtet. Mit `--for claude` landen die Skills unter `~/.claude/skills/`, mit `--for both` an beiden Orten. Für die Einrichtung eines neuen Fachrepos im Chat (`/initialize-factory`): `python3 scripts/install_factory_skills.py --for claude --with-maintenance`. Der Installer verwendet nur versionierte Skill-Dateien, merkt sich den lokalen Methodenort und erhält eigene Anpassungen bei Wiederholung. Eine neue Session öffnen oder den Skill ausdrücklich über seinen Pfad laden. Die im Fachprojekt gebundene Methodenversion bleibt maßgeblich; der lokale Werkzeugstand überschreibt sie nicht.
 
 `--with-maintenance` installiert zusätzlich Initialisierung und Update. Das ist nur für die dafür zuständige Person vorgesehen; verfügbare Skills ersetzen keine GitLab-Berechtigungen. Ein älterer absoluter Pfad in `factory.md` ist kein Anlass, die gemeinsame Datei auf den neuen Rechner umzuschreiben. Die eigene Skillbereitstellung liefert den lokalen Checkoutpfad.
 

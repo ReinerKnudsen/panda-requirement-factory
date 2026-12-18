@@ -12,6 +12,8 @@ import sys
 RECORD = '.factory-skill-install.json'
 SELECTED = ('use-analyst',)
 MAINTENANCE = ('initialize-factory', 'update-factory')
+# Where each AI looks for personal skills.
+SKILL_DIRS = {'claude': Path.home()/'.claude/skills', 'codex': Path.home()/'.codex/skills'}
 
 
 def git(root, *args):
@@ -115,12 +117,16 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--factory-root',type=Path,default=Path(__file__).resolve().parents[1])
     parser.add_argument('--factory-ref',default='HEAD')
-    parser.add_argument('--skills-dir',type=Path,default=Path.home()/'.codex/skills')
+    parser.add_argument('--for',dest='engine',choices=tuple(SKILL_DIRS)+('both',),default='codex',
+                        help='Für welche KI installieren: claude (~/.claude/skills), codex (~/.codex/skills) oder both')
+    parser.add_argument('--skills-dir',type=Path,help='Abweichender Zielordner; nur mit --for claude oder codex')
     parser.add_argument('--with-maintenance',action='store_true')
     args=parser.parse_args()
     try:
-        result=install(args.factory_root,args.factory_ref,args.skills_dir,args.with_maintenance)
-        print(json.dumps(result,ensure_ascii=False,indent=2))
+        if args.skills_dir and args.engine=='both':raise ValueError('--skills-dir nur mit einer einzelnen KI angeben.')
+        targets=[args.skills_dir] if args.skills_dir else [SKILL_DIRS[e] for e in (SKILL_DIRS if args.engine=='both' else (args.engine,))]
+        results=[install(args.factory_root,args.factory_ref,t,args.with_maintenance) for t in targets]
+        print(json.dumps(results[0] if len(results)==1 else results,ensure_ascii=False,indent=2))
         return 0
     except (ValueError,OSError,subprocess.CalledProcessError) as error:
         print(json.dumps({'error':str(error) if isinstance(error,ValueError) else type(error).__name__},ensure_ascii=False))

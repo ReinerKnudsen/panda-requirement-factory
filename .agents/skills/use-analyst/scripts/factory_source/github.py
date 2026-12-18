@@ -13,7 +13,7 @@ from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request
 
 from .base import Connector
-from .common import ENTRY, PHASES, AccessError, guard_text, no_redirect, opener, positive
+from .common import ENTRY, PHASE_LABELS, PHASES, AccessError, guard_text, no_redirect, opener, positive
 from .model import AUTOMATION, BOT, HUMAN, Actor
 
 API = 'https://api.github.com'
@@ -203,6 +203,16 @@ class GitHubConnector(Connector):
         for name in remove:
             self.call('DELETE', path + '/' + quote(name, safe=''))
         return self.show(iid)
+
+    def setup_labels(self):
+        """Create the missing phase labels of the repository; existing ones keep colour and text."""
+        existing = {label.get('name') for label in self.pages(self.prefix + 'labels')}
+        created = []
+        for name, (color, description) in PHASE_LABELS.items():
+            if name not in existing:
+                self.call('POST', self.prefix + 'labels', {'name': name, 'color': color, 'description': description})
+                created.append(name)
+        return {'created': created, 'existing': [n for n in PHASE_LABELS if n in existing]}
 
     # --- dispatcher support ----------------------------------------------
     def candidates(self, enabled_at):

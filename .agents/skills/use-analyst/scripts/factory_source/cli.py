@@ -21,6 +21,7 @@ CANONICAL = ('feature', 'dialog', 'draft')
 def add_commands(parser, canonical):
     commands = parser.add_subparsers(dest='operation', required=True)
     commands.add_parser('check')
+    commands.add_parser('setup-labels', help='Fehlende RE-Phasenlabels anlegen (GitHub, GitLab)')
     for name in LEGACY + (CANONICAL if canonical else ()):
         command = commands.add_parser(name)
         command.add_argument('issue', type=int, help='Nummer im Projekt, Repository oder Team')
@@ -40,6 +41,10 @@ def add_commands(parser, canonical):
 def run(bot, args):
     op = args.operation
     if op == 'check': return bot.check()
+    if op == 'setup-labels':
+        if not callable(getattr(bot, 'setup_labels', None)):
+            raise AccessError('Diese Quelle legt Phasenlabels nicht selbst an; siehe Skill initialize-factory.')
+        return bot.setup_labels()
     if op == 'show': return bot.show(args.issue)
     if op == 'feature': return as_dict(bot.feature(args.issue))
     if op == 'dialog': return bot.summary(args.issue)

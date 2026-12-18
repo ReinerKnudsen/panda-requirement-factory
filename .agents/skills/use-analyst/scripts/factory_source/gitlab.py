@@ -8,7 +8,7 @@ from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request
 
 from .base import Connector
-from .common import ENTRY, PHASES, AccessError, guard_text, no_redirect, opener, positive
+from .common import ENTRY, PHASE_LABELS, PHASES, AccessError, guard_text, no_redirect, opener, positive
 from .model import BOT, HUMAN, Actor
 
 
@@ -167,6 +167,16 @@ class GitLabConnector(Connector):
         if not payload:
             raise AccessError('Mindestens ein hinzuzufügendes oder zu entfernendes Label angeben.')
         return self.call('PUT', self.issue_path(iid), payload)
+
+    def setup_labels(self):
+        """Create the missing phase labels of the repository; existing ones keep colour and text."""
+        existing = {label.get('name') for label in self.pages(self.prefix + 'labels')}
+        created = []
+        for name, (color, description) in PHASE_LABELS.items():
+            if name not in existing:
+                self.call('POST', self.prefix + 'labels', {'name': name, 'color': '#' + color, 'description': description})
+                created.append(name)
+        return {'created': created, 'existing': [n for n in PHASE_LABELS if n in existing]}
 
     # --- dispatcher support ----------------------------------------------
     def candidates(self, enabled_at):
