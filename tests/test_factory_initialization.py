@@ -207,6 +207,25 @@ class InitializationTests(unittest.TestCase):
         self.assertEqual(json.loads(result['changes']['factory-source.json'])['connector'], 'github')
         self.assertTrue(result['changes']['.github/ISSUE_TEMPLATE/feature.md'].startswith('---\nname: Feature'))
 
+    def test_github_source_brings_the_actions_workflow_and_the_engine(self):
+        target = self.factory / 'templates/github-re-analyst.yml'
+        target.write_bytes((ROOT / 'templates/github-re-analyst.yml').read_bytes())
+        git(self.factory, 'add', '.')
+        git(self.factory, 'commit', '-m', 'Workflow')
+        commit = git(self.factory, 'rev-parse', 'HEAD')
+        result = module.plan(self.project, self.factory, commit, 'https://github.com/acme/webshop', {}, engine='claude')
+        self.assertEqual(json.loads(result['changes']['factory-source.json'])['engine'], 'claude')
+        workflow = result['changes']['.github/workflows/re-analyst.yml']
+        self.assertIn('secrets.GITHUB_ANALYST_TOKEN', workflow)
+        self.assertNotIn('__', workflow.replace('__file__', ''))
+        module.apply(result)
+        again = module.plan(self.project, self.factory, commit, 'https://github.com/acme/webshop', {}, engine='codex')
+        self.assertTrue(any('factory-source.json' in c for c in again['conflicts']))
+
+    def test_older_factory_without_workflow_template_writes_none(self):
+        result = module.plan(self.project, self.factory, self.commit, 'https://github.com/acme/webshop', {})
+        self.assertNotIn('.github/workflows/re-analyst.yml', result['changes'])
+
     def test_other_source_binding_is_a_conflict(self):
         (self.project / 'factory-source.json').write_text(
             '{"version": 1, "connector": "github", "url": "https://github.com/acme/other"}')

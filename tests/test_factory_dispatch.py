@@ -178,4 +178,51 @@ class DispatchTests(unittest.TestCase):
         self.assertIn('/analyst_source.py mit --project-root',seen['prompt'])
         self.assertNotIn('--project-url',seen['prompt'])
 
+    def test_run_starts_exactly_the_named_issue_once(self):
+        started=[];d.setup(self.path,self.bot.project['web_url'])
+        answer=d.run_once(self.path,self.bot,1,lambda iid,event:started.append((iid,event)) or True)
+        self.assertEqual(answer,{'issue':1,'started':True,'event':2,'ok':True})
+        self.assertEqual(started,[(1,2)])
+        again=d.run_once(self.path,self.bot,1,lambda iid,event:started.append((iid,event)))
+        self.assertFalse(again['started']);self.assertEqual(len(started),1)
+
+    def test_run_ignores_enable_time_but_not_who_set_the_label(self):
+        # Old event: the label event is the trigger, so it still counts ...
+        self.bot.events[0]['created_at']='2020-01-01T00:00:00Z'
+        d.setup(self.path,self.bot.project['web_url'])
+        self.assertTrue(d.run_once(self.path,self.bot,1,lambda i,e:True)['started'])
+        # ... but a label set by the bot itself never starts a run.
+        other=Bot();other.events[0]['user']={'id':10}
+        path=Path(self.temp.name)/'other.sqlite3';d.setup(path,other.project['web_url'])
+        self.assertFalse(d.run_once(path,other,1,lambda i,e:self.fail('started'))['started'])
+
+    def test_run_needs_issue_and_issue_needs_run(self):
+        with patch.object(d.activity,'location',return_value=self.path):
+            self.assertEqual(d.main(['--project-root',self.temp.name,'run']),2)
+            self.assertEqual(d.main(['--project-root',self.temp.name,'--issue','1','scan']),2)
+
+    def test_claude_engine_gets_its_own_branch_and_command(self):
+        origin=Path(self.temp.name)/'origin';origin.mkdir()
+        def git(root,*args):return subprocess.check_output(['git','-C',str(root),*args],stderr=subprocess.PIPE)
+        git(origin,'init','-b','main')
+        git(origin,'-c','user.name=Test','-c','user.email=test@example.test','commit','--allow-empty','-m','Initial')
+        root=Path(self.temp.name)/'project'
+        subprocess.check_call(['git','clone','-q',str(origin),str(root)])
+        d.setup(self.path,self.bot.project['web_url']);d.reserve(self.path,1,2)
+        seen={}
+        class FakeProcess:
+            returncode=0
+            def communicate(self,prompt):seen['prompt']=prompt.decode()
+            def poll(self):return 0
+        def start(command,**kwargs):seen.update(command=command,cwd=kwargs['cwd']);return FakeProcess()
+        with patch.object(d,'start_process',side_effect=start):
+            ok=d.launch(self.path,self.bot,1,2,root,Path('/analyst_source.py'),Path(self.temp.name)/'trees',
+                        from_config=True,engine='claude')
+        self.assertTrue(ok)
+        row=d.activity.snapshot(self.path)['runs'][0]
+        self.assertIn('claude/re-feature-1-2',git(Path(row['workspace']),'branch','--show-current').decode())
+        self.assertEqual(seen['command'][:2],['claude','-p'])
+        self.assertEqual(seen['cwd'],row['workspace'])
+        self.assertIn('use-analyst/SKILL.md',seen['prompt'])
+
 if __name__=='__main__':unittest.main()

@@ -111,6 +111,14 @@ class ConfigTests(unittest.TestCase):
         with self.assertRaises(AccessError):
             config.parse(json.dumps(bad))
 
+    def test_engine_defaults_to_codex_and_is_checked(self):
+        self.assertEqual(config.build(REPO).engine, 'codex')
+        older = {'version': 1, 'connector': 'github', 'url': REPO}
+        self.assertEqual(config.parse(json.dumps(older)).engine, 'codex')
+        cfg = config.build(REPO, engine='claude')
+        self.assertEqual(config.parse(cfg.to_json()).engine, 'claude')
+        with self.assertRaises(AccessError):
+            config.parse(json.dumps({**older, 'engine': 'gemini'}))
 
 class GitHubTests(unittest.TestCase):
     def setUp(self):

@@ -75,6 +75,15 @@ def safe_target(root: Path, relative: str) -> Path:
 
 ANALYST_SCRIPTS = Path(__file__).resolve().parents[2] / 'use-analyst' / 'scripts'
 GITHUB_TEMPLATE = '.github/ISSUE_TEMPLATE/feature.md'
+GITHUB_WORKFLOW = '.github/workflows/re-analyst.yml'
+WORKFLOW_TEMPLATE = 'templates/github-re-analyst.yml'
+
+
+def workflow_text(factory: Path, commit: str, token: str) -> str | None:
+    """The Actions workflow that starts the Analyst on RE-Eingang; None for factory versions without it."""
+    if not git(factory, 'ls-tree', '--name-only', commit, '--', WORKFLOW_TEMPLATE):
+        return None
+    return git(factory, 'show', f'{commit}:{WORKFLOW_TEMPLATE}').replace('__TOKEN_VAR__', token) + '\n'
 
 
 def source_config():
@@ -86,7 +95,7 @@ def source_config():
 
 
 def plan_source(project: Path, url: str, template: str, changes: dict, preserved: list, conflicts: list,
-                connector: str | None = None) -> None:
+                connector: str | None = None, engine: str | None = None, workflow=None) -> None:
     """factory-source.json, .env.analyst.example and the .gitignore entry; existing files are kept."""
     config = source_config()
     connector = connector or config.guess_connector(url)
@@ -96,7 +105,7 @@ def plan_source(project: Path, url: str, template: str, changes: dict, preserved
         if '://' in repository:
             checked_url(repository)
     try:
-        wanted = config.build(url, connector, repository)
+        wanted = config.build(url, connector, repository, engine or config.DEFAULT_ENGINE)
     except Exception as error:  # AccessError from the analyst package
         raise ValueError(str(error)) from None
     target = safe_target(project, config.CONFIG_NAME)
@@ -105,7 +114,8 @@ def plan_source(project: Path, url: str, template: str, changes: dict, preserved
             current = config.parse(target.read_text(encoding='utf-8'))
         except Exception:
             current = None
-        if current is None or (current.connector, current.url) != (wanted.connector, wanted.url):
+        if current is None or (current.connector, current.url) != (wanted.connector, wanted.url) \
+                or (engine and current.engine != engine):
             conflicts.append(f'{config.CONFIG_NAME}: vorhandene Quellenbindung zuerst prüfen')
         else:
             preserved.append(config.CONFIG_NAME)
@@ -133,6 +143,13 @@ def plan_source(project: Path, url: str, template: str, changes: dict, preserved
         else:
             changes[GITHUB_TEMPLATE] = ('---\nname: Feature\nabout: Neues Feature für die Requirement Factory\n'
                                         'labels: []\n---\n\n' + template)
+        text = workflow(token) if workflow else None
+        if text:
+            target = safe_target(project, GITHUB_WORKFLOW)
+            if target.exists():
+                preserved.append(GITHUB_WORKFLOW)
+            else:
+                changes[GITHUB_WORKFLOW] = text
 
 
 UI_FILES = ('README.md', 'vorlagen/README.md', 'entwuerfe/README.md')
@@ -162,7 +179,8 @@ def plan_ui_workspace(project: Path, factory: Path, commit: str,
             changes[relative] = git(factory, 'show', f'{commit}:{source}') + '\n'
 
 
-def plan(project: Path, factory: Path, revision: str, url: str, context: dict, connector: str | None = None) -> dict:
+def plan(project: Path, factory: Path, revision: str, url: str, context: dict, connector: str | None = None,
+         engine: str | None = None) -> dict:
     project, factory = project.resolve(), factory.resolve()
     if project == factory:
         raise ValueError('Initialisierung nur im Fachprojekt, nicht im Methodenrepository.')
@@ -243,7 +261,8 @@ def plan(project: Path, factory: Path, revision: str, url: str, context: dict, c
     else:
         changes['AGENTS.md'] = existing.rstrip() + ('\n\n' if existing.strip() else '') + BLOCK
     plan_ui_workspace(project, factory, commit, config_path.read_text() if config_path.exists() else config, changes, preserved)
-    plan_source(project, url, template, changes, preserved, conflicts, connector)
+    plan_source(project, url, template, changes, preserved, conflicts, connector, engine,
+                lambda token: workflow_text(factory, commit, token))
     return {'project': str(project), 'factory_commit': commit, 'template': template_name,
             'changes': changes, 'preserved': preserved, 'conflicts': conflicts,
             'expected': {name: hashlib.sha256((project / name).read_bytes()).hexdigest()
@@ -274,6 +293,8 @@ def main() -> int:
     parser.add_argument('--project-root', required=True, type=Path)
     parser.add_argument('--project-url', required=True, help='GitLab-Projekt, GitHub-Repository oder Linear-Team')
     parser.add_argument('--source', choices=('gitlab', 'github', 'linear'), help='Sonst aus der URL abgeleitet')
+    parser.add_argument('--engine', choices=('codex', 'claude'),
+                        help='KI, die die Worker ausführt; ohne Angabe codex')
     parser.add_argument('--factory-root', required=True, type=Path)
     parser.add_argument('--factory-ref', required=True)
     parser.add_argument('--context-json', type=Path)
@@ -283,7 +304,7 @@ def main() -> int:
         context = json.loads(args.context_json.read_text()) if args.context_json else {}
         if not isinstance(context, dict):
             raise ValueError('Kontext muss ein JSON-Objekt sein.')
-        result = plan(args.project_root, args.factory_root, args.factory_ref, args.project_url, context, args.source)
+        result = plan(args.project_root, args.factory_root, args.factory_ref, args.project_url, context, args.source, args.engine)
         if args.apply:
             apply(result)
         report = {k: v for k, v in result.items() if k != 'expected'}
