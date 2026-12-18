@@ -1,4 +1,5 @@
-# Requirement Factory: startet den Analysten, sobald ein Mensch RE-Eingang setzt.
+# Requirement Factory: startet den Analysten, sobald ein Mensch RE-Eingang setzt,
+# und setzt die Analyse fort, sobald ein Mensch eine Frage beantwortet ("F1.2: ...").
 # Von der Factory-Initialisierung geschrieben. Factory-Repository und Commit liest der Lauf
 # aus factory.md, damit ein Factory-Update hier nichts ändern muss.
 # Einrichtung und nötige Freigaben: label-automatisierung.md im Factory-Repository.
@@ -7,8 +8,10 @@ name: RE-Analyst
 on:
   issues:
     types: [labeled]
+  issue_comment:
+    types: [created]
 
-# Höchstens ein Analystenlauf pro Issue zur selben Zeit; ein zweiter wartet.
+# Höchstens ein Analystenlauf pro Issue zur selben Zeit; weitere warten der Reihe nach.
 concurrency:
   group: re-analyst-${{ github.event.issue.number }}
   cancel-in-progress: false
@@ -19,9 +22,15 @@ permissions: {}
 
 jobs:
   analyst:
-    # Grobe Vorauswahl. Die genaue Prüfung (letztes Ereignis von einem Menschen,
-    # RE-Eingang einzige Phase) macht der Dispatcher über die GitHub-API.
-    if: github.event.label.name == 'RE-Eingang' && github.event.sender.type == 'User'
+    # Grobe Vorauswahl. Die genaue Prüfung macht der Dispatcher über die GitHub-API:
+    # Erstlauf nur bei menschlichem RE-Eingang als einziger Phase, Fortsetzung nur in
+    # RE-Analyse und nur bei einer Antwort mit Fragen-ID nach dem letzten Bot-Beitrag.
+    if: >
+      (github.event_name == 'issues' && github.event.label.name == 'RE-Eingang' &&
+       github.event.sender.type == 'User') ||
+      (github.event_name == 'issue_comment' && !github.event.issue.pull_request &&
+       github.event.comment.user.type == 'User' &&
+       contains(github.event.issue.labels.*.name, 'RE-Analyse'))
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -55,7 +64,26 @@ jobs:
           printf '__TOKEN_VAR__=%s\n' "$TOKEN" > .env.analyst
           git check-ignore -q .env.analyst || echo '.env.analyst' >> .git/info/exclude
 
+      - name: Prüfen, ob ein Lauf nötig ist
+        id: check
+        run: |
+          set +e
+          python3 "$RUNNER_TEMP/factory/scripts/factory_dispatch.py" --project-root "$GITHUB_WORKSPACE" \
+            --issue ${{ github.event.issue.number }} --check $OPERATION
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ]; then
+            echo "start=true" >> "$GITHUB_OUTPUT"
+          elif [ "$code" -eq 3 ]; then
+            echo "Kein Lauf nötig (z. B. Kommentar des Bots oder ohne Fragen-ID)."
+          else
+            exit "$code"
+          fi
+        env:
+          OPERATION: ${{ github.event_name == 'issues' && 'run' || 'answer' }}
+
       - name: Git-Identität des Bots setzen
+        if: steps.check.outputs.start == 'true'
         env:
           GH_TOKEN: ${{ secrets.__SECRET__ }}
         run: |
@@ -65,6 +93,7 @@ jobs:
           git config user.email "${id}+${login}@users.noreply.github.com"
 
       - name: KI-Engine installieren
+        if: steps.check.outputs.start == 'true'
         run: |
           engine=$(jq -r '.engine // "codex"' factory-source.json)
           case "$engine" in
@@ -74,7 +103,9 @@ jobs:
           esac
 
       - name: Analyst starten
+        if: steps.check.outputs.start == 'true'
         env:
+          OPERATION: ${{ github.event_name == 'issues' && 'run' || 'answer' }}
           # Nur der Schlüssel der gewählten Engine muss gesetzt sein; leere werden ignoriert.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -84,4 +115,4 @@ jobs:
           --project-root "$GITHUB_WORKSPACE"
           --worktrees-root "$RUNNER_TEMP/worktrees"
           --issue ${{ github.event.issue.number }}
-          run
+          $OPERATION

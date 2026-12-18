@@ -130,7 +130,7 @@ class DispatchTests(unittest.TestCase):
         self.assertIn('codex/re-feature-1-2',git(Path(row['workspace']),'branch','--show-current').decode())
         self.assertIn('--approve-for-me',seen['command'])
         self.assertNotIn('--dangerously-bypass-approvals-and-sandbox',seen['command'])
-        self.assertIn('ausdrücklichen RE-Fortsetzungsauftrag',seen['prompt'])
+        self.assertIn('starte selbst keine',seen['prompt'])
         self.assertEqual(git(root,'status','--porcelain'),b'')
 
     def test_separate_credential_checkout_is_explicit_and_both_remotes_checked(self):
@@ -196,6 +196,11 @@ class DispatchTests(unittest.TestCase):
         path=Path(self.temp.name)/'other.sqlite3';d.setup(path,other.project['web_url'])
         self.assertFalse(d.run_once(path,other,1,lambda i,e:self.fail('started'))['started'])
 
+    def test_check_decides_without_starting_or_reserving(self):
+        d.setup(self.path,self.bot.project['web_url'])
+        self.assertTrue(d.run_once(self.path,self.bot,1,lambda i,e:self.fail('started'),check=True)['would_start'])
+        self.assertTrue(d.reserve(self.path,1,2))
+
     def test_run_needs_issue_and_issue_needs_run(self):
         with patch.object(d.activity,'location',return_value=self.path):
             self.assertEqual(d.main(['--project-root',self.temp.name,'run']),2)
@@ -224,5 +229,51 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual(seen['command'][:2],['claude','-p'])
         self.assertEqual(seen['cwd'],row['workspace'])
         self.assertIn('use-analyst/SKILL.md',seen['prompt'])
+
+    def answering(self,comments,labels=('RE-Analyse',)):
+        from factory_source.model import Actor,Contribution
+        me=Actor(id='10',name='bot',kind='bot',is_self=True);re_=Actor(id='20',name='re',kind='human',is_self=False)
+        self.bot.issue['labels']=list(labels)
+        self.bot.contributions=lambda iid:[Contribution(id=str(i),author=me if who=='bot' else re_,created_at=f'2026-12-18T20:0{i}:00Z',
+                                                        body=body,question_ids=[q for q in ['F1.1','F1.2'] if body.startswith(q)])
+                                           for i,(who,body) in enumerate(comments)]
+
+    def test_answer_with_question_id_starts_follow_up(self):
+        self.answering([('bot','F1.1: Wer?'),('re','F1.1: Die Disposition.')])
+        started=[]
+        answer=d.answer_once(self.bot,1,lambda iid,event:started.append((iid,event)) or True)
+        self.assertEqual((answer['started'],started),(True,[(1,'1')]))
+
+    def test_no_follow_up_without_new_answer_or_outside_analysis(self):
+        self.answering([('re','F1.1: Die Disposition.'),('bot','Danke, eingearbeitet.')])
+        self.assertFalse(d.answer_once(self.bot,1,lambda i,e:self.fail('started'))['started'])
+        self.answering([('bot','F1.1: Wer?'),('re','Nur ein Kommentar ohne ID')])
+        self.assertFalse(d.answer_once(self.bot,1,lambda i,e:self.fail('started'))['started'])
+        self.answering([('bot','F1.1: Wer?'),('re','F1.1: Die Disposition.')],labels=('RE-Design',))
+        self.assertFalse(d.answer_once(self.bot,1,lambda i,e:self.fail('started'))['started'])
+
+    def test_follow_up_continues_on_the_branch_of_the_earlier_round(self):
+        origin=Path(self.temp.name)/'origin';origin.mkdir()
+        def git(root,*args):return subprocess.check_output(['git','-C',str(root),*args],stderr=subprocess.PIPE)
+        git(origin,'init','-b','main')
+        git(origin,'-c','user.name=Test','-c','user.email=test@example.test','commit','--allow-empty','-m','Initial')
+        git(origin,'branch','claude/re-feature-1-2')
+        root=Path(self.temp.name)/'project'
+        subprocess.check_call(['git','clone','-q',str(origin),str(root)])
+        d.setup(self.path,self.bot.project['web_url'])
+        self.bot.issue['labels']=['RE-Analyse']
+        seen={}
+        class FakeProcess:
+            returncode=0
+            def communicate(self,prompt):seen['prompt']=prompt.decode()
+            def poll(self):return 0
+        self.bot.phase=lambda *a:self.fail('phase must not change')
+        with patch.object(d,'start_process',return_value=FakeProcess()):
+            ok=d.launch(self.path,self.bot,1,'77',root,Path('/analyst_source.py'),Path(self.temp.name)/'trees',
+                        from_config=True,engine='claude',follow_up=True)
+        self.assertTrue(ok)
+        row=d.activity.snapshot(self.path)['runs'][0]
+        self.assertEqual(git(Path(row['workspace']),'branch','--show-current').decode().strip(),'claude/re-feature-1-2')
+        self.assertIn('Fortsetzung der Analyse',seen['prompt'])
 
 if __name__=='__main__':unittest.main()
