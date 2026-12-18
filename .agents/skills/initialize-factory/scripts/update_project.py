@@ -11,7 +11,7 @@ import subprocess
 import sys
 import tempfile
 
-from initialize_project import apply, checked_url, git, safe_target, table_value, plan_ui_workspace
+from initialize_project import apply, checked_url, git, plan_source, safe_target, source_url, table_value, plan_ui_workspace
 
 TEMPLATE = '.gitlab/issue_templates/Feature.md'
 CANDIDATES = (TEMPLATE, '.gitlab/issue_templates/Feature-Factory.md')
@@ -64,7 +64,7 @@ def plan_update(project: Path, factory: Path, revision: str, url: str) -> dict:
     origin = git(factory, 'remote', 'get-url', 'origin')
     if '://' in origin:
         checked_url(origin)
-    if table_value(config, 'Factory-Repository') != origin or table_value(config, 'GitLab-Arbeitsprojekt') != url:
+    if table_value(config, 'Factory-Repository') != origin or source_url(config) != url:
         raise ValueError('Vorhandene Projekt-/Factory-Bindung stimmt nicht mit dem Auftrag überein.')
     old = table_value(config, COMMIT_KEY)
     if not old or not re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', old) or revision.startswith('-'):
@@ -109,6 +109,10 @@ def plan_update(project: Path, factory: Path, revision: str, url: str) -> dict:
         changes['factory.md'] = updated_config
     ui_preserved = []
     plan_ui_workspace(project, factory, target_commit, updated_config, changes, ui_preserved)
+    source_conflicts = []
+    plan_source(project, url, new, changes, ui_preserved, source_conflicts)
+    if source_conflicts:
+        raise ValueError(source_conflicts[0])
     watched = {'factory.md': config_path, **paths}
     watched.update({name: safe_target(project, name) for name in (*ui_preserved, *changes)})
     return {'project': str(project), 'previous_factory_commit': previous_commit,

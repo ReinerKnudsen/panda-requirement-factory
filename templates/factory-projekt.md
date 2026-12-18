@@ -11,12 +11,12 @@ nicht eine Kopie der Factory-Rollen. Bestehende führende Fundstellen verwenden.
 | Factory-Repository | <URL des Methodenrepositorys> |
 | Verwendeter Factory-Commit | <vollständige Commit-ID; bei Änderung bewusst aktualisieren> |
 | Lesbarer Factory-Checkout oder anderer geprüfter Lesezugang | <Ablage mit genau diesem Stand> |
-| GitLab-Arbeitsprojekt | <Projekt-URL> |
-| Zuständige REs / GitLab-Kennungen | <Personen und @Kennungen> |
+| Requirement-Quelle | <Projekt-URL> |
+| Zuständige REs / Kennungen in der Quelle | <Personen und @Kennungen> |
 | Product Owner | <benannte Person und Kontakt> |
 | Analysten-Session / technische Identität | <Session-Zuordnung und tatsächlicher GitLab-Verfasser> |
-| Analystenzugang | Lokal: .env.analyst / GITLAB_ANALYST_TOKEN; keine Geheimnisse in dieser Datei |
-| Analystenaufruf | Skill use-analyst aus der lokalen Skillbereitstellung; persönliche glab-Anmeldung bleibt getrennt |
+| Quellenanbindung | factory-source.json (Connector, URL, Name der Tokenvariable); Token lokal in .env.analyst; keine Geheimnisse in dieser Datei |
+| Analystenaufruf | Skill use-analyst aus der lokalen Skillbereitstellung mit analyst_source.py; persönliche Anmeldungen bleiben getrennt |
 | Aktueller Startmodus | Ausdrücklicher manueller Start; weitere Antworten nach beauftragter Wiederaufnahme |
 | Gesamtschau | ein |
 | UI-Design-Arbeitsverzeichnis | ui-design/ |
@@ -25,7 +25,7 @@ nicht eine Kopie der Factory-Rollen. Bestehende führende Fundstellen verwenden.
 
 | Inhalt | Führende Fundstelle und Stand |
 | --- | --- |
-| Featureentwürfe und Dialog | GitLab-Issues dieses Projekts |
+| Featureentwürfe und Dialog | Issues der Requirement-Quelle; Entwurf im markierten Abschnitt „RE-Entwurf (Factory)“ |
 | Projektziel, Gesamtbild und Systemgrenze | <vorhandene Fundstelle oder offen> |
 | Domänenmodell | <vorhandene Datei, z. B. domain-model.md, oder anzulegende Fundstelle> |
 | Fachliches Objektmodell | <vorhandene Datei, z. B. object-model.md, oder anzulegende Fundstelle> |

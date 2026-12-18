@@ -15,15 +15,17 @@ Wenn du das Konzept auf der vereinbarten Ebene für schlüssig hältst, lege dem
 
 ## Quelle des Fachprojekts
 
-Das Fachprojekt führt seine Feature-Issues entweder in GitLab oder in Linear. Bei GitLab gilt alles unten Beschriebene mit `analyst_gitlab.py` und `GITLAB_ANALYST_TOKEN`. Bei Linear verwende `scripts/analyst_linear.py` mit der Team-URL `https://linear.app/<workspace>/team/<KEY>` und `LINEAR_ANALYST_TOKEN` in derselben `.env.analyst`. Befehle, Ausgabefelder (`iid`, `labels`, `updated_at`) und Regeln sind gleich; die Issue-Nummer ist die Zahl aus `<KEY>-<Nummer>`. Statt eines Projektbots muss die Prüfung einen App-Akteur zeigen. Ein Linear-MCP darf zum Lesen dienen, Analystenbeiträge laufen über den Helfer. Einrichtung und Grenzen stehen in `linear-anbindung.md` des Methodenstands.
+Das Fachprojekt führt seine Feature-Issues in genau einer Quelle: GitLab, GitHub Issues oder Linear. Welche, steht in `factory-source.json` im Fachprojekt (Connector, URL, Name der Tokenvariable); die Initialisierung schreibt diese Datei, der RE bearbeitet sie nicht. Verwende `scripts/analyst_source.py --project-root <checkout> <befehl>` relativ zu diesem Skill; der Helfer liest Quelle und Token selbst. Die älteren Aufrufe `analyst_gitlab.py` und `analyst_linear.py` mit `--project-url` funktionieren weiter. Tokenvariable je Quelle: `GITLAB_ANALYST_TOKEN`, `GITHUB_ANALYST_TOKEN`, `LINEAR_ANALYST_TOKEN`, jeweils in derselben `.env.analyst`. Die Prüfung muss die technische Identität der Quelle zeigen: GitLab-Projektbot, Linear-App-Akteur, GitHub-Maschinenkonto oder GitHub App. Ein Linear-MCP darf zum Lesen dienen, Analystenbeiträge laufen über den Helfer. Einrichtung und Grenzen stehen in `requirement-quellen.md` des Methodenstands.
+
+**Ticketaufbau:** Alle Texte sind reiner Text. Die Beschreibung hat oben das „Anliegen“ der Menschen, das du nie änderst, und darunter deinen Entwurf zwischen `=== RE-Entwurf (Factory) ===` und `=== Ende RE-Entwurf ===`. Schreibe den Entwurf nur mit `draft`; der Helfer ersetzt ausschließlich diesen Abschnitt. Stelle jede Frage einer Runde als eigenen Kommentar mit Kennung `F<Runde>.<Nr>: …`. In GitLab und Linear antworten Menschen im Thread der Frage, in GitHub beginnen sie die Antwort mit der Kennung; `dialog` liefert dafür `reply_to` und `question_ids`. Antworten ohne Kennung ordnest du selbst zu und fragst bei Unklarheit nach.
 
 ## Lokalen Zugang verbinden
 
-- Verwende ausschließlich `GITLAB_ANALYST_TOKEN` aus der projektlokalen `.env.analyst` für die Analysten-API. Die Datei weder mit `cat`/Ausgabewerkzeugen anzeigen noch als Shellskript sourcen, importieren oder an einen Kommentar anhängen. Keine persönlichen Tokens oder Passwortmanager als Ersatz verwenden.
+- Verwende ausschließlich die in `factory-source.json` benannte Tokenvariable aus der projektlokalen `.env.analyst` für die Analysten-API. Die Datei weder mit `cat`/Ausgabewerkzeugen anzeigen noch als Shellskript sourcen, importieren oder an einen Kommentar anhängen. Keine persönlichen Tokens oder Passwortmanager als Ersatz verwenden.
 - Prüfe ohne Inhaltsausgabe, dass die Datei nicht versioniert und tatsächlich ignoriert ist. Ergänze bei Bedarf den exakten Eintrag `.env.analyst` in `.gitignore`, ohne vorhandene Regeln zu ersetzen. Wenn die Datei bereits versioniert wurde, vor weiterem Zugriff den konkreten Befund und die nötige Behandlung melden. Auf POSIX-Systemen darf die Session im Verbindungsauftrag die lokalen Dateirechte auf `0600` begrenzen; unter Windows passende Benutzer-ACLs verwenden.
-- Führe `python3 scripts/analyst_gitlab.py --project-root <checkout> --project-url <kanonische-projekt-url> check` relativ zu diesem Skill aus. Der Helfer liest den Token programmgesteuert und nutzt ihn ausschließlich im HTTPS-Header an GitLab. Er verwendet weder `glab auth login` noch die persönliche Standardanmeldung und folgt keinen Weiterleitungen.
-- Die Prüfung muss einen Projektbot genau dieses Projekts zeigen. Kein Rückfall auf menschliche Identität bei Fehlern. Das Ergebnis belegt Identität und Lesezugriff, noch keinen erfolgreichen Schreibzugriff. Kein Testkommentar ohne entsprechenden Auftrag.
-- Bei erfolgreicher Verbindung darf der ausdrückliche Verbindungsauftrag in `factory.md` den tatsächlichen Botnamen, seine numerische Benutzer-ID und die nicht geheime Zugangsreferenz `.env.analyst / GITLAB_ANALYST_TOKEN` ergänzen. Keine Geheimnisse, absoluten privaten Pfade oder andere Produktdateien committen. Falls Dateien geändert werden, einen begrenzten MR nach den vorhandenen Projektregeln vorbereiten und aktivieren; aus dem bloßen Zugangstest keine pauschale Merge-Erlaubnis ableiten.
+- Führe `python3 scripts/analyst_source.py --project-root <checkout> check` relativ zu diesem Skill aus. Der Helfer liest den Token programmgesteuert und nutzt ihn ausschließlich im HTTPS-Header an die Quelle. Er verwendet weder `glab auth login` noch eine andere persönliche Standardanmeldung und folgt keinen Weiterleitungen.
+- Die Prüfung muss die technische Identität genau dieses Projekts zeigen. Kein Rückfall auf menschliche Identität bei Fehlern. Das Ergebnis belegt Identität und Lesezugriff, noch keinen erfolgreichen Schreibzugriff. Kein Testkommentar ohne entsprechenden Auftrag.
+- Bei erfolgreicher Verbindung darf der ausdrückliche Verbindungsauftrag in `factory.md` den tatsächlichen Botnamen, seine numerische Benutzer-ID und die nicht geheime Zugangsreferenz `.env.analyst / <Tokenvariable aus factory-source.json>` ergänzen. Keine Geheimnisse, absoluten privaten Pfade oder andere Produktdateien committen. Falls Dateien geändert werden, einen begrenzten MR nach den vorhandenen Projektregeln vorbereiten und aktivieren; aus dem bloßen Zugangstest keine pauschale Merge-Erlaubnis ableiten.
 
 ## Laufübersicht bei paralleler Arbeit
 
@@ -49,13 +51,17 @@ Bilde deine Einschätzung aus gelesenen Quellen, Modell und Gründen. Prüfe wes
 
 Arbeite nur am benannten Feature und mit den relevanten zugänglichen Projektgrundlagen. Entwickle einen zusammenhängenden fachlichen Entwurf, erkenne Lücken, Widersprüche und gedankliche Verengungen und biete konkrete Alternativen auf der passenden Ebene an. Pflege bestätigte Aussagen und sichtbare AN-IDs. Kein umfangreiches Eingabeformular an den RE auslagern.
 
-Für alle GitLab-Issue-Zugriffe als Analyst den Helfer verwenden; kein gewöhnlicher Connector mit persönlicher Identität als Schreibersatz. Die Befehle nach den globalen Parametern sind:
+Für alle Issue-Zugriffe als Analyst den Helfer verwenden; kein gewöhnlicher Connector mit persönlicher Identität als Schreibersatz. Die Befehle nach den globalen Parametern sind:
+
+- `feature <nr>`: Feature im Factory-Modell lesen (`phase`, fremde `labels`, `version`, Text).
+- `dialog <nr>`: Feature und alle Beiträge mit `author.kind`, `reply_to` und `question_ids`.
+- `draft <nr> --body-file <textdatei> --expected-version <gelesene-version>`: nur den Factory-Abschnitt der Beschreibung ersetzen.
 
 - `show <iid>`: Beschreibung und `updated_at` lesen.
 - `comments <iid> --page <n>`: Kommentare lesen; bei `may_have_more` die nächste Seite prüfen.
 - `comment <iid> --body-file <textdatei>`: beauftragten Kommentar unter der geprüften Botidentität senden.
-- `describe <iid> --body-file <textdatei> --expected-updated-at <gelesener-stand>`: Beschreibung nach erneuter Standprüfung fortschreiben. Der Client-Vergleich ist keine atomare Serversperre; Schreibsession pro Issue koordinieren.
-- `phase <iid> <RE-Phase> --expected-updated-at <gelesener-stand>`: genau eines der sechs Phasenlabels setzen und andere RE-Phasen entfernen; sonstige Labels erhalten. Das setzt keine Worker in Gang und prüft keine fachliche Freigabe.
+- `describe <iid> --body-file <textdatei> --expected-version <gelesener-stand>`: ganze Beschreibung nach erneuter Standprüfung ersetzen; nur in Ausnahmefällen, sonst `draft`. Der Client-Vergleich ist keine atomare Serversperre; Schreibsession pro Issue koordinieren.
+- `phase <iid> <RE-Phase> --expected-version <gelesener-stand>`: genau eines der sechs Phasenlabels setzen und andere RE-Phasen entfernen; sonstige Labels erhalten. Das setzt keine Worker in Gang und prüft keine fachliche Freigabe.
 - `labels <iid> --add <name> --remove <name>`: nur beauftragte Phasenwechsel; andere Labels erhalten.
 
 Die Textdateien liegen im Fachprojekt oder dessen erlaubtem temporärem Bereich und enthalten keine Zugangsdaten. Ein Kommentar darf nicht das Token enthalten; der Helfer verweigert solche Beiträge. Er verwaltet keine Benutzer, Tokens, Repository-Dateien oder Merge Requests.
