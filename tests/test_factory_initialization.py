@@ -44,7 +44,8 @@ class InitializationTests(unittest.TestCase):
 
     def test_initialization_and_repeat_preserve_completed_context(self):
         first = self.plan()
-        self.assertEqual(len(first['changes']), 3)
+        self.assertEqual(set(first['changes']), {'factory.md', '.gitlab/issue_templates/Feature.md', 'AGENTS.md',
+                                                 'factory-source.json', '.env.analyst.example', '.gitignore'})
         self.assertEqual(first['conflicts'], [])
         module.apply(first)
         config = self.project / 'factory.md'
@@ -94,7 +95,7 @@ class InitializationTests(unittest.TestCase):
     def test_changed_binding_is_not_overwritten(self):
         module.apply(self.plan())
         config = self.project / 'factory.md'
-        content = config.read_text().replace(f'| GitLab-Arbeitsprojekt | {URL} |', f'| GitLab-Arbeitsprojekt | {URL}-other |')
+        content = config.read_text().replace(f'| Requirement-Quelle | {URL} |', f'| Requirement-Quelle | {URL}-other |')
         config.write_text(content + '\nAlte URL nur als Notiz: ' + URL)
         result = self.plan()
         self.assertTrue(result['conflicts'])
@@ -189,6 +190,27 @@ class InitializationTests(unittest.TestCase):
             module.apply(result)
         self.assertEqual(target.read_text(), 'Parallel entstandener Stand\n')
         self.assertFalse((self.project/'factory.md').exists())
+
+
+    def test_source_files_are_written_once_and_never_hold_a_token(self):
+        result = self.plan()
+        source = json.loads(result['changes']['factory-source.json'])
+        self.assertEqual((source['connector'], source['url']), ('gitlab', URL))
+        self.assertEqual(source['credentials'], {'file': '.env.analyst', 'token': 'GITLAB_ANALYST_TOKEN'})
+        self.assertIn('GITLAB_ANALYST_TOKEN=\n', result['changes']['.env.analyst.example'])
+        self.assertEqual(result['changes']['.gitignore'], '.env.analyst\n')
+        module.apply(result)
+        self.assertEqual(self.plan()['changes'], {})
+
+    def test_github_source_brings_an_issue_template(self):
+        result = module.plan(self.project, self.factory, self.commit, 'https://github.com/acme/webshop', {})
+        self.assertEqual(json.loads(result['changes']['factory-source.json'])['connector'], 'github')
+        self.assertTrue(result['changes']['.github/ISSUE_TEMPLATE/feature.md'].startswith('---\nname: Feature'))
+
+    def test_other_source_binding_is_a_conflict(self):
+        (self.project / 'factory-source.json').write_text(
+            '{"version": 1, "connector": "github", "url": "https://github.com/acme/other"}')
+        self.assertTrue(any('factory-source.json' in c for c in self.plan()['conflicts']))
 
 
 if __name__ == '__main__':

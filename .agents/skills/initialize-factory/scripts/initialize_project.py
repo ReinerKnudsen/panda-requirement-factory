@@ -36,7 +36,7 @@ def git(root: Path, *args: str) -> str:
 def checked_url(value: str) -> str:
     parsed = urlsplit(value)
     if parsed.scheme not in ('https', 'http', 'ssh') or not parsed.hostname:
-        raise ValueError('Projekt-URL muss eine vollständige GitLab-URL sein.')
+        raise ValueError('Projekt-URL muss eine vollständige URL der Requirement-Quelle sein.')
     if parsed.password or (parsed.username and parsed.scheme != 'ssh'):
         raise ValueError('Keine Zugangsdaten in der Projekt-URL hinterlegen.')
     if parsed.query or parsed.fragment:
@@ -56,6 +56,11 @@ def table_value(text: str, key: str) -> str | None:
     return None
 
 
+def source_url(text: str) -> str | None:
+    """Newer factory.md calls the row Requirement-Quelle; older ones GitLab-Arbeitsprojekt."""
+    return table_value(text, 'Requirement-Quelle') or table_value(text, 'GitLab-Arbeitsprojekt')
+
+
 def safe_target(root: Path, relative: str) -> Path:
     target = root / relative
     for part in (target, *target.parents):
@@ -66,6 +71,68 @@ def safe_target(root: Path, relative: str) -> Path:
     if target.exists() and not target.is_file():
         raise ValueError(f'Ziel ist keine reguläre Datei: {relative}')
     return target
+
+
+ANALYST_SCRIPTS = Path(__file__).resolve().parents[2] / 'use-analyst' / 'scripts'
+GITHUB_TEMPLATE = '.github/ISSUE_TEMPLATE/feature.md'
+
+
+def source_config():
+    """factory_source ships with the sibling skill use-analyst, in the repo and when installed."""
+    if str(ANALYST_SCRIPTS) not in sys.path:
+        sys.path.insert(0, str(ANALYST_SCRIPTS))
+    from factory_source import config
+    return config
+
+
+def plan_source(project: Path, url: str, template: str, changes: dict, preserved: list, conflicts: list,
+                connector: str | None = None) -> None:
+    """factory-source.json, .env.analyst.example and the .gitignore entry; existing files are kept."""
+    config = source_config()
+    connector = connector or config.guess_connector(url)
+    repository = None
+    if connector == 'linear':
+        repository = git(project, 'remote', 'get-url', 'origin')
+        if '://' in repository:
+            checked_url(repository)
+    try:
+        wanted = config.build(url, connector, repository)
+    except Exception as error:  # AccessError from the analyst package
+        raise ValueError(str(error)) from None
+    target = safe_target(project, config.CONFIG_NAME)
+    if target.exists():
+        try:
+            current = config.parse(target.read_text(encoding='utf-8'))
+        except Exception:
+            current = None
+        if current is None or (current.connector, current.url) != (wanted.connector, wanted.url):
+            conflicts.append(f'{config.CONFIG_NAME}: vorhandene Quellenbindung zuerst prüfen')
+        else:
+            preserved.append(config.CONFIG_NAME)
+        token = current.token if current else wanted.token
+    else:
+        changes[config.CONFIG_NAME] = wanted.to_json()
+        token = wanted.token
+    example = safe_target(project, '.env.analyst.example')
+    if example.exists():
+        preserved.append('.env.analyst.example')
+    else:
+        changes['.env.analyst.example'] = ('# Als .env.analyst kopieren, Token eintragen, dann: chmod 600 .env.analyst\n'
+                                           '# .env.analyst niemals committen; diese Beispieldatei enthält keinen Wert.\n'
+                                           f'{token}=\n')
+    ignore = safe_target(project, '.gitignore')
+    existing = ignore.read_text() if ignore.exists() else ''
+    if '.env.analyst' in (line.strip() for line in existing.splitlines()):
+        preserved.append('.gitignore')
+    else:
+        changes['.gitignore'] = existing + ('' if not existing or existing.endswith('\n') else '\n') + '.env.analyst\n'
+    if connector == 'github':
+        issue_template = safe_target(project, GITHUB_TEMPLATE)
+        if issue_template.exists():
+            preserved.append(GITHUB_TEMPLATE)
+        else:
+            changes[GITHUB_TEMPLATE] = ('---\nname: Feature\nabout: Neues Feature für die Requirement Factory\n'
+                                        'labels: []\n---\n\n' + template)
 
 
 UI_FILES = ('README.md', 'vorlagen/README.md', 'entwuerfe/README.md')
@@ -95,7 +162,7 @@ def plan_ui_workspace(project: Path, factory: Path, commit: str,
             changes[relative] = git(factory, 'show', f'{commit}:{source}') + '\n'
 
 
-def plan(project: Path, factory: Path, revision: str, url: str, context: dict) -> dict:
+def plan(project: Path, factory: Path, revision: str, url: str, context: dict, connector: str | None = None) -> dict:
     project, factory = project.resolve(), factory.resolve()
     if project == factory:
         raise ValueError('Initialisierung nur im Fachprojekt, nicht im Methodenrepository.')
@@ -133,7 +200,7 @@ def plan(project: Path, factory: Path, revision: str, url: str, context: dict) -
     config_path = safe_target(project, 'factory.md')
     if config_path.exists():
         current = config_path.read_text()
-        if table_value(current, 'Verwendeter Factory-Commit') != commit or table_value(current, 'GitLab-Arbeitsprojekt') != url or table_value(current, 'Factory-Repository') != factory_url:
+        if table_value(current, 'Verwendeter Factory-Commit') != commit or source_url(current) != url or table_value(current, 'Factory-Repository') != factory_url:
             conflicts.append('factory.md: vorhandene Bindung zuerst prüfen; kein automatischer Versionswechsel')
         else:
             preserved.append('factory.md')
@@ -176,6 +243,7 @@ def plan(project: Path, factory: Path, revision: str, url: str, context: dict) -
     else:
         changes['AGENTS.md'] = existing.rstrip() + ('\n\n' if existing.strip() else '') + BLOCK
     plan_ui_workspace(project, factory, commit, config_path.read_text() if config_path.exists() else config, changes, preserved)
+    plan_source(project, url, template, changes, preserved, conflicts, connector)
     return {'project': str(project), 'factory_commit': commit, 'template': template_name,
             'changes': changes, 'preserved': preserved, 'conflicts': conflicts,
             'expected': {name: hashlib.sha256((project / name).read_bytes()).hexdigest()
@@ -204,7 +272,8 @@ def apply(result: dict) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--project-root', required=True, type=Path)
-    parser.add_argument('--project-url', required=True)
+    parser.add_argument('--project-url', required=True, help='GitLab-Projekt, GitHub-Repository oder Linear-Team')
+    parser.add_argument('--source', choices=('gitlab', 'github', 'linear'), help='Sonst aus der URL abgeleitet')
     parser.add_argument('--factory-root', required=True, type=Path)
     parser.add_argument('--factory-ref', required=True)
     parser.add_argument('--context-json', type=Path)
@@ -214,7 +283,7 @@ def main() -> int:
         context = json.loads(args.context_json.read_text()) if args.context_json else {}
         if not isinstance(context, dict):
             raise ValueError('Kontext muss ein JSON-Objekt sein.')
-        result = plan(args.project_root, args.factory_root, args.factory_ref, args.project_url, context)
+        result = plan(args.project_root, args.factory_root, args.factory_ref, args.project_url, context, args.source)
         if args.apply:
             apply(result)
         report = {k: v for k, v in result.items() if k != 'expected'}

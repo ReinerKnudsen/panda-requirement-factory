@@ -23,7 +23,7 @@ Vorgang, Rollen, Phasenlabels und Startregeln aus [feature-vorgang.md](feature-v
 
 ## Automatischer Start
 
-Der [Dispatcher](scripts/factory_dispatch.py) erkennt die Quelle am Helfer. Weil eine Linear-URL kein Git-Remote ist, wird das Repository des Fachprojekts mit `--repo-url` angegeben. Der Default-Branch kommt aus `origin/HEAD` des Checkouts.
+Mit `factory-source.json` im Fachprojekt (siehe [requirement-quellen.md](requirement-quellen.md)) braucht der Dispatcher nur `--project-root`. Der ältere Aufruf unten bleibt gültig: Der [Dispatcher](scripts/factory_dispatch.py) erkennt die Quelle am Helfer. Weil eine Linear-URL kein Git-Remote ist, wird das Repository des Fachprojekts mit `--repo-url` angegeben. Der Default-Branch kommt aus `origin/HEAD` des Checkouts.
 
 ```sh
 python3 scripts/factory_dispatch.py --project-root /pfad/zum/fachprojekt \

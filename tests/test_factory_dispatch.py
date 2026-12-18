@@ -145,4 +145,37 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual({call.args[0][2] for call in remote.call_args_list},{str(root.resolve()),str(creds.resolve())})
 
 
+    def test_factory_source_json_replaces_url_and_helper_arguments(self):
+        root=Path(self.temp.name)/'project'
+        common,config,_=d.source_package()
+        cfg=config.build('https://linear.app/acme/team/MAT',repository='https://github.com/acme/webshop')
+        opened=[]
+        registry=SimpleNamespace(open_source=lambda checkout,given:opened.append((checkout,given)) or (given,self.bot))
+        with patch.object(d,'source_package',return_value=(common,SimpleNamespace(load=lambda r:cfg),registry)),\
+             patch.object(d.activity,'location',return_value=self.path),\
+             patch.object(d.subprocess,'check_output',return_value='https://github.com/acme/webshop.git'):
+            code=d.main(['--project-root',str(root),'init'])
+        self.assertEqual(code,0)
+        self.assertEqual(opened,[(root.resolve(),cfg)])
+        with patch.object(d.activity,'location',return_value=self.path):
+            self.assertEqual(d.main(['--project-root',str(root),'--project-url','https://x.test/a/b','init']),2)
+
+    def test_prompt_names_only_the_checkout_when_the_source_comes_from_config(self):
+        origin=Path(self.temp.name)/'origin';origin.mkdir()
+        def git(root,*args):return subprocess.check_output(['git','-C',str(root),*args],stderr=subprocess.PIPE)
+        git(origin,'init','-b','main')
+        git(origin,'-c','user.name=Test','-c','user.email=test@example.test','commit','--allow-empty','-m','Initial')
+        root=Path(self.temp.name)/'project'
+        subprocess.check_call(['git','clone','-q',str(origin),str(root)])
+        d.setup(self.path,self.bot.project['web_url']);d.reserve(self.path,1,2)
+        seen={}
+        class FakeProcess:
+            returncode=0
+            def communicate(self,prompt):seen['prompt']=prompt.decode()
+            def poll(self):return 0
+        with patch.object(d,'start_process',return_value=FakeProcess()):
+            d.launch(self.path,self.bot,1,2,root,Path('/analyst_source.py'),Path(self.temp.name)/'trees',from_config=True)
+        self.assertIn('/analyst_source.py mit --project-root',seen['prompt'])
+        self.assertNotIn('--project-url',seen['prompt'])
+
 if __name__=='__main__':unittest.main()
