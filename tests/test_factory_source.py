@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / '.agents/skills/use-analyst/scripts'))
-from factory_source import cli, config, github, gitlab, linear, registry, ticket  # noqa: E402
+from factory_source import base, cli, config, github, gitlab, linear, registry, ticket  # noqa: E402
 from factory_source.common import AccessError  # noqa: E402
 
 TOKEN = 'github_pat_synthetic'
@@ -72,6 +72,18 @@ class TicketTests(unittest.TestCase):
         self.assertNotIn('- A', second)
         self.assertTrue(second.endswith('Nachsatz eines Menschen\n'))
         self.assertEqual(ticket.draft_of(second), 'Ziel\n- B')
+
+    def test_end_marker_stands_apart_from_a_trailing_list(self):
+        body = ticket.merge_draft('Anliegen', 'Offen\n- letzte Zeile')
+        self.assertIn('- letzte Zeile\n\n=== Ende RE-Entwurf ===', body)
+        self.assertEqual(ticket.draft_of(body), 'Offen\n- letzte Zeile')
+
+    def test_a_thread_reply_answers_the_question_it_replies_to(self):
+        from factory_source.model import Actor
+        me = Actor(id='1', name='bot', kind='bot', is_self=True)
+        q = base.Connector.contribution('q', me, 't1', 'F1.1: Wer darf bearbeiten?')
+        a = base.Connector.contribution('a', me, 't2', 'Alle mit Link.', reply_to='q')
+        self.assertEqual(base.answered([q, a])[1].question_ids, ['F1.1'])
 
     def test_markers_in_the_draft_or_broken_sections_are_refused(self):
         with self.assertRaises(AccessError):

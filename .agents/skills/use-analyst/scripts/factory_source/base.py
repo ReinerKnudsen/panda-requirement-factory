@@ -6,6 +6,8 @@ top of them once, so GitLab, GitHub and Linear behave the same.
 """
 from __future__ import annotations
 
+from dataclasses import replace
+
 from .common import AccessError
 from .model import Contribution, Feature, as_dict, question_ids, split_phase
 from .ticket import merge_draft
@@ -56,4 +58,12 @@ class Connector:
 
     def summary(self, iid):
         """Feature plus its dialog, as the analyst reads it."""
-        return {'feature': as_dict(self.feature(iid)), 'contributions': as_dict(self.contributions(iid))}
+        return {'feature': as_dict(self.feature(iid)), 'contributions': as_dict(answered(self.contributions(iid)))}
+
+
+def answered(contributions):
+    """A thread reply without its own question id answers the question it replies to."""
+    by_id = {c.id: c for c in contributions}
+    return [replace(c, question_ids=list(by_id[c.reply_to].question_ids))
+            if c.reply_to in by_id and not c.question_ids else c
+            for c in contributions]
