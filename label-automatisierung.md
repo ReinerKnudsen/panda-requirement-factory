@@ -1,6 +1,6 @@
 # Analystenstart über RE-Eingang
 
-Bestätigtes Ziel vom 15. Dezember 2026: Ein menschlich gesetztes `RE-Eingang` startet die initiale Analystenarbeit automatisch. Weitere Phasenlabels pflegt der Analyst. Antworten auf Fragerunden bleiben gesammelt, bis der RE ausdrücklich die Fortsetzung beauftragt. Eine Umfangsbestätigung startet weiterhin keinen Requirements Designer.
+Bestätigtes Ziel vom 15. Dezember 2026: Ein menschlich gesetztes `RE-Eingang` startet die initiale Analystenarbeit automatisch. Weitere Phasenlabels pflegt der Analyst. Antworten auf Fragerunden bleiben gesammelt, bis der RE ausdrücklich die Fortsetzung beauftragt. Seit 18. Dezember 2026 (Entscheidung RE): Im GitHub-Actions-Weg startet jede menschliche Antwort mit Fragen-ID (Zeile beginnt mit `F<Runde>.<Nr>:`) automatisch die nächste Analystenrunde, solange das Issue in `RE-Analyse` steht. Beim lokalen `watch` bleibt der ausdrückliche Fortsetzungsauftrag. Eine Umfangsbestätigung startet weiterhin keinen Requirements Designer.
 
 Für Fachprojekte mit Linear statt GitLab gilt derselbe Ablauf; Abweichungen in Zugang, Ereignisquelle und Aufruf stehen in [linear-anbindung.md](linear-anbindung.md).
 
@@ -18,7 +18,7 @@ Liegt der bereits eingerichtete Botzugang in einem getrennten Checkout desselben
 | Bereits vor Aktivierung gesetztes Label | Kein nachträglicher Start. Für einen bisher unbearbeiteten Auftrag bewusst entfernen und neu setzen. |
 | Bekannter offener Lauf desselben Issues | Kein zusätzlicher Start; die bestehende Session hat Vorrang. |
 | Zwei RE-Phasenlabels zugleich | Kein geratener Übergang; Phasenlage in der zuständigen Session klären. |
-| Antwort oder beliebiger Kommentar | Keine automatische Fortsetzung. |
+| Antwort oder beliebiger Kommentar | Lokaler `watch`: keine automatische Fortsetzung. GitHub Actions: Antwort mit Fragen-ID startet die nächste Runde (siehe unten). |
 | Vom Bot selbst gesetztes Eingangslabel | Kein Rückkopplungsstart. |
 | Wiederholte Abfrage, Prozessneustart oder erneutes Label am schon gestarteten Issue | Kein zweiter automatischer Erstlauf. Weitere Arbeit ausdrücklich in der Projekt-Session beauftragen. |
 | Startfehler oder ungeklärter Prozessabbruch | Im Laufjournal sichtbar; keine automatische Wiederholung. Vorbereitete Arbeit erhalten und in der Projekt-Session klären. |
@@ -92,6 +92,15 @@ Ablauf eines Laufs:
 3. Er holt die Factory im Stand, den `factory.md` bindet (Zeilen `Factory-Repository` und `Verwendeter Factory-Commit`). Ein Factory-Update ändert den Workflow deshalb nicht.
 4. Er legt das Bot-Token als `.env.analyst` ab (Rechte 600, von Git ignoriert), setzt die Git-Identität des Bots und installiert die Engine aus `factory-source.json`.
 5. `factory_dispatch.py … --issue <Nummer> run` prüft wie `watch`: letztes `RE-Eingang`-Ereignis von einem Menschen, `RE-Eingang` einzige Phase. Erst dann setzt er `RE-Analyse` und startet den Analysten.
+
+Fortsetzung nach Antworten:
+
+1. Ein Mensch kommentiert das Issue. Jede Zeile, die mit einer Fragen-ID beginnt (`F1.2: …`), ist eine Antwort; mehrere Antworten dürfen in einem Kommentar stehen.
+2. Der Workflow prüft mit `factory_dispatch.py … --check answer`: Issue in `RE-Analyse`, und seit dem letzten Beitrag des Bots gibt es mindestens eine Antwort von einem Menschen. Kommentare des Bots oder ohne Fragen-ID beenden den Lauf nach der Prüfung, ohne KI.
+3. `factory_dispatch.py … --issue <Nummer> answer` startet die Fortsetzungsrunde auf dem Branch der vorigen Runde (`<engine>/re-feature-<Nummer>-…`). Das Phasenlabel bleibt `RE-Analyse`.
+4. Mehrere Antworten kurz nacheinander starten mehrere Läufe nacheinander (`concurrency` je Issue). Der erste arbeitet alle ein; die folgenden finden nichts Neues und enden nach der Prüfung.
+
+Grenze: GitHub hält je Issue nur einen wartenden Lauf. Kommt während eines laufenden Analystenlaufs erst eine Antwort und danach ein Bot-Kommentar, ersetzt dessen Lauf den wartenden. Deshalb liest der Analyst vor seinem letzten Beitrag die Kommentare erneut. Eine Antwort, die erst danach kommt, bitte nach Ende des Laufs noch einmal senden.
 
 Unterschiede zu `watch`:
 

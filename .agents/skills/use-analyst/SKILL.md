@@ -66,7 +66,7 @@ Für alle Issue-Zugriffe als Analyst den Helfer verwenden; kein gewöhnlicher Co
 
 Die Textdateien liegen im Fachprojekt oder dessen erlaubtem temporärem Bereich und enthalten keine Zugangsdaten. Ein Kommentar darf nicht das Token enthalten; der Helfer verweigert solche Beiträge. Er verwaltet keine Benutzer, Tokens, Repository-Dateien oder Merge Requests.
 
-Mehrere Fragen dürfen als fokussierte Runde gestellt werden. Warte vor der nächsten Verarbeitung auf den ausdrücklichen RE-Fortsetzungsauftrag, auch bei unvollständigen Antworten. Das Feature bleibt in `RE-Analyse`. Requirements-Design-Start, Implementierung und automatische Kommentarüberwachung sind keine Folge dieses Zugangsauftrags.
+Mehrere Fragen dürfen als fokussierte Runde gestellt werden. Warte vor der nächsten Verarbeitung auf den ausdrücklichen RE-Fortsetzungsauftrag, auch bei unvollständigen Antworten. Im GitHub-Actions-Weg ist eine menschliche Antwort mit Fragen-ID dieser Auftrag; der Workflow startet die nächste Runde, du selbst startest keine. Das Feature bleibt in `RE-Analyse`. Requirements-Design-Start, Implementierung und automatische Kommentarüberwachung sind keine Folge dieses Zugangsauftrags.
 
 Melde knapp, ob Verbindung und gegebenenfalls der tatsächlich beauftragte Beitrag erfolgreich waren. Keine fachlichen Ergebnisse an eine reine Methodensession übertragen; dorthin nur die methodische Rückmeldung zur Funktionsfähigkeit und zu verbleibenden technischen Grenzen geben.
 
