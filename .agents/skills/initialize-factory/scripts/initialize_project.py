@@ -83,7 +83,13 @@ def workflow_text(factory: Path, commit: str, token: str) -> str | None:
     """The Actions workflow that starts the Analyst on RE-Eingang; None for factory versions without it."""
     if not git(factory, 'ls-tree', '--name-only', commit, '--', WORKFLOW_TEMPLATE):
         return None
-    return git(factory, 'show', f'{commit}:{WORKFLOW_TEMPLATE}').replace('__TOKEN_VAR__', token) + '\n'
+    text = git(factory, 'show', f'{commit}:{WORKFLOW_TEMPLATE}')
+    return text.replace('__SECRET__', secret_name(token)).replace('__TOKEN_VAR__', token) + '\n'
+
+
+def secret_name(token: str) -> str:
+    """GitHub refuses secret names that start with GITHUB_, so every secret gets the prefix FACTORY_."""
+    return f'FACTORY_{token}'
 
 
 def source_config():
