@@ -216,7 +216,9 @@ class InitializationTests(unittest.TestCase):
         result = module.plan(self.project, self.factory, commit, 'https://github.com/acme/webshop', {}, engine='claude')
         self.assertEqual(json.loads(result['changes']['factory-source.json'])['engine'], 'claude')
         workflow = result['changes']['.github/workflows/re-analyst.yml']
-        self.assertIn('secrets.GITHUB_ANALYST_TOKEN', workflow)
+        self.assertIn('secrets.FACTORY_GITHUB_ANALYST_TOKEN', workflow)
+        self.assertNotIn('secrets.GITHUB_', workflow)
+        self.assertIn("printf 'GITHUB_ANALYST_TOKEN=%s", workflow)
         self.assertNotIn('__', workflow.replace('__file__', ''))
         module.apply(result)
         again = module.plan(self.project, self.factory, commit, 'https://github.com/acme/webshop', {}, engine='codex')

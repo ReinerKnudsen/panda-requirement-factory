@@ -13,6 +13,7 @@ concurrency:
   group: re-analyst-${{ github.event.issue.number }}
   cancel-in-progress: false
 
+# Das Bot-Token liegt im Secret __SECRET__ (GitHub verbietet Secret-Namen, die mit GITHUB_ beginnen).
 # Der eingebaute GITHUB_TOKEN braucht nichts: Issue-Zugriffe und Pushes laufen über den Bot.
 permissions: {}
 
@@ -27,7 +28,7 @@ jobs:
       - name: Fachrepo als Bot auschecken
         uses: actions/checkout@v5
         with:
-          token: ${{ secrets.__TOKEN_VAR__ }}
+          token: ${{ secrets.__SECRET__ }}
           fetch-depth: 0
 
       - name: Factory im gebundenen Stand holen
@@ -48,7 +49,7 @@ jobs:
 
       - name: Bot-Zugang als .env.analyst ablegen
         env:
-          TOKEN: ${{ secrets.__TOKEN_VAR__ }}
+          TOKEN: ${{ secrets.__SECRET__ }}
         run: |
           umask 077
           printf '__TOKEN_VAR__=%s\n' "$TOKEN" > .env.analyst
@@ -56,7 +57,7 @@ jobs:
 
       - name: Git-Identität des Bots setzen
         env:
-          GH_TOKEN: ${{ secrets.__TOKEN_VAR__ }}
+          GH_TOKEN: ${{ secrets.__SECRET__ }}
         run: |
           login=$(gh api user --jq .login)
           id=$(gh api user --jq .id)

@@ -109,7 +109,7 @@ Einmal je Fachrepo, durch eine Person mit Admin-Rechten:
 | Actions erlauben | Org-Einstellungen → Actions → General und Repo-Einstellungen → Actions → General | Sonst startet kein Workflow. |
 | Bot ist Mitglied mit Repo-Rolle Write | Repo-Einstellungen → Collaborators and teams | Push des Analysten-Branches, Labels und Kommentare. |
 | Fine-grained Token des Bots, von der Org freigegeben | Bot-Konto → Developer settings; Org → Personal access tokens → Pending requests | Ohne Freigabe antwortet GitHub mit 403/404. Rechte: Contents, Issues, Pull requests jeweils Read and write. |
-| Secret `GITHUB_ANALYST_TOKEN` | Repo-Einstellungen → Secrets and variables → Actions | Bot-Zugang im Lauf. |
+| Secret `FACTORY_GITHUB_ANALYST_TOKEN` | Repo-Einstellungen → Secrets and variables → Actions | Bot-Zugang im Lauf. GitHub verbietet Secret-Namen, die mit `GITHUB_` beginnen; deshalb das Präfix `FACTORY_`. Im Runner wird daraus wieder `GITHUB_ANALYST_TOKEN` in `.env.analyst`. |
 | Secret für die Engine | ebenda | `ANTHROPIC_API_KEY` oder `CLAUDE_CODE_OAUTH_TOKEN` für Claude, `CODEX_API_KEY` für Codex. |
 | Workflow-Datei auf dem Default-Branch | `.github/workflows/re-analyst.yml` | GitHub führt `issues`-Workflows nur vom Default-Branch aus. |
 
